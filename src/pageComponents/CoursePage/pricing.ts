@@ -28,21 +28,22 @@ export const PAYHIP_COURSE_URL: string = '';
  * (America/Puerto_Rico = AST, UTC-4 todo el año, sin horario de verano, así
  * que el desfase fijo -04:00 es exacto).
  *
- * - SALE_OPENS_AT: miércoles 27 de enero de 2027 (el plan dice "martes", pero en 2027 el 27 cae miércoles). La venta abre al terminar la
- *   clase gratis en vivo. La hora de la clase aún no está decidida: 9:00 p. m.
- *   es un supuesto (clase a las 8:00 p. m. + 55 min). Ajustar cuando se fije.
- * - LIST_COUPON_ENDS_AT: 48 h después de abrir (viernes 29 de enero, misma hora).
+ * - SALE_OPENS_AT: martes 2 de febrero de 2027, 9:00 p. m. La venta abre al
+ *   terminar la clase gratis por Instagram Live (8:00 p. m.). Movida de enero
+ *   a febrero por Molly el 12 nov 2026. Todos los módulos (0 a 8) se abren
+ *   ese día, sin goteo.
+ * - LIST_COUPON_ENDS_AT: jueves 4 de febrero, 9:00 p. m. (48 h después).
  *   El precio público es USD 147 desde que abre; la lista de espera recibe por
  *   correo un cupón de Payhip de USD 50 (paga USD 97) que vence a esta hora.
  *   Ver talleres/lanzamiento/payhip-curso.md (opción A). La página solo avisa
  *   del cupón; el descuento lo aplica Payhip.
- * - LAUNCH_PRICE_ENDS_AT: lunes 1 de febrero de 2027, 11:59:59 p. m. AST.
+ * - LAUNCH_PRICE_ENDS_AT: domingo 7 de febrero de 2027, 11:59:59 p. m. AST.
  *   Hasta ahí, USD 147.
- * - Después: USD 297.
+ * - Después: USD 297, siempre abierto (la venta no cierra).
  */
-export const SALE_OPENS_AT = new Date('2027-01-27T21:00:00-04:00');
-export const LIST_COUPON_ENDS_AT = new Date('2027-01-29T21:00:00-04:00');
-export const LAUNCH_PRICE_ENDS_AT = new Date('2027-02-01T23:59:59-04:00');
+export const SALE_OPENS_AT = new Date('2027-02-02T21:00:00-04:00');
+export const LIST_COUPON_ENDS_AT = new Date('2027-02-04T21:00:00-04:00');
+export const LAUNCH_PRICE_ENDS_AT = new Date('2027-02-07T23:59:59-04:00');
 
 export const PRICE_LAUNCH_USD = 147;
 /** Descuento del cupón de la lista en Payhip: 147 - 50 = 97. */
@@ -83,11 +84,12 @@ export const salePhaseAt = (now: Date): SalePhase => {
 };
 
 export const priceForPhase = (phase: SalePhase): number => {
-  if (phase === 'list' || phase === 'launch') return PRICE_LAUNCH_USD;
+  // Before opening, the page announces the launch price.
+  if (phase === 'before' || phase === 'list' || phase === 'launch') return PRICE_LAUNCH_USD;
   return PRICE_REGULAR_USD;
 };
 
-/** "29 de enero, 9:00 p. m." / "January 29, 9:00 PM", siempre en hora de AST. */
+/** "4 de febrero, 9:00 p. m." / "February 4, 9:00 PM", siempre en hora de AST. */
 export const formatDeadline = (date: Date, lang: 'es' | 'en') =>
   new Intl.DateTimeFormat(lang === 'es' ? 'es-DO' : 'en-US', {
     timeZone: TIMEZONE,

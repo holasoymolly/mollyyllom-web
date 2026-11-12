@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     canonical: "/talleres/diseno-con-ia",
     languages: languageAlternates("/talleres/diseno-con-ia"),
   },
-  // Sin indexar hasta que abra la venta. Quitar el 27 de enero de 2027 (y
+  // Sin indexar hasta que abra la venta. Quitar el 2 de febrero de 2027 (y
   // entonces añadir la ruta a sitemap.ts).
   robots: { index: false, follow: false },
   openGraph: {
