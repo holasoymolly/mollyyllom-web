@@ -147,8 +147,8 @@ export const INCLUDES: { title: string; body: string }[] = [
     body: 'Los términos en inglés que vas a oír (prompt, agent, deploy, usage limits...) y qué significan.',
   },
   {
-    title: 'Una marca de ejemplo completa',
-    body: 'La que uso en los videos, del cliente al calendario, para que compares tu proyecto con algo terminado.',
+    title: 'La Mecedora, la marca de ejemplo',
+    body: 'Una panadería inventada de Villa Consuelo. Es la que uso en los videos, del cliente al calendario, para que compares tu proyecto con algo terminado.',
   },
   {
     title: 'El proyecto final',

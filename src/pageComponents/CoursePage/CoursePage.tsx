@@ -15,12 +15,12 @@ import {
   COURSE_SUBTITLE,
   COURSE_SUBTITLE_EN,
   LAUNCH_PRICE_ENDS_AT,
-  LIST_PRICE_ENDS_AT,
+  LIST_COUPON_ENDS_AT,
+  LIST_COUPON_PRICE_USD,
   MENTORSHIP_PRICE_USD,
   MENTORSHIP_STUDENT_PRICE_USD,
   PAYHIP_COURSE_URL,
   PRICE_LAUNCH_USD,
-  PRICE_LIST_USD,
   PRICE_REGULAR_USD,
   SalePhase,
   approxDop,
@@ -102,6 +102,8 @@ type PriceCopy = {
   buy: (price: number) => string;
   soon: string;
   endsAt: (deadline: string) => string;
+  /** Shown only while the waitlist coupon is valid (phase 'list'). */
+  listCoupon: (deadline: string) => string;
   regularNote: string;
   approx?: (price: number) => string;
   guarantee: string;
@@ -109,14 +111,13 @@ type PriceCopy = {
 
 const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }> = ({ copy, phase, lang }) => {
   const ready = PAYHIP_COURSE_URL !== '';
-  const activeIndex = phase === 'list' ? 0 : phase === 'launch' ? 1 : phase === 'regular' ? 2 : -1;
+  const activeIndex = phase === 'list' || phase === 'launch' ? 0 : phase === 'regular' ? 1 : -1;
   const price = phase ? priceForPhase(phase) : null;
-  const deadline =
-    phase === 'list' ? LIST_PRICE_ENDS_AT : phase === 'launch' ? LAUNCH_PRICE_ENDS_AT : null;
+  const deadline = phase === 'list' || phase === 'launch' ? LAUNCH_PRICE_ENDS_AT : null;
 
   return (
     <div className="flex flex-col gap-10">
-      <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <ol className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl">
         {copy.tiers.map((tier, i) => {
           const active = i === activeIndex;
           const past = activeIndex > i;
@@ -186,6 +187,11 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language 
             <p className="text-indigo-950/70 text-base leading-relaxed">
               {deadline ? copy.endsAt(formatDeadline(deadline, lang)) : copy.regularNote}
             </p>
+            {phase === 'list' && (
+              <p className="text-indigo-950 text-base font-semibold leading-relaxed bg-white rounded-2xl border border-violet-500/40 px-5 py-4 max-w-2xl">
+                {copy.listCoupon(formatDeadline(LIST_COUPON_ENDS_AT, lang))}
+              </p>
+            )}
           </>
         )}
         <p className="text-indigo-950/70 text-base leading-relaxed border-l-2 border-violet-500 pl-4 max-w-2xl">
@@ -203,14 +209,9 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language 
 const PRICE_ES: PriceCopy = {
   tiers: [
     {
-      price: PRICE_LIST_USD,
-      label: 'Lista de espera',
-      when: `Las primeras 48 horas: desde que abre la venta el 27 de enero hasta el ${formatDeadline(LIST_PRICE_ENDS_AT, 'es')}`,
-    },
-    {
       price: PRICE_LAUNCH_USD,
       label: 'Lanzamiento',
-      when: `Hasta el ${formatDeadline(LAUNCH_PRICE_ENDS_AT, 'es')}`,
+      when: `Desde que abre la venta el 27 de enero hasta el ${formatDeadline(LAUNCH_PRICE_ENDS_AT, 'es')}`,
     },
     {
       price: PRICE_REGULAR_USD,
@@ -227,12 +228,14 @@ const PRICE_ES: PriceCopy = {
       <TransitionLink href="/talleres" className="underline decoration-violet-500 underline-offset-4 hover:text-violet-500">
         lista de espera
       </TransitionLink>
-      , te aviso primero y te toca el precio más bajo.
+      , te aviso primero y te llega por correo un código para pagarlo a USD {LIST_COUPON_PRICE_USD} durante las primeras 48 horas.
     </>
   ),
   buy: (price) => `Comprar el taller · ${formatUsd(price)} →`,
   soon: 'Muy pronto',
   endsAt: (deadline) => `Este precio termina el ${deadline}, hora de Santo Domingo.`,
+  listCoupon: (deadline) =>
+    `¿Estás en la lista de espera? Te llegó por correo un código para pagarlo a USD ${LIST_COUPON_PRICE_USD} hasta el ${deadline} (hora de Santo Domingo).`,
   regularNote: 'Entras con acceso a todos los módulos que ya estén abiertos.',
   approx: (price) => `unos ${formatDop(approxDop(price))} (aproximado)`,
   guarantee:
@@ -376,7 +379,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
             <Kicker>El temario</Kicker>
             <H2 first="Lo que vas a hacer," second="módulo por módulo" />
             <p className="text-indigo-950/70 text-lg leading-relaxed max-w-3xl -mt-6 mb-12">
-              Unas {hours} horas en lecciones cortas, con una marca de ejemplo de principio a fin. Los módulos 0 a 3 se
+              Unas {hours} horas en lecciones cortas, siguiendo de principio a fin una marca de ejemplo: La Mecedora, una panadería inventada de Villa Consuelo. Los módulos 0 a 3 se
               abren el 27 de enero; después sale uno por semana, hasta el último el 3 de marzo.
             </p>
           </motion.div>
@@ -575,14 +578,9 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
 const PRICE_EN: PriceCopy = {
   tiers: [
     {
-      price: PRICE_LIST_USD,
-      label: 'Waitlist',
-      when: `The first 48 hours: from when sales open on January 27 until ${formatDeadline(LIST_PRICE_ENDS_AT, 'en')}.`,
-    },
-    {
       price: PRICE_LAUNCH_USD,
       label: 'Launch',
-      when: `Until ${formatDeadline(LAUNCH_PRICE_ENDS_AT, 'en')}.`,
+      when: `From when sales open on January 27 until ${formatDeadline(LAUNCH_PRICE_ENDS_AT, 'en')}.`,
     },
     {
       price: PRICE_REGULAR_USD,
@@ -599,12 +597,14 @@ const PRICE_EN: PriceCopy = {
       <TransitionLink href="/talleres" className="underline decoration-violet-500 underline-offset-4 hover:text-violet-500">
         waitlist
       </TransitionLink>
-      , you hear first and get the lowest price.
+      , you hear first and get a code by email to pay USD {LIST_COUPON_PRICE_USD} during the first 48 hours.
     </>
   ),
   buy: (price) => `Buy the workshop · ${formatUsd(price)} →`,
   soon: 'Coming soon',
   endsAt: (deadline) => `This price ends ${deadline}, Santo Domingo time.`,
+  listCoupon: (deadline) =>
+    `On the waitlist? You got a code by email to pay USD ${LIST_COUPON_PRICE_USD} until ${deadline} (Santo Domingo time).`,
   regularNote: 'You get every module that is already open.',
   guarantee: "14-day refund. If it's not for you, email me at hola@mollyyllom.com within 14 days and I'll give you your money back.",
 };

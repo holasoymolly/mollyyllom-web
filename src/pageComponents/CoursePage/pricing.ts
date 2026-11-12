@@ -31,18 +31,23 @@ export const PAYHIP_COURSE_URL: string = '';
  * - SALE_OPENS_AT: miércoles 27 de enero de 2027 (el plan dice "martes", pero en 2027 el 27 cae miércoles). La venta abre al terminar la
  *   clase gratis en vivo. La hora de la clase aún no está decidida: 9:00 p. m.
  *   es un supuesto (clase a las 8:00 p. m. + 55 min). Ajustar cuando se fije.
- * - LIST_PRICE_ENDS_AT: 48 h después de abrir (viernes 29 de enero, misma hora).
- *   Hasta ahí, USD 97 (precio de la lista de espera).
+ * - LIST_COUPON_ENDS_AT: 48 h después de abrir (viernes 29 de enero, misma hora).
+ *   El precio público es USD 147 desde que abre; la lista de espera recibe por
+ *   correo un cupón de Payhip de USD 50 (paga USD 97) que vence a esta hora.
+ *   Ver talleres/lanzamiento/payhip-curso.md (opción A). La página solo avisa
+ *   del cupón; el descuento lo aplica Payhip.
  * - LAUNCH_PRICE_ENDS_AT: lunes 1 de febrero de 2027, 11:59:59 p. m. AST.
  *   Hasta ahí, USD 147.
  * - Después: USD 297.
  */
 export const SALE_OPENS_AT = new Date('2027-01-27T21:00:00-04:00');
-export const LIST_PRICE_ENDS_AT = new Date('2027-01-29T21:00:00-04:00');
+export const LIST_COUPON_ENDS_AT = new Date('2027-01-29T21:00:00-04:00');
 export const LAUNCH_PRICE_ENDS_AT = new Date('2027-02-01T23:59:59-04:00');
 
-export const PRICE_LIST_USD = 97;
 export const PRICE_LAUNCH_USD = 147;
+/** Descuento del cupón de la lista en Payhip: 147 - 50 = 97. */
+export const LIST_COUPON_DISCOUNT_USD = 50;
+export const LIST_COUPON_PRICE_USD = PRICE_LAUNCH_USD - LIST_COUPON_DISCOUNT_USD;
 export const PRICE_REGULAR_USD = 297;
 
 /** Mentoría 1 a 1 de 1 h: USD 100, USD 75 para quien compra el taller (cupón en Payhip). */
@@ -62,18 +67,23 @@ export const approxDop = (usd: number) => Math.round((usd * DOP_PER_USD) / 100) 
 
 export const TIMEZONE = 'America/Puerto_Rico';
 
+/**
+ * - before: aún no abre la venta.
+ * - list: abierta a USD 147 y el cupón de la lista (USD 97) sigue vigente.
+ * - launch: USD 147, el cupón ya venció.
+ * - regular: USD 297.
+ */
 export type SalePhase = 'before' | 'list' | 'launch' | 'regular';
 
 export const salePhaseAt = (now: Date): SalePhase => {
   if (now < SALE_OPENS_AT) return 'before';
-  if (now < LIST_PRICE_ENDS_AT) return 'list';
+  if (now < LIST_COUPON_ENDS_AT) return 'list';
   if (now <= LAUNCH_PRICE_ENDS_AT) return 'launch';
   return 'regular';
 };
 
 export const priceForPhase = (phase: SalePhase): number => {
-  if (phase === 'list') return PRICE_LIST_USD;
-  if (phase === 'launch') return PRICE_LAUNCH_USD;
+  if (phase === 'list' || phase === 'launch') return PRICE_LAUNCH_USD;
   return PRICE_REGULAR_USD;
 };
 
