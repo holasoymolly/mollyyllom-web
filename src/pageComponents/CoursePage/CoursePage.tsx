@@ -50,7 +50,7 @@ import {
   priceForPhase,
   salePhaseAt,
 } from "./pricing";
-import { EN, FAQ_ES, FOR_YOU, HOW, INCLUDES, MODULES, NOT_FOR_YOU, PATH, TOTAL_MINUTES } from "./copy";
+import { EN, FAQ_ES, FEED_GRID, FOR_YOU, HOW, INCLUDES, MODULES, NOT_FOR_YOU, PATH, SHOWCASE, ShowcaseItem, TOTAL_MINUTES } from "./copy";
 
 const COURSE_SLUG = 'diseno-con-ia';
 const INSTAGRAM_URL = 'https://www.instagram.com/holasoymolly';
@@ -291,29 +291,52 @@ const PRICE_ES: PriceCopy = {
   approx: (price) => `unos ${formatDop(approxDop(price))} (aprox.)`,
 };
 
-/** Brand-colour placeholders for the feed grid. Real screenshots replace them after 12 Jan 2027. */
-const FEED_TILES = [
-  'bg-indigo-950 text-violet-400',
-  'bg-violet-500 text-stone-200',
-  'bg-white text-indigo-950',
-  'bg-violet-400 text-indigo-950',
-  'bg-indigo-950 text-stone-200',
-  'bg-stone-300 text-violet-500',
-  'bg-white text-violet-500',
-  'bg-indigo-950 text-violet-400',
-  'bg-violet-500 text-indigo-950',
-];
+const isVideo = (src: string) => src.endsWith('.mp4');
+
+/**
+ * A feed reel: the poster sits underneath as a regular image, and the looping
+ * muted video paints over it once it has a frame. ProtectedImage has no poster
+ * prop, so stacking keeps the shared component untouched.
+ */
+const Reel: FC<{ item: ShowcaseItem; priority?: boolean; sizes: string }> = ({ item, priority, sizes }) => (
+  <>
+    {item.poster && (
+      <ProtectedImage src={item.poster} alt="" fill sizes={sizes} className="object-cover" priority={priority} />
+    )}
+    <div className="absolute inset-0">
+      <ProtectedImage src={item.src} alt={item.alt} fill className="object-cover" priority={priority} />
+    </div>
+  </>
+);
+
+/** The hero's phone: the MOLLIKEA reel in a frame, a feed cover tilted behind it. */
+const HeroPhone: FC = () => {
+  const reel = SHOWCASE.find((g) => g.items.some((i) => isVideo(i.src)))!.items[0];
+  return (
+    <div className="relative mx-auto -translate-x-8 lg:translate-x-0 w-[200px] sm:w-[230px] lg:w-[250px] shrink-0">
+      <div className="absolute -right-[34%] top-[18%] w-[74%] aspect-[4/5] rotate-[9deg] rounded-xl overflow-hidden shadow-2xl ring-1 ring-stone-200/10">
+        <ProtectedImage src="/img/talleres/feed/pbuy-1.webp" alt="Tome su turno, Q1 2027" fill sizes="200px" className="object-cover" />
+      </div>
+      <div className="relative aspect-[9/16] rounded-[2.2rem] border-[7px] border-stone-200/15 bg-black overflow-hidden shadow-[0_40px_90px_-30px_rgba(139,92,246,0.55)] rotate-[-3deg]">
+        <Reel item={reel} priority sizes="260px" />
+      </div>
+    </div>
+  );
+};
+
+const NO_SCROLLBAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
   <>
     {/* Hero */}
     <section className={`bg-indigo-950 text-stone-200 ${PAD} pt-20 pb-24 md:pt-28 md:pb-32`}>
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center gap-16 lg:gap-12">
+        <div className="flex-1 min-w-0">
         <motion.p className="text-violet-400 text-xs font-bold tracking-[0.3em] uppercase mb-6" {...fadeUp(0)}>
           Taller grabado · En español
         </motion.p>
         <motion.h1
-          className="text-[clamp(2.75rem,13vw,3.75rem)] sm:text-7xl md:text-8xl font-black leading-[0.9] tracking-tight mb-8"
+          className="text-[clamp(2.75rem,13vw,3.75rem)] sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl font-black leading-[0.9] tracking-tight mb-8"
           {...fadeUp(0.1)}
         >
           {COURSE_NAME}
@@ -330,6 +353,10 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
           >
             Ver precio y fechas ↓
           </a>
+        </motion.div>
+        </div>
+        <motion.div className="lg:pr-24" {...fadeUp(0.35)}>
+          <HeroPhone />
         </motion.div>
       </div>
     </section>
@@ -361,12 +388,16 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
             @holasoymolly →
           </a>
         </motion.div>
-        {/* TODO after 12 Jan 2027: replace the tiles with real feed screenshots (ProtectedImage). */}
-        <motion.div className="grid grid-cols-3 gap-1.5 md:gap-2" {...fadeUpView(0.1)} aria-label="Cuadrícula del feed">
-          {FEED_TILES.map((tile, i) => (
-            <div key={i} className={`${tile} aspect-[4/5] rounded-md md:rounded-lg flex flex-col justify-between p-2.5 md:p-4`}>
-              <span className="font-mono text-[9px] md:text-[10px] tracking-[0.2em] uppercase opacity-60">Pieza</span>
-              <span className="text-3xl md:text-5xl font-black leading-none">{String(i + 1).padStart(2, '0')}</span>
+        <motion.div className="grid grid-cols-3 gap-1 md:gap-1.5" {...fadeUpView(0.1)} aria-label="Cuadrícula del feed de @holasoymolly">
+          {FEED_GRID.map((piece) => (
+            <div key={piece.src} className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:rounded-md bg-white">
+              <ProtectedImage
+                src={piece.src}
+                alt={piece.alt}
+                fill
+                sizes="(min-width: 1024px) 200px, 33vw"
+                className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+              />
             </div>
           ))}
         </motion.div>
@@ -381,23 +412,23 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
           <H2 dark first="De la estrategia" second="a la campaña" className="mb-4" />
           <p className="text-slate-400 text-lg mb-12 md:mb-16">Primero, los fundamentos y tu estudio con agents.</p>
         </motion.div>
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {PATH.map((step, i) => {
             const Icon = ICONS[step.icon];
             return (
               <motion.li
                 key={step.title}
-                className="border border-stone-200/10 rounded-2xl p-6 md:p-8 flex flex-col gap-4 hover:border-violet-500/40 transition-colors"
+                className="border border-stone-200/10 rounded-2xl p-4 md:p-8 flex flex-col gap-3 md:gap-4 hover:border-violet-500/40 transition-colors"
                 {...fadeUpView(i * 0.08)}
               >
                 <div className="flex items-center justify-between">
-                  <span className="w-14 h-14 rounded-2xl bg-violet-500 flex items-center justify-center">
-                    <Icon size={28} className="text-stone-200" aria-hidden />
+                  <span className="w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-violet-500 flex items-center justify-center">
+                    <Icon size={24} className="text-stone-200" aria-hidden />
                   </span>
-                  <span className="text-stone-200/15 text-5xl font-black leading-none">{i + 1}</span>
+                  <span className="text-stone-200/15 text-4xl md:text-5xl font-black leading-none">{i + 1}</span>
                 </div>
-                <h3 className="text-2xl font-black">{step.title}</h3>
-                <p className="text-slate-400 text-base leading-snug">{step.line}</p>
+                <h3 className="text-lg md:text-2xl font-black leading-tight">{step.title}</h3>
+                <p className="text-slate-400 text-sm md:text-base leading-snug">{step.line}</p>
               </motion.li>
             );
           })}
@@ -425,6 +456,87 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
             ))}
           </ol>
         </details>
+      </div>
+    </section>
+
+    {/* What you'll be able to make: Molly's own pieces, by kind, no process. */}
+    <section className={`bg-stone-200 ${PAD} py-20 md:py-28 overflow-hidden`}>
+      <div className="max-w-6xl mx-auto">
+        <motion.div {...fadeUpView(0)}>
+          <Kicker>Lo que vas a poder hacer</Kicker>
+          <H2 first="Esto lo hice yo." second="Después, lo haces tú." />
+        </motion.div>
+        <div className="flex flex-col gap-10 md:flex-row md:flex-wrap md:gap-x-8 md:gap-y-12">
+          {SHOWCASE.map((group, g) => (
+            <motion.div key={group.label} className="flex flex-col gap-3 min-w-0" {...fadeUpView(Math.min(g * 0.05, 0.25))}>
+              <p className="text-indigo-950 text-xs font-bold tracking-[0.2em] uppercase">{group.label}</p>
+              <div
+                className={`flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 md:mx-0 md:px-0 md:scroll-px-0 md:overflow-visible ${NO_SCROLLBAR}`}
+              >
+                {group.items.map((item) => (
+                  <div
+                    key={item.src}
+                    className={`relative snap-start shrink-0 h-[300px] md:h-[210px] lg:h-[240px] overflow-hidden rounded-lg bg-white shadow-[0_10px_30px_-15px_rgba(30,27,75,0.35)] ${
+                      isVideo(item.src) ? 'aspect-[9/16]' : 'aspect-[4/5]'
+                    }`}
+                  >
+                    {isVideo(item.src) ? (
+                      <Reel item={item} sizes="(min-width: 1024px) 135px, 170px" />
+                    ) : (
+                      <ProtectedImage
+                        src={item.src}
+                        alt={item.alt}
+                        fill
+                        sizes="(min-width: 1024px) 192px, 240px"
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* What's included */}
+    <section className={`bg-indigo-950 text-stone-200 ${PAD} py-20 md:py-28`}>
+      <div className="max-w-6xl mx-auto">
+        <motion.div {...fadeUpView(0)}>
+          <Kicker dark>Qué incluye</Kicker>
+          <H2 dark first="Los videos, y lo que" second="te llevas a tu estudio" />
+        </motion.div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          {INCLUDES.map((item, i) => {
+            const Icon = ICONS[item.icon];
+            return (
+              <motion.div
+                key={item.title}
+                className="border border-stone-200/10 rounded-2xl p-5 md:p-6 flex flex-col gap-3 hover:border-violet-500/40 transition-colors"
+                {...fadeUpView(Math.min(i * 0.05, 0.3))}
+              >
+                <Icon size={30} className="text-violet-400" aria-hidden />
+                <h3 className="text-stone-200 font-bold text-base md:text-lg leading-snug">{item.title}</h3>
+                <p className="text-slate-400 text-sm leading-snug">{item.line}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+        {/* How it works: four icons, folded in here to keep the light/dark rhythm. */}
+        <div className="mt-14 pt-10 border-t border-stone-200/10 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {HOW.map((item, i) => {
+            const Icon = ICONS[item.icon];
+            return (
+              <motion.div key={item.label} className="flex items-center gap-4" {...fadeUpView(i * 0.06)}>
+                <span className="w-14 h-14 rounded-full bg-violet-500 flex items-center justify-center shrink-0">
+                  <Icon size={26} className="text-stone-200" aria-hidden />
+                </span>
+                <span className="text-stone-200 font-bold text-base md:text-lg leading-snug">{item.label}</span>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
 
@@ -459,54 +571,6 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
       </div>
     </section>
 
-    {/* What's included */}
-    <section className={`bg-indigo-950 text-stone-200 ${PAD} py-20 md:py-28`}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div {...fadeUpView(0)}>
-          <Kicker dark>Qué incluye</Kicker>
-          <H2 dark first="Los videos, y lo que" second="te llevas a tu estudio" />
-        </motion.div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-          {INCLUDES.map((item, i) => {
-            const Icon = ICONS[item.icon];
-            return (
-              <motion.div
-                key={item.title}
-                className="border border-stone-200/10 rounded-2xl p-5 md:p-6 flex flex-col gap-3 hover:border-violet-500/40 transition-colors"
-                {...fadeUpView(Math.min(i * 0.05, 0.3))}
-              >
-                <Icon size={30} className="text-violet-400" aria-hidden />
-                <h3 className="text-stone-200 font-bold text-base md:text-lg leading-snug">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-snug">{item.line}</p>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    {/* Format */}
-    <section className={`bg-stone-200 ${PAD} py-20 md:py-24`}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div {...fadeUpView(0)}>
-          <Kicker>Cómo funciona</Kicker>
-          <H2 first="Grabado," second="y a tu ritmo" />
-        </motion.div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {HOW.map((item, i) => {
-            const Icon = ICONS[item.icon];
-            return (
-              <motion.div key={item.label} className="flex flex-col items-start gap-4" {...fadeUpView(i * 0.06)}>
-                <span className="w-16 h-16 rounded-full bg-white flex items-center justify-center">
-                  <Icon size={30} className="text-violet-500" aria-hidden />
-                </span>
-                <span className="text-indigo-950 font-bold text-lg leading-snug">{item.label}</span>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
 
     {/* About */}
     <section className="flex flex-col md:flex-row bg-indigo-950 md:min-h-[460px]">

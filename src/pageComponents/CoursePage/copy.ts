@@ -131,3 +131,73 @@ export const EN = {
   spanishNote: 'Heads up: the videos, the templates and the support are in Spanish.',
   readSpanish: 'Read the full page in Spanish →',
 };
+
+/**
+ * Molly's own feed pieces (no clients, no Aerosol brands), chosen by the
+ * workshop team on 12 Nov 2026 and copied from talleres/lanzamiento/feed-para-la-web/.
+ * Ordered so light and dark covers alternate in the 3×3 grid.
+ */
+const FEED = '/img/talleres/feed';
+
+export const FEED_GRID: { src: string; alt: string }[] = [
+  { src: `${FEED}/aA-1.webp`, alt: 'Anexo editorial: En casa de herrero, cuchillo de palo' },
+  { src: `${FEED}/p00-1.webp`, alt: 'MOLLIKEA: kit de marca con personaje' },
+  { src: `${FEED}/prx-1.webp`, alt: 'Mollycilina: empaque en 3D' },
+  { src: `${FEED}/v01-1.webp`, alt: 'Cómic de Venenito' },
+  { src: `${FEED}/aD-1.webp`, alt: 'Anexo editorial: Desde el Caribe, para el mundo' },
+  { src: `${FEED}/pfaq-1.webp`, alt: 'Lo que más me preguntan por DM' },
+  { src: `${FEED}/pmp-1.webp`, alt: 'Materia prima' },
+  { src: `${FEED}/pmol-1.webp`, alt: 'Hola, soy Molly' },
+  { src: `${FEED}/ptr-1.webp`, alt: 'Solución de problemas' },
+];
+
+export type ShowcaseItem = { src: string; alt: string; poster?: string };
+
+/** "Lo que vas a poder hacer": one row per kind of piece, label of 2 to 4 words. */
+export const SHOWCASE: { label: string; items: ShowcaseItem[] }[] = [
+  {
+    label: 'Una marca con personaje',
+    items: [
+      { src: `${FEED}/p00-1.webp`, alt: 'Portada del kit de marca MOLLIKEA' },
+      { src: `${FEED}/p00-3.webp`, alt: 'Sistema de íconos de MOLLIKEA' },
+      { src: `${FEED}/p01-1.webp`, alt: 'Piezas incluidas, ilustradas' },
+    ],
+  },
+  {
+    label: 'Producto en 3D',
+    items: [
+      { src: `${FEED}/prx-1.webp`, alt: 'Empaque de Mollycilina en 3D' },
+      { src: `${FEED}/prx-7.webp`, alt: 'Receta con la marca' },
+    ],
+  },
+  {
+    label: 'Carruseles editoriales',
+    items: [
+      { src: `${FEED}/aA-1.webp`, alt: 'En casa de herrero, cuchillo de palo' },
+      { src: `${FEED}/aB-1.webp`, alt: 'LoRA es un brand book para la IA' },
+      { src: `${FEED}/aC-1.webp`, alt: 'El tiempo no es la variable' },
+      { src: `${FEED}/aD-1.webp`, alt: 'Desde el Caribe, para el mundo' },
+    ],
+  },
+  {
+    label: 'Reels animados',
+    items: [
+      { src: `${FEED}/reel-manual.mp4`, poster: `${FEED}/reel-manual-poster.webp`, alt: 'Reel: instrucciones ilustradas de MOLLIKEA' },
+      { src: `${FEED}/reel-revision.mp4`, poster: `${FEED}/reel-revision-poster.webp`, alt: 'Reel: Instagram cambió, tipografía en movimiento' },
+    ],
+  },
+  {
+    label: 'Ilustración y cómic',
+    items: [
+      { src: `${FEED}/v01-1.webp`, alt: 'Venenito, cómic' },
+      { src: `${FEED}/v03-1.webp`, alt: 'Venenito frente a la compu, cómic' },
+    ],
+  },
+  {
+    label: 'Fotos con criterio',
+    items: [
+      { src: `${FEED}/random-01.webp`, alt: 'Foto de stickers y anillos' },
+      { src: `${FEED}/04-cafecito.webp`, alt: 'Foto de un cafecito' },
+    ],
+  },
+];
