@@ -54,6 +54,17 @@ export const trackNewsletterSignupSubmitted = (location: Surface, lang: Language
 export const trackWaitlistSignupSubmitted = (location: Surface, lang: Language) =>
   track('Waitlist Signup Submitted', { location, lang });
 
+/**
+ * Clicked the buy button on a workshop sales page (/talleres/<slug>), which
+ * opens the Payhip checkout. `priceUsd` is the price shown at that moment, so
+ * the list, launch and regular windows can be told apart in one series.
+ */
+export const trackCoursePurchaseClicked = (
+  courseSlug: string,
+  priceUsd: number,
+  lang: Language,
+) => track('Course Purchase Clicked', { location: 'talleres', courseSlug, priceUsd, lang });
+
 /** Opened a downloadable asset from /descargas. */
 export const trackAssetDownloaded = (
   assetTitle: string,
