@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { TransitionLink } from "@/components/TransitionLink";
-import { FC, ReactNode, startTransition, useEffect, useState } from "react";
+import { FC, ReactNode, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import type { IconType } from "react-icons";
@@ -48,8 +48,8 @@ import {
   approxDop,
   formatDeadline,
   priceForPhase,
-  salePhaseAt,
 } from "./pricing";
+import { useSalePhase } from "./useSalePhase";
 import { EN, FAQ_ES, FEED_GRID, FOR_YOU, HOW, INCLUDES, MODULES, NOT_FOR_YOU, PATH, SHOWCASE, ShowcaseItem, TOTAL_MINUTES } from "./copy";
 
 const COURSE_SLUG = 'diseno-con-ia';
@@ -89,30 +89,6 @@ const fadeUpView = (delay = 0) => ({
   viewport: { once: true },
   transition: { duration: 0.6, delay, ease },
 });
-
-const PHASES: SalePhase[] = ['before', 'list', 'launch', 'regular'];
-
-/**
- * The sale phase, computed in the visitor's browser so the static page flips
- * price at the exact minute without a redeploy. Null until mounted, so the
- * server render never bakes in a price. Outside production, `?fase=` forces a
- * phase (before | list | launch | regular) to preview each state.
- */
-const useSalePhase = (): SalePhase | null => {
-  const [phase, setPhase] = useState<SalePhase | null>(null);
-  useEffect(() => {
-    const forced = new URLSearchParams(window.location.search).get('fase') as SalePhase | null;
-    if (process.env.NODE_ENV !== 'production' && forced && PHASES.includes(forced)) {
-      setPhase(forced);
-      return;
-    }
-    const tick = () => setPhase(salePhaseAt(new Date()));
-    tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
-  }, []);
-  return phase;
-};
 
 const formatUsd = (n: number) => `USD ${n}`;
 const formatDop = (n: number) => `RD$ ${n.toLocaleString('en-US')}`;
