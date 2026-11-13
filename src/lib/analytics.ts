@@ -50,9 +50,16 @@ export const trackEmailCTAClicked = (location: Surface, lang: Language) =>
 export const trackNewsletterSignupSubmitted = (location: Surface, lang: Language) =>
   track('Newsletter Signup Submitted', { location, lang });
 
-/** Submitted the email form of the workshops waitlist on /talleres (sent to Kit). */
-export const trackWaitlistSignupSubmitted = (location: Surface, lang: Language) =>
-  track('Waitlist Signup Submitted', { location, lang });
+/**
+ * Submitted a workshops waitlist form on /talleres (sent to Kit). `list` tells
+ * the waitlists apart: 'diseno' was the design workshop's (until the 12 Jan
+ * 2027 reveal; older events carry no `list`), 'general' the general workshop's.
+ */
+export const trackWaitlistSignupSubmitted = (
+  location: Surface,
+  lang: Language,
+  list?: 'diseno' | 'general',
+) => track('Waitlist Signup Submitted', list ? { location, lang, list } : { location, lang });
 
 /**
  * Clicked the buy button on a workshop sales page (/talleres/<slug>), which

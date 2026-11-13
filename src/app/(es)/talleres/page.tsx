@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { WaitlistPage } from "@/pageComponents/WaitlistPage";
+import { WorkshopsPage } from "@/pageComponents/WorkshopsPage";
 import { languageAlternates } from "@/i18n/metadata";
 
 export const metadata: Metadata = {
-  title: "En enero | MOLLY YLLOM",
+  title: "Talleres de IA | MOLLY YLLOM",
   description:
-    "Desde noviembre salgo casi todos los días en tu feed. En enero te cuento cómo lo hice. Apúntate y te enteras primero.",
+    "Talleres grabados, en español, para aprender a dirigir la IA. Diseño con IA, de logo a campaña, y un taller para quien no diseña.",
   alternates: { canonical: "/talleres", languages: languageAlternates("/talleres") },
   openGraph: {
-    title: "Te tengo que contar algo | MOLLY YLLOM",
-    description: "En enero te cuento cómo hice todo lo que publiqué estos meses. Apúntate y te enteras primero.",
+    title: "Talleres de IA | MOLLY YLLOM",
+    description: "Aprende a dirigir la IA, con lo que uso en mi trabajo. Talleres grabados, en español.",
     url: "/talleres",
     locale: "es_ES",
     alternateLocale: "en_US",
@@ -17,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <WaitlistPage />;
+  return <WorkshopsPage />;
 }
