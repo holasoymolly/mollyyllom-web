@@ -22,10 +22,11 @@
 export const KIT_WAITLIST_FORM_ID: string = '10170146';
 
 /**
- * Waitlist of the general workshop (out in March 2027). Not created in Kit
- * yet: paste the id here once the form exists, with the same redirects as above.
+ * "Lista de espera · Taller general (web)": waitlist of the general workshop
+ * (out in March 2027). Created on 13 Nov 2026 by duplicating the form above,
+ * so it keeps the same redirects (?lista=ok and ?lista=confirmada).
  */
-export const KIT_GENERAL_WAITLIST_FORM_ID: string = '';
+export const KIT_GENERAL_WAITLIST_FORM_ID: string = '10185067';
 
 /** "Newsletter · Web (footer)": shows its own success state, no redirect. */
 export const KIT_NEWSLETTER_FORM_ID: string = '10170155';
