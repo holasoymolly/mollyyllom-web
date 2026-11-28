@@ -5463,11 +5463,11 @@ const rodaiProject: Project = {
   outcomeEn: ["The new header has been up on @rodaimeme since 28 October 2026."],
   credits: [
     "Logo, personaje y dirección de arte: Molly Yllom",
-    "Producto y desarrollo de la web, comunidad y textos de @rodaimeme: equipo de Aerosol",
+    "Producto y desarrollo de la web, comunidad y textos de @rodaimeme: Aerosol",
   ],
   creditsEn: [
     "Logo, character and art direction: Molly Yllom",
-    "Product and web development, community and copy for @rodaimeme: the Aerosol team",
+    "Product and web development, community and copy for @rodaimeme: Aerosol",
   ],
   portfolioImage: "/img/projects/rodai/rodai-logo-animado.mp4",
   heroImage: "/img/projects/rodai/rodai-x-MY-01.webp",
