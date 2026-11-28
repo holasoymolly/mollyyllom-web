@@ -532,8 +532,8 @@ const ciudadFielStory: CaseStory = {
         {
           kind: "palette",
           colors: [
-            { name: { es: "Verde menta", en: "Mint green" }, hex: "#29CDB5", codes: ["RGB 41 205 181", "CMYK 65.62 0 39.79 0", "Pantone Green C 60 %"] },
-            { name: { es: "Rojo cálido", en: "Warm red" }, hex: "#FF5D4A", codes: ["RGB 255 93 74", "CMYK 0 78.59 70.68 0", "Pantone Warm Red C 90 %"] },
+            { name: { es: "Verde menta", en: "Mint green" }, hex: "#29CDB5", codes: ["RGB 41 205 181", "CMYK 66 0 40 0", "Pantone Green C 60 %"] },
+            { name: { es: "Rojo cálido", en: "Warm red" }, hex: "#FF5D4A", codes: ["RGB 255 93 74", "CMYK 0 79 71 0", "Pantone Warm Red C 90 %"] },
           ],
         },
         {
@@ -7108,10 +7108,10 @@ const inetxusStory: CaseStory = {
         {
           kind: "palette",
           colors: [
-            { name: { es: "Navy", en: "Navy" }, hex: "#0A2240", codes: ["RGB 10 34 64", "CMYK 98.54 84.03 45.37 51.17", "Pantone 289 C"] },
-            { name: { es: "Azul", en: "Blue" }, hex: "#243BB2", codes: ["RGB 36 59 178", "CMYK 92.2 84.41 0 0", "Pantone 2126 C"] },
-            { name: { es: "Naranja", en: "Orange" }, hex: "#FF9D1B", codes: ["RGB 255 157 27", "CMYK 0 45.63 95.93 0", "Pantone 1375 C"] },
-            { name: { es: "Gris claro", en: "Light grey" }, hex: "#E2E3E5", codes: ["RGB 226 227 229", "CMYK 10.94 6.93 6.82 0", "Pantone Black 6 C 10 %"] },
+            { name: { es: "Navy", en: "Navy" }, hex: "#0A2240", codes: ["RGB 10 34 64", "CMYK 99 84 45 51", "Pantone 289 C"] },
+            { name: { es: "Azul", en: "Blue" }, hex: "#243BB2", codes: ["RGB 36 59 178", "CMYK 92 84 0 0", "Pantone 2126 C"] },
+            { name: { es: "Naranja", en: "Orange" }, hex: "#FF9D1B", codes: ["RGB 255 157 27", "CMYK 0 46 96 0", "Pantone 1375 C"] },
+            { name: { es: "Gris claro", en: "Light grey" }, hex: "#E2E3E5", codes: ["RGB 226 227 229", "CMYK 11 7 7 0", "Pantone Black 6 C 10 %"] },
             { name: { es: "Negro", en: "Black" }, hex: "#000000", codes: ["RGB 0 0 0", "CMYK 100 100 100 100"] },
           ],
         },
@@ -7770,18 +7770,18 @@ const momStory: CaseStory = {
         {
           kind: "palette",
           colors: [
-            { name: { es: "Amarillo", en: "Yellow" }, hex: "#EBE70E", codes: ["RGB 235 231 14", "CMYK 8.76 1.78 99.05 0", "Pantone P 166-8 C"] },
+            { name: { es: "Amarillo", en: "Yellow" }, hex: "#EBE70E", codes: ["RGB 235 231 14", "CMYK 9 2 99 0", "Pantone P 166-8 C"] },
             { name: { es: "Negro", en: "Black" }, hex: "#231F20", codes: ["RGB 35 31 32", "Pantone P Process Black C"] },
-            { name: { es: "Verde", en: "Green" }, hex: "#BCD941", codes: ["RGB 188 217 65", "CMYK 25.35 1.94 92.9 0", "Pantone P 163-8 C"] },
-            { name: { es: "Azul", en: "Blue" }, hex: "#3BABBB", codes: ["RGB 59 171 187", "CMYK 62.97 13.3 19.52 1.9", "Pantone P 119-4 U"] },
-            { name: { es: "Magenta", en: "Magenta" }, hex: "#BC0871", codes: ["RGB 188 8 113", "CMYK 16.3 100 18.97 10.4", "Pantone P 76-8 C"] },
-            { name: { es: "Gris", en: "Gray" }, hex: "#EFEFEF", codes: ["RGB 239 239 239", "CMYK 3.98 2.6 2.59 0", "Pantone 877 C 13 %"] },
+            { name: { es: "Verde", en: "Green" }, hex: "#BCD941", codes: ["RGB 188 217 65", "CMYK 25 2 93 0", "Pantone P 163-8 C"] },
+            { name: { es: "Azul", en: "Blue" }, hex: "#3BABBB", codes: ["RGB 59 171 187", "CMYK 63 13 20 2", "Pantone P 119-4 U"] },
+            { name: { es: "Magenta", en: "Magenta" }, hex: "#BC0871", codes: ["RGB 188 8 113", "CMYK 16 100 19 10", "Pantone P 76-8 C"] },
+            { name: { es: "Gris", en: "Gray" }, hex: "#EFEFEF", codes: ["RGB 239 239 239", "CMYK 4 3 3 0", "Pantone 877 C 13 %"] },
           ],
         },
         {
           kind: "wall",
           width: "wide",
-          columns: { desktop: 5, phone: 1 },
+          columns: { desktop: 5, phone: 3 },
           ratio: "4/3",
           items: [
             { src: `${MOP}/color-amarillo.webp`, title: { es: "Sobre el amarillo", en: "On the yellow" } },
