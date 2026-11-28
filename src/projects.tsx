@@ -7961,6 +7961,79 @@ const bhMobiliarioProject: Project = {
   ],
 };
 
+/**
+ * Maria Lunares told in chapters (F3). There is no vector of this logo (the
+ * ring with the name; the EPK's "ML" monogram is a later mark), and every
+ * file carries it small, so the logo appears in its own animation, alone at
+ * its real size, and the mockups (which show it large) carry the case.
+ */
+const ML = "/img/projects/maria-lunares";
+const mlScene: Bilingual = { es: "Montaje", en: "Mockup" };
+const mariaLunaresStory: CaseStory = {
+  cover: {
+    variant: "top",
+    // Borrador para Molly
+    promise: {
+      es: "Una artista, un nombre que viene de la luna y una marca en blanco y negro.",
+      en: "An artist, a name taken from the moon, and a brand in black and white.",
+    },
+    media: `${ML}/maria-lunares-tshirt-mockup.webp`,
+  },
+  chapters: [
+    {
+      id: "nombre",
+      label: { es: "El nombre", en: "The name" },
+      // Títulos de capítulo: borrador para Molly
+      heading: { es: "Mares que no son mares.", en: "Seas that aren't seas." },
+      text: {
+        es: "Viene del latín y significa Mares Lunares. Los primeros astrónomos les llamaron así a las manchas de la Luna porque parecen grandes concentraciones de agua, pero no lo son. Son planicies extensas, oscuras y basálticas, resultado de impactos de meteoritos.",
+        en: "It comes from Latin and means Lunar Seas. Early astronomers named the moon's dark patches this way because they resemble large concentrations of water, but they are not. They are vast, dark, basaltic plains formed by meteorite impacts.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${ML}/ml-logo-x-my-01.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En el cielo de la marca", en: "On the brand's night sky" } } },
+      ],
+    },
+    {
+      id: "identidad",
+      label: { es: "La identidad", en: "The identity" },
+      heading: { es: "Lo que se ve desde afuera.", en: "What you see from the outside." },
+      text: {
+        es: "Maria Lunares representa esa vista que desde una perspectiva exterior, un ser humano puede parecer algo que no es lo que realmente es.",
+        en: "Maria Lunares represents the view that from an outside perspective, a human being can appear to be something other than what they truly are.",
+      },
+      blocks: [
+        { kind: "image", size: "solo", image: { src: `${ML}/ml-logo-animado-1x1-1.mp4`, title: { es: "Logo animado", en: "Animated logo" }, detail: { es: "En movimiento", en: "In motion" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "4/5",
+          items: [
+            { src: `${ML}/maria-lunares-lp-mockup.webp`, title: { es: "Vinilo", en: "Vinyl" }, detail: mlScene },
+            { src: `${ML}/maria-lunares-hoodie-mockup.webp`, title: { es: "Hoodie", en: "Hoodie" }, detail: mlScene },
+          ],
+        },
+      ],
+    },
+    {
+      id: "universo",
+      label: { es: "El universo", en: "The universe" },
+      heading: { es: "En blanco y negro.", en: "In black and white." },
+      // Borrador para Molly
+      text: {
+        es: "Todo vive en blanco y negro, como una foto de la luna. El círculo del logo se repite en la ropa, en el vinilo y en las tazas, sin otro color al lado.",
+        en: "Everything lives in black and white, like a photo of the moon. The logo's ring repeats on clothes, on the record and on mugs, with no other color next to it.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${ML}/maria-lunares-black-sweater-mokcup.webp`, title: { es: "Suéter", en: "Sweater" }, detail: { es: "Montaje, de frente y de espalda", en: "Mockup, front and back" } } },
+      ],
+    },
+  ],
+  closing: {
+    image: { src: `${ML}/maria-lunares-two-mugs-mockup.webp`, title: { es: "Tazas", en: "Mugs" }, detail: mlScene },
+  },
+};
+
 const mlLogoProject: Project = {
   slug: "maria-lunares",
   title: "Maria Lunares",
@@ -8019,6 +8092,7 @@ const mlLogoProject: Project = {
     "/img/projects/maria-lunares/maria-lunares-two-mugs-mockup.webp",
     "/img/projects/maria-lunares/maria-lunares-black-sweater-mokcup.webp",
   ],
+  story: mariaLunaresStory,
 };
 
 const cdtLogoProject: Project = {
