@@ -9631,12 +9631,13 @@ const advancedStory: CaseStory = {
       blocks: [
         { kind: "image", size: "wide", image: { src: `${ATSP}/papeleria.webp`, title: { es: "Papelería", en: "Stationery" }, detail: { es: "Carta, tarjetas y sobres", en: "Letterhead, cards and envelopes" } } },
         {
-          kind: "pairs",
-          static: true,
+          kind: "wall",
           width: "wide",
-          label: { es: "Sello y botella", en: "Stamp and bottle" },
+          columns: { desktop: 2, phone: 1 },
+          ratio: "3/2",
           items: [
-            { title: { es: "En la consulta", en: "Around the practice" }, a: { src: `${ATS}/atosf-stamp-mockup.webp`, title: { es: "Sello", en: "Stamp" }, detail: atsMockup }, b: { src: `${ATS}/atosf-thermo-mockup.webp`, title: { es: "Botella", en: "Bottle" }, detail: atsMockup } },
+            { src: `${ATS}/atosf-stamp-mockup.webp`, title: { es: "Sello", en: "Stamp" }, detail: atsMockup },
+            { src: `${ATS}/atosf-thermo-mockup.webp`, title: { es: "Botella", en: "Bottle" }, detail: atsMockup },
           ],
         },
         { kind: "image", size: "bleed", image: { src: `${ATSP}/logo-horizontal-azul.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "En negativo, sobre azul profundo", en: "Reversed, on deep blue" } } },
