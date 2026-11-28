@@ -7537,7 +7537,7 @@ const neustackStory: CaseStory = {
         en: "Neustack needed to modernize its image without becoming another company. The brief was to update, not reinvent: keep the simplicity it already had and give it a more confident read.",
       },
       blocks: [
-        { kind: "image", size: "bleed", image: { src: `${NS}/neustack-exterior-street-screen-sign-mockup.webp`, title: { es: "Pantalla en la calle", en: "Street screen" }, detail: nsScene } },
+        { kind: "image", size: "bleed", image: { src: `${NS}/neustack-stationary-mockup.webp`, title: { es: "Papelería", en: "Stationery" }, detail: nsScene } },
       ],
     },
     {
@@ -7580,7 +7580,6 @@ const neustackStory: CaseStory = {
             { name: { es: "Morado", en: "Purple" }, hex: "#A43AFF", codes: ["RGB 164 58 255", "Pantone 265 C"] },
           ],
         },
-        { kind: "image", size: "bleed", image: { src: `${NS}/neustack-stationary-mockup.webp`, title: { es: "Papelería", en: "Stationery" }, detail: nsScene } },
         {
           kind: "wall",
           width: "wide",
@@ -8288,7 +8287,7 @@ const mariaLunaresStory: CaseStory = {
         en: "It comes from Latin and means Lunar Seas. Early astronomers named the moon's dark patches this way because they resemble large concentrations of water, but they are not. They are vast, dark, basaltic plains formed by meteorite impacts.",
       },
       blocks: [
-        { kind: "image", size: "bleed", image: { src: `${ML}/ml-logo-x-my-01.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En el cielo de la marca", en: "On the brand's night sky" } } },
+        { kind: "image", size: "bleed", image: { src: `${ML}/piezas/cielo.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En el cielo de la marca", en: "On the brand's night sky" } } },
       ],
     },
     {
@@ -8300,6 +8299,7 @@ const mariaLunaresStory: CaseStory = {
         en: "Maria Lunares represents the view that from an outside perspective, a human being can appear to be something other than what they truly are.",
       },
       blocks: [
+        { kind: "image", size: "bleed", image: { src: `${ML}/piezas/logo-negro.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En blanco sobre negro", en: "White on black" } } },
         { kind: "image", size: "solo", image: { src: `${ML}/ml-logo-animado-1x1-1.mp4`, title: { es: "Logo animado", en: "Animated logo" }, detail: { es: "En movimiento", en: "In motion" } } },
         {
           kind: "wall",
@@ -8311,6 +8311,21 @@ const mariaLunaresStory: CaseStory = {
             { src: `${ML}/maria-lunares-hoodie-mockup.webp`, title: { es: "Hoodie", en: "Hoodie" }, detail: mlScene },
           ],
         },
+      ],
+    },
+    {
+      id: "web",
+      label: { es: "La web", en: "The website" },
+      heading: { es: "marialunares.com", en: "marialunares.com" },
+      // Borrador para Molly
+      text: {
+        es: "La web la diseñé y la programé yo, en Next.js, con la misma noche de la marca: fondo negro, letra blanca y el anillo arriba a la izquierda. Ahí viven la música, los videos y las fotos, y cada canción tiene su página con la letra y su botón para comprarla.",
+        en: "I designed and coded the website myself, in Next.js, with the same night as the brand: black ground, white type and the ring in the top left corner. The music, videos and photos live there, and every song has its own page with the lyrics and a button to buy it.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${ML}/piezas/web-dispositivos.webp`, title: { es: "Inicio y Música", en: "Home and Music" }, detail: { es: "Capturas del sitio en vivo", en: "Screenshots of the live site" } } },
+        { kind: "image", size: "wide", image: { src: `${ML}/piezas/web-raices.webp`, title: { es: "La página de «Raíces»", en: "The «Raíces» page" }, detail: { es: "Captura del sitio en vivo", en: "Screenshot of the live site" } } },
+        { kind: "image", size: "solo", image: { src: `${ML}/piezas/raices-fotograma.webp`, title: { es: "«Raíces»", en: "«Raíces»" }, detail: { es: "Video oficial: ilustración de Lorena La Chill, animación mía", en: "Official video: illustration by Lorena La Chill, animation by me" } } },
       ],
     },
     {
