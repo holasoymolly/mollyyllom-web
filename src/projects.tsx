@@ -6577,6 +6577,8 @@ const posStory: CaseStory = {
       es: "Una empresa que construye espacios, y una O que se volvió edificio.",
       en: "A company that builds spaces, and an O that became a building.",
     },
+    // The symbol at about 40 % of the height, so it reads on phones too (heroImage stays for OG and the grid)
+    media: `${POP}/portada.webp`,
   },
   origin: {
     label: { es: "Así empezó", en: "Where it began" },
@@ -6664,13 +6666,13 @@ const posStory: CaseStory = {
         en: "Then came the part that barely shows: softening corners, building the lockups, choosing color and type, and taking it onto signs, doors, business cards, the truck and T-shirts to check that it holds up off the screen.",
       },
       blocks: [
+        // No carousel: on phones the large carousel crops horizontal pieces (QA 28 nov), so each piece shows whole
+        { kind: "image", size: "solo", image: { src: `${PO}/pos-camion-mockup.webp`, title: { es: "Camión", en: "Truck" }, detail: poScene } },
         {
-          kind: "carousel",
-          large: true,
+          kind: "wall",
           width: "wide",
-          label: { es: "El logo en uso", en: "The logo at work" },
+          columns: { desktop: 2, phone: 1 },
           items: [
-            { src: `${PO}/pos-camion-mockup.webp`, title: { es: "Camión", en: "Truck" }, detail: poScene },
             { src: `${PO}/pos-camisetas-mockup.webp`, title: { es: "Camisetas", en: "T-shirts" }, detail: poScene },
             { src: `${PO}/pos-tarjetas-mockup.webp`, title: { es: "Tarjetas", en: "Business cards" }, detail: poScene },
           ],
@@ -6690,7 +6692,7 @@ const posStory: CaseStory = {
     },
   ],
   closing: {
-    image: { src: `${PO}/pos-x-MY-01.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "Sobre el carbón", en: "On the charcoal" } },
+    image: { src: `${POP}/cierre-naranja.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "En blanco sobre el naranja, a escala de fachada", en: "White on the orange, at facade scale" } },
   },
 };
 
