@@ -9583,7 +9583,7 @@ const advancedStory: CaseStory = {
         en: "Advanced Therapy of South Florida is a psychological services center. As with any brand dealing in people's trust, the design had to convey seriousness without turning cold, because someone looking for therapy does not need to be intimidated.",
       },
       blocks: [
-        { kind: "image", size: "bleed", image: { src: `${ATS}/atosf-emboss-mockup.webp`, title: { es: "Símbolo en relieve", en: "Embossed symbol" }, detail: atsMockup } },
+        { kind: "image", size: "bleed", image: { src: `${ATS}/atosf-stamp-mockup.webp`, title: { es: "Sello", en: "Stamp" }, detail: atsMockup } },
       ],
     },
     {
@@ -9630,16 +9630,7 @@ const advancedStory: CaseStory = {
       },
       blocks: [
         { kind: "image", size: "wide", image: { src: `${ATSP}/papeleria.webp`, title: { es: "Papelería", en: "Stationery" }, detail: { es: "Carta, tarjetas y sobres", en: "Letterhead, cards and envelopes" } } },
-        {
-          kind: "wall",
-          width: "wide",
-          columns: { desktop: 2, phone: 1 },
-          ratio: "3/2",
-          items: [
-            { src: `${ATS}/atosf-stamp-mockup.webp`, title: { es: "Sello", en: "Stamp" }, detail: atsMockup },
-            { src: `${ATS}/atosf-thermo-mockup.webp`, title: { es: "Botella", en: "Bottle" }, detail: atsMockup },
-          ],
-        },
+        { kind: "image", size: "solo", image: { src: `${ATS}/atosf-thermo-mockup.webp`, title: { es: "Botella", en: "Bottle" }, detail: atsMockup } },
         { kind: "image", size: "bleed", image: { src: `${ATSP}/logo-horizontal-azul.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "En negativo, sobre azul profundo", en: "Reversed, on deep blue" } } },
       ],
     },
