@@ -8636,6 +8636,7 @@ const distopiaStory: CaseStory = {
         en: "From the logo to digital and physical graphic pieces, as well as murals and print materials, I had the opportunity to develop a vibrant and distinctive visual identity for the brand.",
       },
       blocks: [
+        { kind: "image", size: "bleed", image: { src: `${DSTP}/mural.webp`, title: { es: "Mural Cultura Distopia", en: "Cultura Distopia mural" }, detail: dstMockup } },
         { kind: "image", size: "solo", image: { src: `${DST}/distopia-posters-mockup.webp`, title: { es: "Afiches", en: "Posters" }, detail: dstMockup } },
       ],
     },
