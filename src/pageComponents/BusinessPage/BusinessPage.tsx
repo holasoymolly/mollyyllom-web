@@ -124,7 +124,7 @@ export const BusinessPage: FC<{ cases: GridItem[] }> = ({ cases }) => {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-4 md:p-6 bg-gradient-to-t from-indigo-950/90 to-transparent">
+              <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-10 md:px-6 md:pb-6 md:pt-16 bg-gradient-to-t from-indigo-950/95 from-55% md:from-45% via-indigo-950/60 via-80% md:via-75% to-transparent">
                 <p className="text-violet-300 label-mono mb-1">
                   {(lang === "en" ? item.gridLabelEn : item.gridLabel) ?? t.portfolio.brandingLabel}
                 </p>
