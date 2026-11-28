@@ -8574,6 +8574,86 @@ const greenSpiritProject: Project = {
   story: greenSpiritStory,
 };
 
+const DST = "/img/projects/distopia";
+const DSTP = `${DST}/piezas`;
+const dstMockup: Bilingual = { es: "Montaje", en: "Mockup" };
+
+/**
+ * Distopia told in chapters. Logo pieces rendered from Molly's vector master
+ * (Distopia Logo.ai); the tee design animation is the old GIF as MP4, with
+ * its fullest frame as the poster.
+ */
+const distopiaStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "Una marca en blanco y negro que se mueve como una ilusión óptica, para la música electrónica dominicana.",
+      en: "A black and white brand that moves like an optical illusion, for Dominican electronic music.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Una plataforma para la escena electrónica.", en: "A platform for the electronic scene." },
+      text: {
+        es: "Aquí te comparto el proyecto de diseño de logo e identidad visual para Distopia, una plataforma que en su momento apoyó la escena musical y artística de la cultura de la música electrónica dominicana a nivel local e internacional.",
+        en: "Here is the logo and visual identity design project for Distopia, a platform that once supported the musical and artistic scene of Dominican electronic music culture, both locally and internationally.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${DST}/distopia-logo-tee-mockup.webp`, title: { es: "Camisetas", en: "T-shirts" }, detail: dstMockup } },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "El logo", en: "The logo" },
+      heading: { es: "Op Art, en blanco y negro.", en: "Op Art, in black and white." },
+      text: {
+        es: "Inspirada en su nombre y su enfoque atípico y distópico, creé un diseño minimalista con influencia del Opt Art, que refleja su carácter único y diferente.",
+        en: "Inspired by its name and its atypical, dystopian approach, I created a minimalist design influenced by Op Art, reflecting its unique and distinctive character.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${DSTP}/logo-negativo.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En negativo", en: "Reversed" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "1/1",
+          items: [
+            { src: `${DSTP}/simbolo-negro.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "En positivo", en: "Positive" } },
+            { src: `${DSTP}/simbolo-blanco.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "En negativo", en: "Reversed" } },
+          ],
+        },
+        { kind: "image", size: "solo", image: { src: `${DSTP}/tee-animacion.mp4`, title: { es: "Diseño de camiseta", en: "T-shirt design" }, detail: { es: "Animación", en: "Animation" } } },
+      ],
+    },
+    {
+      id: "piezas",
+      label: { es: "Las piezas", en: "The pieces" },
+      heading: { es: "De la pantalla a la pared.", en: "From the screen to the wall." },
+      text: {
+        es: "Desde el logo hasta las piezas gráficas digitales y físicas, así como murales e impresos, tuve la oportunidad de desarrollar una identidad visual vibrante y distintiva para la marca.",
+        en: "From the logo to digital and physical graphic pieces, as well as murals and print materials, I had the opportunity to develop a vibrant and distinctive visual identity for the brand.",
+      },
+      blocks: [
+        {
+          kind: "pairs",
+          static: true,
+          width: "wide",
+          label: { es: "Piezas", en: "Pieces" },
+          items: [
+            {
+              title: { es: "Afiches y camiseta", en: "Posters and T-shirt" },
+              a: { src: `${DST}/distopia-posters-mockup.webp`, title: { es: "Afiches", en: "Posters" }, detail: dstMockup },
+              b: { src: `${DST}/DistopiaCrew_Tshirt_Mockup copy.webp`, title: { es: "Camiseta del equipo", en: "Crew T-shirt" }, detail: dstMockup },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 const distopiaProject: Project = {
   slug: "distopia",
   title: "Distopia",
@@ -8616,7 +8696,7 @@ const distopiaProject: Project = {
     "Visual identity: Molly Yllom",
   ],
   portfolioImage: "/img/projects/distopia/distopia-tee-design-animation-portada.mp4",
-  heroImage: "/img/projects/distopia/distopia-posters-mockup.webp",
+  heroImage: "/img/projects/distopia/distopia-logo-tp-mockup.webp",
   paragraphs: [
     "Aquí te comparto el proyecto de diseño de logo e identidad visual para Distopia, una plataforma que en su momento apoyó la escena musical y artística de la cultura de la música electrónica dominicana a nivel local e internacional.",
     "Inspirada en su nombre y su enfoque atípico y distópico, creé un diseño minimalista con influencia del Opt Art, que refleja su carácter único y diferente.",
@@ -8630,11 +8710,12 @@ const distopiaProject: Project = {
   images: [
     "/img/projects/distopia/distopia-tee-design-animation.gif",
     "/img/projects/distopia/distopia-logo-negativo.webp",
-    "/img/projects/distopia/distopia-logo-tp-mockup.webp",
+    "/img/projects/distopia/distopia-posters-mockup.webp",
     "/img/projects/distopia/distopia-parties.mp4",
     "/img/projects/distopia/distopia-logo-tee-mockup.webp",
     "/img/projects/distopia/distopia-logo-03.webp",
   ],
+  story: distopiaStory,
 };
 
 const indhauciProject: Project = {
