@@ -8418,6 +8418,101 @@ const riccieOriachProject: Project = {
   story: riccieOriachStory,
 };
 
+const GS = "/img/projects/green-spirit";
+const GSP = `${GS}/piezas`;
+const gsMockup: Bilingual = { es: "Montaje", en: "Mockup" };
+
+/**
+ * Green Spirit told in chapters. Logo pieces and the icon's construction are
+ * rendered from Molly's vector master (Green Spirit Logo - Uso Basico.ai);
+ * the cover is the clean leaf photo embedded in that file, with the white
+ * icon placed at a real size. Palette codes transcribed from its colour page.
+ * The icon animation is the old GIF as MP4 with its poster.
+ */
+const greenSpiritStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "Un yin-yang hecho de hojas, para una marca que acerca a la gente a sus plantas.",
+      en: "A yin-yang made of leaves, for a brand that brings people closer to their plants.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Que no se pareciera a todo lo verde.", en: "Not like everything else that's green." },
+      text: {
+        es: "En esta ocasión trabajé para crear el logo e identidad visual de Green Spirit. Inspirada en la misión de Green Spirit de ayudar a las personas a conectar con las plantas, creé un diseño que refleja la vitalidad y la armonía de la naturaleza.",
+        en: "This time I worked to create the logo and visual identity for Green Spirit. Inspired by Green Spirit's mission to help people connect with plants, I created a design that reflects the vitality and harmony of nature.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${GS}/green-spirit-notebook-mockup.webp`, title: { es: "Libreta y caja", en: "Notebook and box" }, detail: gsMockup } },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "El logo", en: "The logo" },
+      heading: { es: "Un yin-yang y una hoja.", en: "A yin-yang and a leaf." },
+      blocks: [
+        { kind: "image", size: "solo", image: { src: `${GSP}/construccion.webp`, title: { es: "El ícono", en: "The icon" }, detail: { es: "Yin-yang más hoja", en: "Yin-yang plus leaf" } } },
+        { kind: "image", size: "wide", image: { src: `${GSP}/logo-horizontal.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "A todo color", en: "Full color" } } },
+        { kind: "image", size: "column", image: { src: `${GSP}/icono-animado.mp4`, title: { es: "El ícono", en: "The icon" }, detail: { es: "Animado", en: "Animated" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 3, phone: 1 },
+          ratio: "1/1",
+          items: [
+            { src: `${GSP}/logo-vertical.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "A todo color", en: "Full color" } },
+            { src: `${GSP}/logo-vertical-cafe-sobre-blanco.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "A una tinta", en: "One color" } },
+            { src: `${GSP}/logo-vertical-blanco-sobre-cafe.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "En negativo, sobre café", en: "Reversed, on brown" } },
+          ],
+        },
+      ],
+    },
+    {
+      id: "color",
+      label: { es: "El color", en: "The color" },
+      heading: { es: "El color sale de las plantas.", en: "The color comes from the plants." },
+      text: {
+        es: "La paleta salió de las plantas mismas y no de una idea genérica de lo verde, para que la marca conviva con el producto sin pelearse con él.",
+        en: "The palette came out of the plants themselves rather than a generic idea of green, so the brand sits beside the product instead of fighting it.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Verde", en: "Green" }, hex: "#83B84B", codes: ["RGB 131 184 75", "CMYK 54 7 93 0", "Pantone 369 C al 80 %"] },
+            { name: { es: "Café", en: "Brown" }, hex: "#483729", codes: ["RGB 72 55 41", "CMYK 54 63 75 57", "Pantone 7533 C"] },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${GSP}/logo-horizontal-verde.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "En negativo, sobre verde", en: "Reversed, on green" } } },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "En la maceta y en la tarjeta.", en: "On the pot and on the card." },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "1/1",
+          items: [
+            { src: `${GS}/green-spirit-pot-mockup.webp`, title: { es: "Maceta", en: "Plant pot" }, detail: gsMockup },
+            { src: `${GS}/green-spirit-card-mockup.webp`, title: { es: "Tarjeta", en: "Card" }, detail: gsMockup },
+          ],
+        },
+      ],
+    },
+  ],
+  closing: {
+    image: { src: `${GS}/green-spirit-tag-mockup.webp`, title: { es: "Bolsa y etiqueta", en: "Bag and tag" }, detail: gsMockup },
+  },
+};
+
 const greenSpiritProject: Project = {
   slug: "green-spirit",
   title: "Green Spirit",
@@ -8454,7 +8549,7 @@ const greenSpiritProject: Project = {
     "Visual identity: Molly Yllom",
   ],
   portfolioImage: "/img/projects/green-spirit/green-spirit-gif.mp4",
-  heroImage: "/img/projects/green-spirit/green-spirit-logo-05.webp",
+  heroImage: "/img/projects/green-spirit/piezas/portada.webp",
   paragraphs: [
     "En esta ocasión trabajé para crear el logo e identidad visual de Green Spirit. Inspirada en la misión de Green Spirit de ayudar a las personas a conectar con las plantas, creé un diseño que refleja la vitalidad y la armonía de la naturaleza.",
     "Con una paleta de colores frescos y orgánicos, y un diseño distintivo, Green Spirit ahora tiene una identidad visual que comunica su compromiso con la sostenibilidad y el bienestar.",
@@ -8478,6 +8573,7 @@ const greenSpiritProject: Project = {
     "/img/projects/green-spirit/green-spirit-tag-mockup.webp",
     "/img/projects/green-spirit/green-spirit-notebook-mockup.webp",
   ],
+  story: greenSpiritStory,
 };
 
 const distopiaProject: Project = {
