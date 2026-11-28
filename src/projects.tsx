@@ -7703,6 +7703,121 @@ const neuschoolProject: Project = {
   ],
 };
 
+/**
+ * MoM told in chapters (F3). No vectors exist, so the logo pieces are crops
+ * of the existing panels at their own size (never enlarged): the box holding
+ * three different things, and the box in each palette colour.
+ */
+const MO = "/img/projects/mom";
+const MOP = `${MO}/piezas`;
+const moScene: Bilingual = { es: "Montaje", en: "Mockup" };
+const momStory: CaseStory = {
+  cover: {
+    variant: "top",
+    // Borrador para Molly
+    promise: {
+      es: "Una caja amarilla donde cabe cualquier idea.",
+      en: "A yellow box where any idea fits.",
+    },
+    media: `${MO}/mom-x-my-wallsign-mockup.webp`,
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      // Títulos de capítulo: borrador para Molly
+      heading: { es: "Un contenedor, no una forma.", en: "A container, not a shape." },
+      text: {
+        es: "MoM es una agencia publicitaria dominicana. Una agencia no puede encerrarse en una sola forma: la marca tenía que ser un contenedor capaz de cambiar de contenido sin dejar de ser reconocible.",
+        en: "MoM is a Dominican advertising agency. An agency cannot lock itself into a single shape: the brand had to be a container able to change its contents without stopping being recognizable.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${MO}/mom-x-my-doorsign-mockup.webp`, title: { es: "Puerta de cristal", en: "Glass door" }, detail: moScene } },
+      ],
+    },
+    {
+      id: "caja",
+      label: { es: "La caja", en: "The box" },
+      heading: { es: "Ahí dentro puede pasar cualquier cosa.", en: "Anything can happen in there." },
+      text: {
+        es: "En esta oportunidad les comparto la identidad visual que tuve la oportunidad de crear para la agencia de publicidad dominicana MOM (Marketing of Minds). La idea detrás de este logo era representar un espacio, en este caso la caja amarilla, donde cualquier cosa puede suceder en términos de creatividad y diseño. Este espacio es versátil y se transforma a cualquier forma que necesite.",
+        en: "Here is the visual identity I had the opportunity to create for MOM (Marketing of Minds), a Dominican advertising agency. The idea behind the logo was to represent a space, in this case the yellow box, where anything can happen in terms of creativity and design. This space is versatile and transforms into whatever shape it needs.",
+      },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 3, phone: 1 },
+          ratio: "4/3",
+          items: [
+            { src: `${MOP}/caja-burbuja.webp`, title: { es: "La caja", en: "The box" }, detail: { es: "Con una forma líquida", en: "With a liquid shape" } },
+            { src: `${MOP}/caja-explosion.webp`, title: { es: "La caja", en: "The box" }, detail: { es: "Con una explosión de píxeles", en: "With a pixel burst" } },
+            { src: `${MOP}/caja-pez.webp`, title: { es: "La caja", en: "The box" }, detail: { es: "Con una ola de color", en: "With a wave of color" } },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${MO}/mom-x-my-enamel-mug-mockup.webp`, title: { es: "Tazas", en: "Mugs" }, detail: moScene } },
+      ],
+    },
+    {
+      id: "color",
+      label: { es: "El color", en: "The color" },
+      heading: { es: "Seis colores, la misma caja.", en: "Six colors, the same box." },
+      text: {
+        es: "Con este diseño, buscamos transmitir la esencia de MOM como un lugar donde la creatividad florece y las ideas se convierten en realidad.",
+        en: "With this design, we sought to convey MOM's essence as a place where creativity flourishes and ideas become reality.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Amarillo", en: "Yellow" }, hex: "#EBE70E", codes: ["RGB 235 231 14", "CMYK 8.76 1.78 99.05 0", "Pantone P 166-8 C"] },
+            { name: { es: "Negro", en: "Black" }, hex: "#231F20", codes: ["RGB 35 31 32", "Pantone P Process Black C"] },
+            { name: { es: "Verde", en: "Green" }, hex: "#BCD941", codes: ["RGB 188 217 65", "CMYK 25.35 1.94 92.9 0", "Pantone P 163-8 C"] },
+            { name: { es: "Azul", en: "Blue" }, hex: "#3BABBB", codes: ["RGB 59 171 187", "CMYK 62.97 13.3 19.52 1.9", "Pantone P 119-4 U"] },
+            { name: { es: "Magenta", en: "Magenta" }, hex: "#BC0871", codes: ["RGB 188 8 113", "CMYK 16.3 100 18.97 10.4", "Pantone P 76-8 C"] },
+            { name: { es: "Gris", en: "Gray" }, hex: "#EFEFEF", codes: ["RGB 239 239 239", "CMYK 3.98 2.6 2.59 0", "Pantone 877 C 13 %"] },
+          ],
+        },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 5, phone: 1 },
+          ratio: "4/3",
+          items: [
+            { src: `${MOP}/color-amarillo.webp`, title: { es: "Sobre el amarillo", en: "On the yellow" } },
+            { src: `${MOP}/color-negro.webp`, title: { es: "En negativo", en: "Reversed" } },
+            { src: `${MOP}/color-verde.webp`, title: { es: "Sobre el verde", en: "On the green" } },
+            { src: `${MOP}/color-azul.webp`, title: { es: "Sobre el azul", en: "On the blue" } },
+            { src: `${MOP}/color-gris.webp`, title: { es: "Sobre el gris", en: "On the gray" } },
+          ],
+        },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "De la credencial a la camiseta.", en: "From the ID badge to the T-shirt." },
+      // Borrador para Molly
+      text: {
+        es: "La caja se probó en la puerta de la agencia, en la credencial y en una camiseta, a una tinta o con su amarillo.",
+        en: "The box was tried on the agency's door, on an ID badge and on a T-shirt, in one color or with its yellow.",
+      },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "1/1",
+          items: [
+            { src: `${MO}/mom-x-my-idbadge-mockup.webp`, title: { es: "Credencial", en: "ID badge" }, detail: moScene },
+            { src: `${MO}/mom-x-my-tshirt-mockup.webp`, title: { es: "Camiseta", en: "T-shirt" }, detail: moScene },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 const momProject: Project = {
   slug: "mom",
   title: "MOM (Marketing of Minds)",
@@ -7769,6 +7884,7 @@ const momProject: Project = {
     "/img/projects/mom/mom-x-my-doorsign-mockup.webp",
     "/img/projects/mom/mom-x-my-idbadge-mockup.webp",
   ],
+  story: momStory,
 };
 
 /**
