@@ -53,10 +53,14 @@ const navItem = (p: Project): NavItem => ({ slug: p.slug, title: p.title, titleE
 /** Everything a case page needs besides its own project. */
 export const caseNeighbours = (slug: string) => {
   const i = activeProjects.findIndex((p) => p.slug === slug);
+  const n = activeProjects.length;
+  // The bar wraps around: the last case points on to the first and the first
+  // back to the last, so neither half of the bar is ever left empty.
+  const wraps = i >= 0 && n > 1;
   return {
     position: i + 1,
-    total: activeProjects.length,
-    prev: i > 0 ? navItem(activeProjects[i - 1]) : null,
-    next: i >= 0 && i < activeProjects.length - 1 ? navItem(activeProjects[i + 1]) : null,
+    total: n,
+    prev: wraps ? navItem(activeProjects[(i - 1 + n) % n]) : null,
+    next: wraps ? navItem(activeProjects[(i + 1) % n]) : null,
   };
 };
