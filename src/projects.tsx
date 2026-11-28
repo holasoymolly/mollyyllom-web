@@ -8852,6 +8852,98 @@ const indhauciProject: Project = {
   story: indhauciStory,
 };
 
+const DD = "/img/projects/dito-dico";
+const ddMockup: Bilingual = { es: "Montaje", en: "Mockup" };
+
+/**
+ * Dito Dico told in chapters. The brand panels (2250 x 2812) already are the
+ * logo on its own record-groove grounds, so they go in whole. The palette is
+ * sampled from the brand's colour strip (dito-dico-logo-08), which carries no
+ * printed codes. The skateboard and bucket hat mockups are left out: they
+ * share their scene with the Riccie Oriach case.
+ */
+const ditoDicoStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "Un disco con brazos y piernas, al estilo de los cartoons de los años 30.",
+      en: "A record with arms and legs, in the style of 1930s cartoons.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Un DJ que mezcla lo tropical con el funk.", en: "A DJ who mixes tropical with funk." },
+      text: {
+        es: "Este es el proyecto de diseño de logo e identidad visual que trabajé para Dito Dico, un talentoso DJ dominicano que fusiona el sonido tropical con el funky y lo electrónico.",
+        en: "This is the logo and visual identity design project I created for Dito Dico, a talented Dominican DJ who fuses tropical sound with funky and electronic music.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${DD}/dito-dico-tshirt-mockup.webp`, title: { es: "Camiseta", en: "T-shirt" }, detail: ddMockup } },
+      ],
+    },
+    {
+      id: "personaje",
+      label: { es: "El personaje", en: "The character" },
+      heading: { es: "Una mascota de los años 30.", en: "A 1930s mascot." },
+      text: {
+        es: "Me inspiré en su estilo único y enérgico, creamos un personaje mascota caricaturesco de los años 30's que representa al artista a través de su marca.",
+        en: "Inspired by his unique and energetic style, we created a 1930s-style cartoon mascot character that represents the artist through his brand.",
+      },
+      blocks: [
+        { kind: "image", size: "solo", image: { src: `${DD}/dito-dico-logo-03.webp`, title: { es: "El personaje", en: "The character" }, detail: { es: "Sobre azul", en: "On blue" } } },
+        {
+          kind: "carousel",
+          large: true,
+          width: "wide",
+          label: { es: "El logo en sus colores", en: "The logo in its colors" },
+          items: [
+            { src: `${DD}/dito-dico-logo-01.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre celeste", en: "On pale blue" } },
+            { src: `${DD}/dito-dico-logo-02.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre turquesa", en: "On turquoise" } },
+            { src: `${DD}/dito-dico-logo-04.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre rosado", en: "On pink" } },
+            { src: `${DD}/dito-dico-logo-05.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre naranja", en: "On orange" } },
+            { src: `${DD}/dito-dico-logo-06.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En blanco y negro", en: "Black and white" } },
+          ],
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Celeste", en: "Pale blue" }, hex: "#D8F0F4" },
+            { name: { es: "Turquesa", en: "Turquoise" }, hex: "#8BD4DD" },
+            { name: { es: "Azul", en: "Blue" }, hex: "#0F75BD" },
+            { name: { es: "Rosado", en: "Pink" }, hex: "#F581AE" },
+            { name: { es: "Naranja", en: "Orange" }, hex: "#F46C38" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "Un disco en el centro de todo.", en: "A record at the center of it all." },
+      text: {
+        es: "El elemento central, un «disco», captura la esencia de su música y personalidad. Desde el logo hasta la implementación en diversos materiales, este proyecto refleja la pasión y la creatividad de Dito Dico en cada detalle.",
+        en: "The central element, a 'disc', captures the essence of his music and personality. From the logo to its implementation across various materials, this project reflects Dito Dico's passion and creativity in every detail.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${DD}/dito-dico-patch-mockup.webp`, title: { es: "Parche", en: "Patch" }, detail: ddMockup } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "1/1",
+          items: [
+            { src: `${DD}/dito-dico-hoodie-mockup-01.webp`, title: { es: "Sudadera", en: "Hoodie" }, detail: { es: "De frente", en: "Front" } },
+            { src: `${DD}/dito-dico-hoodie-mockup-02.webp`, title: { es: "Sudadera", en: "Hoodie" }, detail: { es: "De espaldas", en: "Back" } },
+          ],
+        },
+        { kind: "image", size: "solo", image: { src: `${DD}/dito-dico-hoodie-mockup-03.webp`, title: { es: "Sudadera rosada", en: "Pink hoodie" }, detail: ddMockup } },
+      ],
+    },
+  ],
+};
+
 const ditoDicoProject: Project = {
   slug: "dito-dico",
   title: "Dito Dico",
@@ -8917,6 +9009,7 @@ const ditoDicoProject: Project = {
     "/img/projects/dito-dico/dito-dico-logo-08.webp",
     "/img/projects/dito-dico/dito-dico-skateboard-mockup.webp"
   ],
+  story: ditoDicoStory,
 };
 
 const bhMobiliarioProject: Project = {
