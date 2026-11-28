@@ -7059,6 +7059,75 @@ const neustackProject: Project = {
   ],
 };
 
+const DIN = "/img/projects/dinerology";
+const DINP = `${DIN}/piezas`;
+
+/**
+ * Dinerology told in chapters. The logo pieces are rendered from Molly's
+ * vector master (JMMB - Dinerology Logo.ai); the one-colour versions follow
+ * her brand sheet (dinerology-x-my-logo-behance-03): the whole wordmark, the $
+ * included, in one colour. Palette codes transcribed from sheet 02 (JMMB's
+ * own palette, which the brief asked to keep).
+ */
+const dinerologyStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "Un canal de finanzas con identidad propia, que se sigue leyendo como JMMB.",
+      en: "A finance channel with an identity of its own that still reads as JMMB.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Educación financiera, en YouTube.", en: "Financial education, on YouTube." },
+      text: {
+        es: "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de Youtube «Dinerology», un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
+        en: "Looking back at when I worked to create the logo and graphic guidelines for the YouTube channel «Dinerology», a JMMB initiative. I drew inspiration from JMMB's essence and values, creating a design that reflects innovation, professionalism, and a passion for financial education.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${DINP}/logo-color.webp`, title: { es: "Logotipo", en: "Wordmark" }, detail: { es: "A todo color", en: "Full color" } } },
+      ],
+    },
+    {
+      id: "lineamientos",
+      label: { es: "Los lineamientos", en: "The guidelines" },
+      heading: { es: "Dentro de la paleta del banco.", en: "Inside the bank's palette." },
+      text: {
+        es: "El encargo tenía un límite claro: trabajar dentro de los lineamientos gráficos de JMMB, usando su paleta, sin inventar una marca nueva. La identidad del canal tenía que sentirse propia y seguir leyéndose como banco.",
+        en: "The job came with a hard limit: work inside JMMB's existing graphic guidelines, using their palette, without inventing a new brand. The channel had to feel like its own thing and still read as the bank.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Rojo", en: "Red" }, hex: "#EE212E", codes: ["RGB 238 33 46", "CMYK 0 98 89 0", "Pantone P 48-8 C"] },
+            { name: { es: "Frambuesa", en: "Raspberry" }, hex: "#C23B4F", codes: ["RGB 194 59 79", "CMYK 18 90 64 5", "Pantone P 60-14 C"] },
+            { name: { es: "Magenta", en: "Magenta" }, hex: "#A53D7A", codes: ["RGB 165 61 122", "CMYK 37 90 24 2", "Pantone P 81-14 C"] },
+            { name: { es: "Morado", en: "Purple" }, hex: "#7A3879", codes: ["RGB 122 56 121", "CMYK 60 92 22 6", "Pantone P 89-15 C"] },
+            { name: { es: "Azul", en: "Blue" }, hex: "#0085BB", codes: ["RGB 0 133 187", "CMYK 83 38 8 0", "Pantone P 113-7 C"] },
+            { name: { es: "Verde", en: "Green" }, hex: "#3B876F", codes: ["RGB 59 135 111", "CMYK 78 27 64 9", "Pantone P 138-13 C"] },
+          ],
+        },
+        { kind: "image", size: "wide", image: { src: `${DINP}/logo-blanco-sobre-rojo.webp`, title: { es: "Logotipo", en: "Wordmark" }, detail: { es: "En blanco, sobre el rojo de JMMB", en: "White, on JMMB red" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${DINP}/logo-negro.webp`, title: { es: "A una tinta", en: "One color" }, detail: { es: "Negro", en: "Black" } },
+            { src: `${DINP}/logo-blanco-sobre-negro.webp`, title: { es: "A una tinta", en: "One color" }, detail: { es: "En negativo", en: "Reversed" } },
+          ],
+        },
+      ],
+    },
+  ],
+  closing: {
+    image: { src: `${DIN}/dinerology-black-stand-kiosk-mockup.webp`, title: { es: "Kiosco digital", en: "Digital kiosk" }, detail: { es: "Montaje", en: "Mockup" } },
+  },
+};
+
 const dinerologyProject: Project = {
   slug: "dinerology",
   title: "Dinerology",
@@ -7111,6 +7180,7 @@ const dinerologyProject: Project = {
     "/img/projects/dinerology/dinerology-x-my-logo-behance-04.webp",
     "/img/projects/dinerology/dinerology-black-stand-kiosk-mockup.webp",
   ],
+  story: dinerologyStory,
 };
 
 const RO = "/img/projects/riccie-oriach";
