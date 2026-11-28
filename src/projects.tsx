@@ -7302,6 +7302,104 @@ const momProject: Project = {
   ],
 };
 
+/**
+ * Neustack told in chapters (F3). There are no vectors, so the logo pieces
+ * are crops of the existing panels at their own size (never enlarged): the
+ * old and new logo for the origin, and four lockups on one 7:3 frame.
+ */
+const NS = "/img/projects/neustack";
+const NSP = `${NS}/piezas`;
+const nsScene: Bilingual = { es: "Montaje", en: "Mockup" };
+const neustackStory: CaseStory = {
+  cover: {
+    variant: "top",
+    // Borrador para Molly
+    promise: {
+      es: "Una N en un solo trazo, del favicon al stand.",
+      en: "An N in a single stroke, from favicon to trade stand.",
+    },
+    media: `${NS}/neustack-x-MY-09.webp`,
+  },
+  origin: {
+    label: { es: "Así empezó", en: "Where it began" },
+    // Borrador para Molly
+    heading: { es: "Actualizar, no reinventar.", en: "Update, don't reinvent." },
+    before: { src: `${NSP}/origen-antes.webp`, title: { es: "Antes", en: "Before" }, detail: { es: "El logo anterior", en: "The old logo" } },
+    after: { src: `${NSP}/origen-despues.webp`, title: { es: "Después", en: "After" }, detail: { es: "El logo nuevo", en: "The new logo" } },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      // Títulos de capítulo: borrador para Molly
+      heading: { es: "Más moderna, sin volverse otra.", en: "More modern, without becoming someone else." },
+      text: {
+        es: "Neustack necesitaba modernizar su imagen sin volverse otra empresa. El encargo era actualizar, no reinventar: mantener la simplicidad que ya tenía y darle una lectura más segura de sí misma.",
+        en: "Neustack needed to modernize its image without becoming another company. The brief was to update, not reinvent: keep the simplicity it already had and give it a more confident read.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${NS}/neustack-exterior-street-screen-sign-mockup.webp`, title: { es: "Pantalla en la calle", en: "Street screen" }, detail: nsScene } },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "La N", en: "The N" },
+      heading: { es: "Un trazo grueso y decidido.", en: "One bold, decided stroke." },
+      text: {
+        es: "El rediseño del logo para Neustack buscaba modernizar su imagen manteniendo la simplicidad. Representé la letra N con una línea gruesa y vibrante, simbolizando la audacia de la empresa en llevar las ideas a la ejecución.",
+        en: "The logo redesign for Neustack aimed to modernize its image while maintaining simplicity. I represented the letter N with a bold, vibrant line, symbolizing the company's audacity in turning ideas into execution.",
+      },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${NSP}/version-cian.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre el cian", en: "On the cyan" } },
+            { src: `${NSP}/version-morado.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En blanco sobre el morado", en: "White on the purple" } },
+            { src: `${NSP}/version-negro.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "A una tinta", en: "One color" } },
+            { src: `${NSP}/version-blanco.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "En negativo", en: "Reversed" } },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${NS}/neustack-curved-paper-mockup.webp`, title: { es: "Logo en relieve", en: "Embossed logo" }, detail: nsScene } },
+      ],
+    },
+    {
+      id: "color",
+      label: { es: "Color y escala", en: "Color and scale" },
+      heading: { es: "Azul que da confianza, gris que no grita.", en: "Blue for trust, gray that doesn't shout." },
+      text: {
+        es: "El azul carga la confianza que el sector espera y el gris evita que grite. La marca se construyó para aguantar reducida a un favicon y ampliada a un stand, sin volver a dibujarla.",
+        en: "Blue carries the trust the sector expects and gray keeps it from shouting. The mark was built to survive being shrunk to a favicon and blown up to a trade stand without redrawing.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Gris", en: "Gray" }, hex: "#373B3E", codes: ["RGB 55 59 62", "Pantone 447 C"] },
+            { name: { es: "Cian", en: "Cyan" }, hex: "#12D2FC", codes: ["RGB 18 210 252", "Pantone 305 C"] },
+            { name: { es: "Morado", en: "Purple" }, hex: "#A43AFF", codes: ["RGB 164 58 255", "Pantone 265 C"] },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${NS}/neustack-stationary-mockup.webp`, title: { es: "Papelería", en: "Stationery" }, detail: nsScene } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "3/2",
+          items: [
+            { src: `${NS}/neustack-stone-wall-metal-sign-mockup.webp`, title: { es: "Letrero de metal", en: "Metal sign" }, detail: nsScene },
+            { src: `${NS}/neustack-thermo-mockup.webp`, title: { es: "Termo", en: "Bottle" }, detail: nsScene },
+          ],
+        },
+      ],
+    },
+  ],
+  closing: {
+    image: { src: `${NS}/neustack-x-MY-01.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "Sobre el gris", en: "On the gray" } },
+  },
+};
+
 const neustackProject: Project = {
   slug: "neustack",
   title: "Neustack",
@@ -7360,6 +7458,7 @@ const neustackProject: Project = {
     "/img/projects/neustack/neustack-x-MY-09.webp",
     "/img/projects/neustack/neustack-exterior-street-screen-sign-mockup.webp",
   ],
+  story: neustackStory,
 };
 
 const DIN = "/img/projects/dinerology";
