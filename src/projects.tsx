@@ -8706,6 +8706,89 @@ const distopiaProject: Project = {
   story: distopiaStory,
 };
 
+const IND = "/img/projects/indhauci";
+const INDP = `${IND}/piezas`;
+const indMockup: Bilingual = { es: "Montaje", en: "Mockup" };
+
+/**
+ * INDHAUCI told in chapters. Logo pieces rendered from Molly's vector masters
+ * (Constructora INDHAUCI Logo 2018.pdf for the versions, INDHAUCI Logo.ai for
+ * the building graphic). Palette codes from the usage sheet: the Behance
+ * colour sheet repeats the grey's codes under the turquoise.
+ */
+const indhauciStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "La constructora que fundaron mis padres, al día sin dejar de ser ella misma.",
+      en: "The construction company my parents founded, brought up to date without losing itself.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Veinte años de una empresa familiar.", en: "Twenty years of a family company." },
+      text: {
+        es: "Constructora INDHAUCI es la compañía que mis padres fundaron hace más de 20 años. Rediseñar su imagen corporativa significó actualizar una marca con dos décadas de reconocimiento acumulado sin borrar lo que ya la hacía reconocible.",
+        en: "Constructora INDHAUCI is the company my parents founded more than 20 years ago. Redesigning its corporate image meant updating a brand with two decades of accumulated recognition without erasing what already made it recognizable.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${IND}/indhauci-logo-concrete-mockup.webp`, title: { es: "Símbolo en concreto", en: "Symbol in concrete" }, detail: indMockup } },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "El logo", en: "The logo" },
+      heading: { es: "El legado, en un símbolo.", en: "The legacy, in one symbol." },
+      text: {
+        es: "Con orgullo, he tenido la oportunidad de desarrollar una nueva identidad visual que refleje la calidad y el legado de nuestra empresa, la cual llevo muy cerca del corazón.",
+        en: "With pride, I had the opportunity to develop a new visual identity that reflects the quality and legacy of our company, which is very close to my heart.",
+      },
+      blocks: [
+        { kind: "image", size: "wide", image: { src: `${INDP}/logo-horizontal.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "A todo color", en: "Full color" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 3, phone: 1 },
+          ratio: "1/1",
+          items: [
+            { src: `${INDP}/logo-vertical.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "A todo color", en: "Full color" } },
+            { src: `${INDP}/logo-vertical-gris.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "En negativo, sobre gris", en: "Reversed, on grey" } },
+            { src: `${INDP}/logo-vertical-turquesa.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "En negativo, sobre turquesa", en: "Reversed, on turquoise" } },
+          ],
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Gris", en: "Grey" }, hex: "#758592", codes: ["RGB 117 133 146", "CMYK 58 41 34 4", "Pantone 7544 C"] },
+            { name: { es: "Turquesa", en: "Turquoise" }, hex: "#00C4B3", codes: ["RGB 0 196 179", "CMYK 83 0 42 0", "Pantone 3265 C"] },
+            { name: { es: "Verde azulado", en: "Teal" }, hex: "#009383", codes: ["RGB 0 147 131", "CMYK 52 0 24 0", "Pantone 3285 C"] },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${INDP}/grafico-edificio.webp`, title: { es: "Elemento gráfico", en: "Graphic element" }, detail: { es: "El símbolo, a gran escala", en: "The symbol, at large scale" } } },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "En la obra y en la oficina.", en: "On site and in the office." },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${IND}/indhauci-logo-helmet-mockup.webp`, title: { es: "Casco", en: "Hard hat" }, detail: indMockup },
+            { src: `${IND}/indhauci-logo-pattern-mockup.webp`, title: { es: "Papelería", en: "Stationery" }, detail: indMockup },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${INDP}/logo-horizontal-turquesa.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "En negativo, sobre turquesa", en: "Reversed, on turquoise" } } },
+      ],
+    },
+  ],
+};
+
 const indhauciProject: Project = {
   slug: "indhauci",
   title: "INDHAUCI",
@@ -8733,8 +8816,8 @@ const indhauciProject: Project = {
     "An updated logo that keeps the codes that already identified the company.",
     "Its implementation across corporate pieces.",
   ],
-  outcome: ["La imagen corporativa sigue en uso por la empresa."],
-  outcomeEn: ["The corporate image is still in use by the company."],
+  outcome: ["Un homenaje a nuestra historia y un paso hacia el futuro de INDHAUCI."],
+  outcomeEn: ["A tribute to our history and a step toward the future of INDHAUCI."],
   credits: [
     "Rediseño de identidad corporativa: Molly Yllom",
   ],
@@ -8766,6 +8849,7 @@ const indhauciProject: Project = {
     "/img/projects/indhauci/indhauci-logo-concrete-mockup.webp",
     "/img/projects/indhauci/indhauci-logo-helmet-mockup.webp"
   ],
+  story: indhauciStory,
 };
 
 const ditoDicoProject: Project = {
