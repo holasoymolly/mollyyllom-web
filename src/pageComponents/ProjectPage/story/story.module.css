@@ -683,7 +683,8 @@
 /* palette: swatches drawn by the page, with their codes */
 .palette {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  /* --pc / --pcm come from paletteColumns() in StoryPage.tsx */
+  grid-template-columns: repeat(var(--pc, 4), minmax(0, 190px));
   gap: 28px var(--gap);
 }
 .swatch {
@@ -824,8 +825,25 @@
   .solo {
     max-width: none;
   }
+  /*
+   * Phone: one height for all slides of a large carousel, no cropping.
+   * Only horizontals: the height lets the widest piece fit the screen whole.
+   * Mostly verticals: at least 300 px so they stay legible; a horizontal
+   * wider than the screen then shows whole (contain) on the site's grey.
+   * --rmax and --hfloor come from the carousel block in StoryPage.tsx.
+   */
+  .slideLarge {
+    --slide-max: calc(100vw - 2 * var(--m) - 16px);
+    max-width: var(--slide-max);
+  }
   .slideLargeImg {
-    height: min(58vh, 460px);
+    height: min(58vh, 460px, max(calc(var(--slide-max) / var(--rmax, 1)), var(--hfloor, 0px)));
+    max-width: var(--slide-max);
+    background: var(--bg);
+  }
+  .slideLargeImg img,
+  .slideLargeImg video {
+    object-fit: contain !important;
   }
   .currentWrap {
     display: block;
@@ -906,7 +924,8 @@
     grid-template-columns: repeat(var(--cp, 2), minmax(0, 1fr));
   }
   .palette {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(var(--pcm, 2), minmax(0, 1fr));
+    gap: 24px 16px;
   }
   .closing {
     margin-left: 0;

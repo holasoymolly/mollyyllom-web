@@ -59,6 +59,21 @@ const Img: FC<{ src: string; alt: string; sizes: string; priority?: boolean }> =
  * classic layout. The prev/next bar, the quote banner and the footer stay in
  * ProjectPage, so both layouts end the same way.
  */
+/**
+ * Columns for a palette so no swatch sits alone on the last row.
+ * Desktop: up to 6 in one row, more split into even rows (7 → 4+3, 8 → 4+4,
+ * 12 → 6+6). Phone: 3, then 2, then 4 columns, whichever leaves the last row
+ * full (4 → 2+2, 6 → 3+3, 8 → 2×4) or, failing that, with at least two
+ * swatches (5 → 3+2, 7 → 4+3).
+ */
+const paletteColumns = (n: number): CSSProperties => {
+  const rows = Math.ceil(n / 6);
+  const desktop = Math.max(1, Math.ceil(n / rows));
+  const fits = (c: number) => n <= c || n % c === 0 || n % c >= Math.max(2, c - 1);
+  const phone = [3, 2, 4].find((c) => n % c === 0) ?? [3, 2, 4].find(fits) ?? 2;
+  return { '--pc': desktop, '--pcm': Math.min(phone, n) } as CSSProperties;
+};
+
 export const StoryPage: FC<{ project: Project }> = ({ project }) => {
   const { lang, t } = useLanguage();
   const story = project.story!;
@@ -247,8 +262,18 @@ export const StoryPage: FC<{ project: Project }> = ({ project }) => {
       case 'carousel': {
         const w = span(block.width);
         warnPosters(block.items.map((it) => it.src));
+        // Phone sizing of a large carousel (see .slideLargeImg in the CSS): one
+        // height for every slide, low enough for the widest piece to fit whole.
+        const ratios = block.items.map((it) => ratioOf(it.src));
+        const largeVars = block.large
+          ? ({
+              '--rmax': Math.max(...ratios).toFixed(4),
+              // Mostly verticals: keep them at least 300 px tall.
+              '--hfloor': ratios.filter((r) => r < 1).length * 2 >= ratios.length ? '300px' : '0px',
+            } as CSSProperties)
+          : undefined;
         return (
-          <motion.div key={key} className={`${w.className} ${s.block}`} data-wide={w['data-wide']} {...reveal}>
+          <motion.div key={key} className={`${w.className} ${s.block}`} data-wide={w['data-wide']} style={largeVars} {...reveal}>
             <Carousel label={L(block.label)} prevLabel={t.projects.prevItem} nextLabel={t.projects.nextItem}>
               {block.items.map((img) =>
                 block.large ? (
@@ -364,7 +389,7 @@ export const StoryPage: FC<{ project: Project }> = ({ project }) => {
       }
       case 'palette':
         return (
-          <motion.div key={key} className={`${s.palette} ${s.block}`} {...reveal}>
+          <motion.div key={key} className={`${s.palette} ${s.block}`} style={paletteColumns(block.colors.length)} {...reveal}>
             {block.colors.map((c) => (
               <div key={c.hex} className={s.swatch}>
                 <span className={s.chip} style={{ background: c.hex }} />
