@@ -8934,8 +8934,8 @@ const ditoDicoStory: CaseStory = {
           columns: { desktop: 2, phone: 1 },
           ratio: "1/1",
           items: [
-            { src: `${DD}/dito-dico-hoodie-mockup-01.webp`, title: { es: "Sudadera", en: "Hoodie" }, detail: { es: "De frente", en: "Front" } },
-            { src: `${DD}/dito-dico-hoodie-mockup-02.webp`, title: { es: "Sudadera", en: "Hoodie" }, detail: { es: "De espaldas", en: "Back" } },
+            { src: `${DD}/dito-dico-hoodie-mockup-02.webp`, title: { es: "Sudadera", en: "Hoodie" }, detail: { es: "De frente", en: "Front" } },
+            { src: `${DD}/dito-dico-hoodie-mockup-01.webp`, title: { es: "Sudadera", en: "Hoodie" }, detail: { es: "De espaldas", en: "Back" } },
           ],
         },
         { kind: "image", size: "solo", image: { src: `${DD}/dito-dico-hoodie-mockup-03.webp`, title: { es: "Sudadera rosada", en: "Pink hoodie" }, detail: ddMockup } },
