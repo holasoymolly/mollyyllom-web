@@ -1539,9 +1539,21 @@
     "width": 1920,
     "height": 1080
   },
-  "/img/projects/ciudad-fiel/piezas/construccion.webp": {
-    "width": 2800,
-    "height": 1100
+  "/img/projects/ciudad-fiel/piezas/construccion-der.webp": {
+    "width": 1600,
+    "height": 1000
+  },
+  "/img/projects/ciudad-fiel/piezas/construccion-izq.webp": {
+    "width": 1600,
+    "height": 1000
+  },
+  "/img/projects/ciudad-fiel/piezas/isotipo-menta.webp": {
+    "width": 2917,
+    "height": 1500
+  },
+  "/img/projects/ciudad-fiel/piezas/logo-rojo.webp": {
+    "width": 2917,
+    "height": 1500
   },
   "/img/projects/ciudad-fiel/piezas/version-horizontal.webp": {
     "width": 1600,

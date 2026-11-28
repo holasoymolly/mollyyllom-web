@@ -508,8 +508,16 @@ const ciudadFielStory: CaseStory = {
         en: "The symbol is a single move doing three jobs at once. Up close it is a C and an F locked together, and from across the room it is a turntable with the arm resting on the record. One filled circle, one clean cut, nothing else. That economy is what lets it be embroidered on a cap, die cut into a pin or embossed into leather without losing anything.",
       },
       blocks: [
-        { kind: "image", size: "wide", image: { src: `${CFP}/construccion.webp`, title: { es: "Construcción", en: "Construction" }, detail: { es: "La C, la F y la tornamesa", en: "The C, the F and the turntable" } } },
-        { kind: "image", size: "bleed", image: { src: `${CF}/1.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "En blanco sobre el verde menta", en: "White on the mint green" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${CFP}/construccion-izq.webp`, title: { es: "La C y la F", en: "The C and the F" }, detail: { es: "Construcción", en: "Construction" } },
+            { src: `${CFP}/construccion-der.webp`, title: { es: "La tornamesa", en: "The turntable" }, detail: { es: "Construcción", en: "Construction" } },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${CFP}/isotipo-menta.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "En blanco sobre el verde menta", en: "White on the mint green" } } },
       ],
     },
     {
@@ -540,7 +548,7 @@ const ciudadFielStory: CaseStory = {
             { src: `${CFP}/version-negativo.webp`, title: { es: "Horizontal", en: "Horizontal" }, detail: { es: "En negativo", en: "Reversed" } },
           ],
         },
-        { kind: "image", size: "bleed", image: { src: `${CF}/11.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En blanco sobre el rojo", en: "White on the red" } } },
+        { kind: "image", size: "bleed", image: { src: `${CFP}/logo-rojo.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En blanco sobre el rojo", en: "White on the red" } } },
       ],
     },
     {
@@ -553,12 +561,13 @@ const ciudadFielStory: CaseStory = {
         en: "The cap, the pins, the mug and the leather were the real test: if the circle held up embroidered and embossed, it would hold up anywhere.",
       },
       blocks: [
-        { kind: "image", size: "solo", image: { src: `${CF}/9.mp4`, title: { es: "Gorra bordada", en: "Embroidered cap" }, detail: cfScene } },
         {
           kind: "wall",
           width: "wide",
-          columns: { desktop: 2, phone: 1 },
+          columns: { desktop: 3, phone: 1 },
+          ratio: "3/2",
           items: [
+            { src: `${CF}/9.mp4`, title: { es: "Gorra bordada", en: "Embroidered cap" }, detail: cfScene },
             { src: `${CF}/6.webp`, title: { es: "Cuero repujado", en: "Embossed leather" }, detail: cfScene },
             { src: `${CF}/8.webp`, title: { es: "Tazas", en: "Mugs" }, detail: cfScene },
           ],
