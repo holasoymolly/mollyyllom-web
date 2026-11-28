@@ -8645,7 +8645,7 @@ const distopiaStory: CaseStory = {
             {
               title: { es: "Afiches y camiseta", en: "Posters and T-shirt" },
               a: { src: `${DST}/distopia-posters-mockup.webp`, title: { es: "Afiches", en: "Posters" }, detail: dstMockup },
-              b: { src: `${DST}/DistopiaCrew_Tshirt_Mockup copy.webp`, title: { es: "Camiseta del equipo", en: "Crew T-shirt" }, detail: dstMockup },
+              b: { src: `${DSTP}/camiseta-equipo.webp`, title: { es: "Camiseta del equipo", en: "Crew T-shirt" }, detail: dstMockup },
             },
           ],
         },
