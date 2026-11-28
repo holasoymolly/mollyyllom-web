@@ -6142,6 +6142,204 @@ const spotlightProject: Project = {
   ],
 };
 
+/**
+ * Seed My Wallet told in chapters (F3, 28 Nov 2026). Device screens show only
+ * the app or the website: the chat, X profile and X feed mockups stay on the
+ * classic page. Loose pieces from `04-portafolio/seed-my-wallet/piezas-story.py`:
+ * the rounds, the construction, the small sizes and the
+ * glyphs re-rendered from paneles.py with no labels (what the labels said
+ * moves to the captions), the two app icons with only their corners, and the
+ * seven store screens as shipped. The palette panel becomes the `palette`
+ * block. The cover is the blinking-cursor loop redrawn wide
+ * (`portada/portada-hero.py`), so the final symbol is not repeated as a
+ * plate. Chapter texts reuse the approved brief and
+ * paragraphs (the second one split across three chapters); the promise,
+ * headings and captions are new drafts for Molly.
+ */
+const SM = "/img/projects/seed-my-wallet";
+const SMP = `${SM}/piezas`;
+const smStore = (n: number, es: string, en: string): StoryImage => ({
+  src: `${SMP}/tienda-0${n}.webp`,
+  title: { es, en },
+});
+const seedMyWalletStory: CaseStory = {
+  cover: {
+    variant: "top",
+    media: `${SM}/seed-my-wallet-portada-cursor-hero.mp4`,
+    ground: "#0A0412",
+    promise: {
+      es: "Un prompt de terminal que, si lo miras otra vez, es un brote.",
+      en: "A terminal prompt that, if you look again, is a sprout.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "De la familia, sin ser el logo de Aerosol.", en: "Family, without being Aerosol's logo." },
+      text: {
+        es: "Seed My Wallet llena una wallet de Solana devnet con datos de prueba: SOL de devnet, tokens, NFTs y cuentas vacías, para que los developers dejen de probar en mainnet. Lo usan sobre todo developers y agentes, desde una terminal o un servidor MCP, y hasta ahí no tenía marca propia. El pedido fue dársela: que se sintiera de la familia de Aerosol sin ser el logo de Aerosol con otro nombre, y que no se quedara vieja cada vez que el producto sumara un tipo de dato.",
+        en: "Seed My Wallet fills a Solana devnet wallet with test data: devnet SOL, tokens, NFTs and empty accounts, so developers can stop testing on mainnet. Most of the people using it are developers and agents, working from a terminal or an MCP server, and it didn't have a brand of its own yet. The job was to give it one that felt like part of the Aerosol family without being Aerosol's logo with a new name, and that wouldn't go stale every time the product added a new kind of test data.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SM}/seed-my-wallet-laptop-mockup.webp`,
+            title: { es: "La web", en: "The website" },
+            detail: { es: "seedmywallet.com, con el pedido a la derecha", en: "seedmywallet.com, with the order on the right" },
+          },
+        },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "El logo", en: "The logo" },
+      heading: { es: "Un prompt que también es un brote.", en: "A prompt that's also a sprout." },
+      text: {
+        es: "El logo pasó por tres rondas: primero trazos, después formas sólidas y al final cinco finalistas. Me quedé con el prompt de una terminal, ese >_ donde se escribe el siguiente comando, porque habla el idioma de quien lo usa y no depende de cuántos tipos de dato haya hoy. Y como el producto siembra wallets, el brazo de arriba del > es una hoja. Quien programa ve un prompt; si mira otra vez, ve un brote.",
+        en: "The logo went through three rounds: line marks first, then solid shapes, and finally five finalists. I went with the terminal prompt, that >_ where you type the next command, because it speaks the language of the people using it and doesn't depend on how many kinds of test data there are today. And since the product seeds wallets, the top arm of the > is a leaf. A developer sees a prompt first; look again and it's a sprout.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SMP}/rondas.webp`,
+            title: { es: "Las rondas", en: "The rounds" },
+            detail: { es: "Arriba los trazos, abajo las finalistas; en lila, el camino del prompt", en: "Line marks above, finalists below; in lilac, the prompt's path" },
+          },
+        },
+      ],
+    },
+    {
+      id: "construccion",
+      label: { es: "La construcción", en: "The construction" },
+      heading: { es: "Un solo módulo manda.", en: "One module sets it all." },
+      text: {
+        es: "Lo demás fue construirlo bien. Un solo módulo manda el ancho del tallo, el alto del cursor y el espacio entre los dos, y la punta lleva un corte vertical, como el borde de la celda en una terminal.",
+        en: "The rest was about building it right. One module sets the stem's width, the cursor's height and the gap between them, and the tip has a vertical cut, like the edge of a character cell in a terminal.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SMP}/construccion.webp`,
+            title: { es: "La medida", en: "The measure" },
+            detail: { es: "Borde de la celda, línea base, el hueco y un cursor de 2,5 módulos", en: "Cell edge, baseline, the gap and a cursor 2.5 modules wide" },
+          },
+        },
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SMP}/tamanos.webp`,
+            title: { es: "En chico", en: "Small" },
+            detail: { es: "El ícono de app a 64, 32 y 16 px; a 32 y 16, ajustado al píxel", en: "The app icon at 64, 32 and 16 px; at 32 and 16, fitted to the pixel" },
+          },
+        },
+      ],
+    },
+    {
+      id: "sistema",
+      label: { es: "El sistema", en: "The system" },
+      heading: { es: "Todo sale de la misma medida.", en: "Everything comes from the same measure." },
+      text: {
+        es: "De esa misma medida salieron el nombre, la gota de SMW Faucet, el favicon y una ficha para cada tipo de dato.",
+        en: "The name, the SMW Faucet drop, the favicon and a glyph for every kind of test data all came from that same measure.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SM}/seed-my-wallet-x-MY-04a.webp`,
+            title: { es: "El nombre", en: "The name" },
+            detail: { es: "Geist Mono Bold, en horizontal, apilado y en dos líneas", en: "Geist Mono Bold, horizontal, stacked and on two lines" },
+          },
+        },
+        {
+          kind: "wall",
+          width: "column",
+          columns: { desktop: 2, phone: 2 },
+          ratio: "1/1",
+          fit: "contain",
+          items: [
+            { src: `${SMP}/icono-app-smw.webp`, title: { es: "Seed My Wallet", en: "Seed My Wallet" } },
+            { src: `${SMP}/icono-app-faucet.webp`, title: { es: "SMW Faucet", en: "SMW Faucet" } },
+          ],
+        },
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SMP}/glifos.webp`,
+            title: { es: "Las fichas", en: "The glyphs" },
+            detail: { es: "SPL, Token-2022, NFT, NFT comprimido, ZK, cuenta vacía y devnet SOL", en: "SPL, Token-2022, NFT, compressed NFT, ZK, empty account and devnet SOL" },
+          },
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Verde", en: "Green" }, hex: "#00C461", codes: ["R0 G196 B97"] },
+            { name: { es: "Ink", en: "Ink" }, hex: "#0A0412", codes: ["R10 G4 B18"] },
+            { name: { es: "Deep", en: "Deep" }, hex: "#1A0823", codes: ["R26 G8 B35"] },
+            { name: { es: "Purple", en: "Purple" }, hex: "#3C1253", codes: ["R60 G18 B83"] },
+            { name: { es: "Mist", en: "Mist" }, hex: "#F7F4FA", codes: ["R247 G244 B250"] },
+            { name: { es: "Muted", en: "Muted" }, hex: "#A394B0", codes: ["R163 G148 B176"] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "lanzamiento",
+      label: { es: "El lanzamiento", en: "The launch" },
+      heading: { es: "Siempre la app de verdad.", en: "Always the real app." },
+      text: {
+        es: "Para el lanzamiento armé las piezas de la campaña y el set de la tienda con eso, enseñando siempre la app de verdad, con una orden llegando item por item.",
+        en: "For the launch I put together the campaign pieces and the store listing with all of it, always showing the real app, with an order landing item by item.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SM}/seed-my-wallet-celular-mockup.webp`,
+            title: { es: "La app", en: "The app" },
+            detail: { es: "Una orden llegando, 3 de 7", en: "An order landing, 3 of 7" },
+          },
+        },
+        {
+          kind: "carousel",
+          large: true,
+          width: "wide",
+          label: { es: "El set de la tienda de Solana Mobile", en: "The Solana Mobile store set" },
+          items: [
+            smStore(1, "SOL de devnet gratis", "Free devnet SOL"),
+            smStore(2, "Primero SOL, después tokens", "SOL first, then tokens"),
+            smStore(3, "Entrar con el Seeker", "Sign in with the Seeker"),
+            smStore(4, "Paquetes por lo que pruebas", "Bundles for what you test"),
+            smStore(5, "Tu wallet no firma nada", "Your wallet signs nothing"),
+            smStore(6, "Cada item llega", "Every item lands"),
+            smStore(7, "Llena", "Filled"),
+          ],
+        },
+        {
+          kind: "image",
+          size: "solo",
+          image: {
+            src: `${SM}/seed-my-wallet-video-lanzamiento.mp4`,
+            title: { es: "El video de lanzamiento", en: "The launch video" },
+            detail: { es: "Del equipo de Aerosol, con la marca", en: "By the Aerosol team, with the brand" },
+          },
+        },
+      ],
+    },
+  ],
+};
+
 const seedMyWalletProject: Project = {
   slug: "seed-my-wallet",
   title: "Seed My Wallet",
@@ -6180,6 +6378,7 @@ const seedMyWalletProject: Project = {
   ],
   portfolioImage: "/img/projects/seed-my-wallet/seed-my-wallet-portada-cursor.mp4",
   heroImage: "/img/projects/seed-my-wallet/seed-my-wallet-x-MY-01.webp",
+  story: seedMyWalletStory,
   paragraphs: [
     "El logo pasó por tres rondas: primero trazos, después formas sólidas y al final cinco finalistas. Me quedé con el prompt de una terminal, ese >_ donde se escribe el siguiente comando, porque habla el idioma de quien lo usa y no depende de cuántos tipos de dato haya hoy. Y como el producto siembra wallets, el brazo de arriba del > es una hoja. Quien programa ve un prompt; si mira otra vez, ve un brote.",
     "Lo demás fue construirlo bien. Un solo módulo manda el ancho del tallo, el alto del cursor y el espacio entre los dos, y la punta lleva un corte vertical, como el borde de la celda en una terminal. De esa misma medida salieron el nombre, la gota de SMW Faucet, el favicon y una ficha para cada tipo de dato. Para el lanzamiento armé las piezas de la campaña y el set de la tienda con eso, enseñando siempre la app de verdad, con una orden llegando item por item.",
