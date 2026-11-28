@@ -9555,6 +9555,96 @@ const cdtLogoProject: Project = {
   story: canterasStory,
 };
 
+const ATS = "/img/projects/advanced-therapy";
+const ATSP = `${ATS}/piezas`;
+const atsMockup: Bilingual = { es: "Montaje", en: "Mockup" };
+
+const advancedStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "Una marca para un lugar al que la gente llega a desenredarse.",
+      en: "A brand for a place people come to untangle.",
+    },
+  },
+  origin: {
+    label: { es: "Así empezó", en: "Where it began" },
+    heading: { es: "De una firma a un símbolo.", en: "From a signature to a symbol." },
+    before: { src: `${ATSP}/origen-antes.webp`, title: { es: "Antes", en: "Before" }, detail: { es: "El logo que tenían", en: "The logo they had" } },
+    after: { src: `${ATSP}/origen-despues.webp`, title: { es: "Después", en: "After" }, detail: { es: "La identidad nueva", en: "The new identity" } },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Seria, pero nunca fría.", en: "Serious, never cold." },
+      text: {
+        es: "Advanced Therapy of South Florida es un centro de servicios psicológicos. Como en cualquier marca que trata con la confianza de la gente, el diseño tenía que transmitir seriedad sin volverse frío, porque alguien que busca terapia no necesita que lo intimiden.",
+        en: "Advanced Therapy of South Florida is a psychological services center. As with any brand dealing in people's trust, the design had to convey seriousness without turning cold, because someone looking for therapy does not need to be intimidated.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${ATS}/atosf-emboss-mockup.webp`, title: { es: "Símbolo en relieve", en: "Embossed symbol" }, detail: atsMockup } },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "El logo", en: "The logo" },
+      heading: { es: "Un símbolo para desenredar la mente.", en: "A symbol for untangling the mind." },
+      text: {
+        es: "El concepto se basa en representar a Advanced Therapy como el lugar donde los pacientes pueden desenredar sus mentes y avanzar hacia una mejor salud mental. A través de símbolos que evocan la psicología y la terapia, el logo busca tener un impacto significativo y comunicar la excelencia en el servicio que la clínica brinda a sus pacientes.",
+        en: "The concept is based on representing Advanced Therapy as the place where patients can untangle their minds and move toward better mental health. Through symbols that evoke psychology and therapy, the logo seeks to make a meaningful impact and communicate the excellence in service that the clinic provides to its patients.",
+      },
+      blocks: [
+        { kind: "image", size: "wide", image: { src: `${ATSP}/logo-vertical.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "A todo color", en: "Full color" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 4, phone: 2 },
+          ratio: "1/1",
+          items: [
+            { src: `${ATSP}/icono-azul-oscuro.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "Sobre azul profundo", en: "On deep blue" } },
+            { src: `${ATSP}/icono-verde.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "Sobre verde", en: "On green" } },
+            { src: `${ATSP}/icono-malva.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "Sobre malva", en: "On mauve" } },
+            { src: `${ATSP}/icono-durazno.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "Sobre durazno", en: "On peach" } },
+          ],
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Azul profundo", en: "Deep blue" }, hex: "#003A5C", codes: ["RGB 0 58 92", "CMYK 100 77 40 30", "Pantone 302 C"] },
+            { name: { es: "Azul", en: "Blue" }, hex: "#006BB4", codes: ["RGB 0 107 180", "CMYK 90 57 1 0", "Pantone 3553 C"] },
+            { name: { es: "Verde", en: "Green" }, hex: "#4FAE95", codes: ["RGB 79 174 149", "CMYK 69 9 51 0", "Pantone 2459 C"] },
+            { name: { es: "Malva", en: "Mauve" }, hex: "#836A6A", codes: ["RGB 131 106 106", "CMYK 47 55 49 15", "Pantone 2476 C"] },
+            { name: { es: "Durazno", en: "Peach" }, hex: "#ECA694", codes: ["RGB 236 166 148", "CMYK 5 40 36 0", "Pantone 487 C"] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "Calma en cada detalle.", en: "Calm in every detail." },
+      text: {
+        es: "Mi objetivo fue diseñar una identidad visual que reflejara profesionalismo, elegancia y modernidad, transmitiendo confianza y dejando una impresión memorable.",
+        en: "My goal was to design a visual identity that reflects professionalism, elegance and modernity, conveying trust and leaving a memorable impression.",
+      },
+      blocks: [
+        { kind: "image", size: "wide", image: { src: `${ATSP}/papeleria.webp`, title: { es: "Papelería", en: "Stationery" }, detail: { es: "Carta, tarjetas y sobres", en: "Letterhead, cards and envelopes" } } },
+        {
+          kind: "pairs",
+          static: true,
+          width: "wide",
+          label: { es: "Sello y botella", en: "Stamp and bottle" },
+          items: [
+            { title: { es: "En la consulta", en: "Around the practice" }, a: { src: `${ATS}/atosf-stamp-mockup.webp`, title: { es: "Sello", en: "Stamp" }, detail: atsMockup }, b: { src: `${ATS}/atosf-thermo-mockup.webp`, title: { es: "Botella", en: "Bottle" }, detail: atsMockup } },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${ATSP}/logo-horizontal-azul.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "En negativo, sobre azul profundo", en: "Reversed, on deep blue" } } },
+      ],
+    },
+  ],
+};
+
 const advanced: Project = {
   slug: "advanced-therapy",
   title: "Advanced Therapy",
@@ -9594,7 +9684,7 @@ const advanced: Project = {
     "Brand identity: Molly Yllom",
   ],
   portfolioImage: "/img/projects/advanced-therapy/atosf-logo-cover-animation.mp4",
-  heroImage: "/img/projects/advanced-therapy/atosf-stationary.webp",
+  heroImage: "/img/projects/advanced-therapy/atosf-door-logo-mockup.webp",
   paragraphs: [
     "En el proyecto de creación de logo y branding para Advanced Therapy of South Florida, me propuse capturar la esencia de un centro terapéutico que sirve como refugio para individuos en buscan de servicios psicológicos. Mi objetivo fue diseñar una identidad visual que reflejara profesionalismo, elegancia y modernidad, transmitiendo confianza y dejando una impresión memorable. El concepto se basa en representar a Advanced Therapy como el lugar donde los pacientes pueden desenredar sus mentes y avanzar hacia una mejor salud mental. A través de símbolos que evocan la psicología y la terapia, el logo busca tener un impacto significativo y comunicar la excelencia en el servicio que la clínica brinda a sus pacientes.",
   ],
@@ -9614,8 +9704,9 @@ const advanced: Project = {
     "/img/projects/advanced-therapy/atosf-logo-07.webp",
     "/img/projects/advanced-therapy/atosf-logo-08.webp",
     "/img/projects/advanced-therapy/atosf-thermo-mockup.webp",
-    "/img/projects/advanced-therapy/atosf-door-logo-mockup.webp",
+    "/img/projects/advanced-therapy/atosf-stationary.webp",
   ],
+  story: advancedStory,
 };
 
 /** B-SAFE · Vistas de estudio, told in chapters (Nov 2026 refresh pilot). */
