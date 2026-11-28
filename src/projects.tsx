@@ -8593,7 +8593,7 @@ const mariaLunaresStory: CaseStory = {
         en: "I designed and coded the website myself, in Next.js, with the same night as the brand: black ground, white type and the ring in the top left corner. The music, videos and photos live there, and every song has its own page with the lyrics and a button to buy it.",
       },
       blocks: [
-        { kind: "image", size: "bleed", image: { src: `${ML}/piezas/web-dispositivos.webp`, title: { es: "Inicio y Música", en: "Home and Music" }, detail: { es: "Capturas del sitio en vivo", en: "Screenshots of the live site" } } },
+        { kind: "image", size: "bleed", image: { src: `${ML}/piezas/web-dispositivos.webp`, title: { es: "Inicio y Música", en: "Home and Music" }, detail: { es: "Montaje con capturas del sitio en vivo", en: "Mockup with screenshots of the live site" } } },
         { kind: "image", size: "wide", image: { src: `${ML}/piezas/web-raices.webp`, title: { es: "La página de «Raíces»", en: "The «Raíces» page" }, detail: { es: "Captura del sitio en vivo", en: "Screenshot of the live site" } } },
         { kind: "image", size: "solo", image: { src: `${ML}/piezas/raices-fotograma.webp`, title: { es: "«Raíces»", en: "«Raíces»" }, detail: { es: "Video oficial: ilustración de Lorena La Chill, animación mía", en: "Official video: illustration by Lorena La Chill, animation by me" } } },
       ],
