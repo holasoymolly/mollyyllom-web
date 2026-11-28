@@ -3731,6 +3731,50 @@
     "width": 2880,
     "height": 1440
   },
+  "/img/projects/pos/piezas/bocetos.webp": {
+    "width": 2228,
+    "height": 2785
+  },
+  "/img/projects/pos/piezas/logo-naranja.webp": {
+    "width": 2800,
+    "height": 1400
+  },
+  "/img/projects/pos/piezas/origen-antes.webp": {
+    "width": 1800,
+    "height": 1200
+  },
+  "/img/projects/pos/piezas/origen-despues.webp": {
+    "width": 1800,
+    "height": 1200
+  },
+  "/img/projects/pos/piezas/ruta-a.webp": {
+    "width": 1200,
+    "height": 900
+  },
+  "/img/projects/pos/piezas/ruta-b.webp": {
+    "width": 1200,
+    "height": 900
+  },
+  "/img/projects/pos/piezas/ruta-c.webp": {
+    "width": 1200,
+    "height": 900
+  },
+  "/img/projects/pos/piezas/version-apilado-negativo.webp": {
+    "width": 1600,
+    "height": 1000
+  },
+  "/img/projects/pos/piezas/version-apilado.webp": {
+    "width": 1600,
+    "height": 1000
+  },
+  "/img/projects/pos/piezas/version-horizontal-negativo.webp": {
+    "width": 1600,
+    "height": 1000
+  },
+  "/img/projects/pos/piezas/version-horizontal.webp": {
+    "width": 1600,
+    "height": 1000
+  },
   "/img/projects/pos/pos-camion-mockup.webp": {
     "width": 2528,
     "height": 1696

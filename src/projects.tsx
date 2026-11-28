@@ -6559,6 +6559,141 @@ const inetxusProject: Project = {
   story: inetxusStory,
 };
 
+/**
+ * POS told in chapters (F3). Loose pieces in `piezas/`, rendered from Molly's
+ * final SVGs with no numbers or marks (`04-portafolio/pos/piezas-story.py`):
+ * the old and new logo on the same canvas for the origin, the three routes
+ * that made it to vector, the lockups in positive and reversed, and the logo
+ * on orange. The sketch sheet is the clean scan from the reel assets.
+ */
+const PO = "/img/projects/pos";
+const POP = `${PO}/piezas`;
+const poScene: Bilingual = { es: "Montaje", en: "Mockup" };
+const posStory: CaseStory = {
+  cover: {
+    variant: "top",
+    // Borrador para Molly
+    promise: {
+      es: "Una empresa que construye espacios, y una O que se volvió edificio.",
+      en: "A company that builds spaces, and an O that became a building.",
+    },
+  },
+  origin: {
+    label: { es: "Así empezó", en: "Where it began" },
+    // Borrador para Molly
+    heading: { es: "Del círculo naranja a un edificio.", en: "From an orange circle to a building." },
+    before: { src: `${POP}/origen-antes.webp`, title: { es: "Antes", en: "Before" }, detail: { es: "El logo anterior", en: "The old logo" } },
+    after: { src: `${POP}/origen-despues.webp`, title: { es: "Después", en: "After" }, detail: { es: "El logotipo nuevo", en: "The new logo" } },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      // Títulos de capítulo: borrador para Molly
+      heading: { es: "Los espacios donde las marcas venden.", en: "The spaces where brands sell." },
+      text: {
+        es: "POS hace arquitectura y mobiliario comercial: arma los espacios donde las marcas venden. El encargo era rediseñar su logotipo.",
+        en: "POS does commercial architecture and fixtures: it builds the spaces where brands sell. The brief was to redesign its logo.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${PO}/pos-fachada-mockup.webp`, title: { es: "Fachada", en: "Facade" }, detail: poScene } },
+      ],
+    },
+    {
+      id: "bocetos",
+      label: { es: "Los bocetos", en: "The sketches" },
+      heading: { es: "Empezó a lápiz.", en: "It started in pencil." },
+      text: {
+        es: "POS construye los espacios donde las marcas venden, así que la O del nombre se volvió un edificio. La idea salió en la hoja de bocetos, entre muchas otras, y de las tres rutas que pasaron a vector fue la que se quedó.",
+        en: "POS builds the spaces where brands sell, so the O in the name became a building. The idea came out of the sketch sheet, among many others, and of the three routes that made it to vector it was the one that stayed.",
+      },
+      blocks: [
+        { kind: "image", size: "solo", image: { src: `${POP}/bocetos.webp`, title: { es: "Hoja de bocetos", en: "Sketch sheet" }, detail: { es: "A lápiz, en papel cuadriculado", en: "Pencil on grid paper" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 3, phone: 1 },
+          ratio: "4/3",
+          items: [
+            { src: `${POP}/ruta-a.webp`, title: { es: "La O como edificio · la elegida", en: "The O as a building · the one chosen" }, detail: { es: "Ruta 01", en: "Route 01" } },
+            { src: `${POP}/ruta-b.webp`, title: { es: "Ruta 02", en: "Route 02" }, detail: { es: "A vector", en: "In vector" } },
+            { src: `${POP}/ruta-c.webp`, title: { es: "Ruta 03", en: "Route 03" }, detail: { es: "A vector", en: "In vector" } },
+          ],
+        },
+      ],
+    },
+    {
+      id: "sistema",
+      label: { es: "El sistema", en: "The system" },
+      heading: { es: "Carbón, naranja y cinco versiones.", en: "Charcoal, orange and five lockups." },
+      // Borrador para Molly
+      text: {
+        es: "El edificio se suavizó en las esquinas y se armó en cinco versiones, para que el logo cupiera igual en un letrero alargado que en una puerta. El naranja se quedó del logo de antes, ahora con el carbón al lado, y la letra es Manrope.",
+        en: "The building got softer corners and five lockups, so the logo fits a long sign as well as a door. The orange stayed from the old logo, now next to charcoal, and the type is Manrope.",
+      },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "8/5",
+          items: [
+            { src: `${POP}/version-horizontal.webp`, title: { es: "Horizontal", en: "Horizontal" }, detail: { es: "A todo color", en: "Full color" } },
+            { src: `${POP}/version-horizontal-negativo.webp`, title: { es: "Horizontal", en: "Horizontal" }, detail: { es: "En negativo", en: "Reversed" } },
+            { src: `${POP}/version-apilado.webp`, title: { es: "Apilado", en: "Stacked" }, detail: { es: "A todo color", en: "Full color" } },
+            { src: `${POP}/version-apilado-negativo.webp`, title: { es: "Apilado", en: "Stacked" }, detail: { es: "En negativo", en: "Reversed" } },
+          ],
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Carbón", en: "Charcoal" }, hex: "#24282B", codes: ["RGB 36 40 43", "CMYK 75 66 61 66", "Pantone 426 C"] },
+            { name: { es: "Naranja", en: "Orange" }, hex: "#FF6B00", codes: ["RGB 255 107 0", "CMYK 0 71 100 0", "Pantone 1505 C"] },
+            { name: { es: "Gris claro", en: "Light gray" }, hex: "#D3D4D5", codes: ["Pantone 426 C 20 %"] },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${POP}/logo-naranja.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En blanco sobre el naranja", en: "White on the orange" } } },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "Fuera de la pantalla.", en: "Off the screen." },
+      text: {
+        es: "Después vino la parte que casi no se ve: suavizar esquinas, armar las versiones, escoger el color y la letra, y llevarlo a letreros, puertas, tarjetas, el camión y las camisetas para comprobar que aguanta fuera de la pantalla.",
+        en: "Then came the part that barely shows: softening corners, building the lockups, choosing color and type, and taking it onto signs, doors, business cards, the truck and T-shirts to check that it holds up off the screen.",
+      },
+      blocks: [
+        {
+          kind: "carousel",
+          large: true,
+          width: "wide",
+          label: { es: "El logo en uso", en: "The logo at work" },
+          items: [
+            { src: `${PO}/pos-camion-mockup.webp`, title: { es: "Camión", en: "Truck" }, detail: poScene },
+            { src: `${PO}/pos-camisetas-mockup.webp`, title: { es: "Camisetas", en: "T-shirts" }, detail: poScene },
+            { src: `${PO}/pos-tarjetas-mockup.webp`, title: { es: "Tarjetas", en: "Business cards" }, detail: poScene },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${PO}/pos-puerta-interior-mockup.webp`, title: { es: "Letrero de departamento", en: "Department sign" }, detail: poScene } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "3/2",
+          items: [
+            { src: `${PO}/pos-puerta-cristal-mockup.webp`, title: { es: "Puerta de cristal", en: "Glass door" }, detail: poScene },
+            { src: `${PO}/pos-letrero-oficina-mockup.webp`, title: { es: "Letrero de área", en: "Area sign" }, detail: poScene },
+          ],
+        },
+      ],
+    },
+  ],
+  closing: {
+    image: { src: `${PO}/pos-x-MY-01.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "Sobre el carbón", en: "On the charcoal" } },
+  },
+};
+
 const posProject: Project = {
   slug: "pos",
   title: "POS",
@@ -6616,6 +6751,7 @@ const posProject: Project = {
     "/img/projects/pos/pos-x-MY-10.webp",
     "/img/projects/pos/pos-x-MY-11.webp",
   ],
+  story: posStory,
 };
 
 const allianceProject: Project = {
