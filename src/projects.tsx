@@ -9138,7 +9138,7 @@ const bhMobiliarioProject: Project = {
   creditsEn: [
     "Brand identity: Molly Yllom",
   ],
-  portfolioImage: "/img/projects/bh-mobiliario/bh-mobiliario-web-cover.mp4",
+  portfolioImage: "/img/projects/bh-mobiliario/bh-mobiliario-portada.mp4",
   heroImage: "/img/projects/bh-mobiliario/bh-mobiliario-office-wall-mockup.webp",
   paragraphs: [
     "En BH Mobiliario, la visión es clara: ofrecer soluciones de mobiliario que transformen espacios de trabajo en entornos productivos y acogedores. Mi trabajo en el desarrollo del branding para esta empresa se centró en crear una identidad visual que refleje su compromiso con la calidad y el servicio excepcional.",
