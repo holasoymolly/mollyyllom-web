@@ -7429,6 +7429,95 @@ const posProject: Project = {
   story: posStory,
 };
 
+/**
+ * Alliance told in chapters (F3). No vectors exist, so the logo pieces are
+ * crops of the existing panels at their own size (never enlarged); the
+ * palette is drawn by the page from the panel's values.
+ */
+const AL = "/img/projects/alliance";
+const ALP = `${AL}/piezas`;
+const alScene: Bilingual = { es: "Montaje", en: "Mockup" };
+const allianceStory: CaseStory = {
+  cover: {
+    variant: "top",
+    // Borrador para Molly
+    promise: {
+      es: "Un bufete de Nueva York que habla de equilibrio sin una sola balanza.",
+      en: "A New York law firm that speaks of balance without a single pair of scales.",
+    },
+    media: `${AL}/alliance-logo-gold-emboss-mockup.webp`,
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      // Títulos de capítulo: borrador para Molly
+      heading: { es: "No parecerse a los demás bufetes.", en: "Not looking like every other law firm." },
+      text: {
+        es: "Un bufete de Nueva York que necesitaba no parecerse a los demás bufetes. La categoría entera se ve igual: azul marino, dorado y la balanza de la justicia. El encargo era transmitir equilibrio y confianza sin caer en ninguno de esos lugares comunes.",
+        en: "A New York law firm that needed to not look like every other law firm. The whole category looks the same: navy, gold and the scales of justice. The brief was to convey balance and trust without landing on any of those clichés.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${AL}/embossed-logo-mockup-black-paper.webp`, title: { es: "Relieve seco", en: "Blind emboss" }, detail: alScene } },
+      ],
+    },
+    {
+      id: "isotipo",
+      label: { es: "El isotipo", en: "The symbol" },
+      heading: { es: "Piedras, no una balanza.", en: "Stones, not scales." },
+      text: {
+        es: "El equilibrio se resolvió con piedras, no con una balanza. Tres círculos y dos travesaños apoyados sobre un fulcro: un montón que se sostiene solo, atrapado justo en el momento en que encuentra su punto.",
+        en: "Balance was solved with stones, not with scales. Three circles and two beams resting on a fulcrum: a stack that holds itself up, caught at the exact moment it finds its point.",
+      },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "7/4",
+          items: [
+            { src: `${ALP}/isotipo-melocoton.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "Sobre el melocotón", en: "On the peach" } },
+            { src: `${ALP}/isotipo-topo.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "Sobre el topo", en: "On the taupe" } },
+            { src: `${ALP}/version-negro.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "A una tinta", en: "One color" } },
+            { src: `${ALP}/version-blanco.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En negativo", en: "Reversed" } },
+          ],
+        },
+      ],
+    },
+    {
+      id: "color",
+      label: { es: "Color y letra", en: "Color and type" },
+      heading: { es: "Topo y melocotón.", en: "Taupe and peach." },
+      text: {
+        es: "La decisión de fondo fue cambiar la temperatura de la categoría. En vez del azul marino y el dorado con que se viste todo el sector, la marca corre sobre topo y melocotón. Una serif clásica sostiene la seriedad que un bufete necesita, y una sans espaciada debajo baja el tono lo suficiente para que no se lea como un despacho del siglo pasado.",
+        en: "The real decision was to change the temperature of the category. Instead of the navy and gold the whole sector wears, the brand runs on taupe and peach. A classical serif carries the seriousness a law firm needs, and a spaced sans underneath lowers the tone just enough that it does not read like a practice from the last century.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Topo", en: "Taupe" }, hex: "#9D958C", codes: ["RGB 157 149 140", "CMYK 40 37 42 2", "Pantone 402 C"] },
+            { name: { es: "Melocotón", en: "Peach" }, hex: "#CDA787", codes: ["RGB 205 167 135", "CMYK 20 34 48 0", "Pantone 7495 C"] },
+          ],
+        },
+        { kind: "image", size: "solo", image: { src: `${ALP}/logo-color.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "A todo color", en: "Full color" } } },
+      ],
+    },
+    {
+      id: "relieve",
+      label: { es: "El relieve", en: "The emboss" },
+      heading: { es: "Dibujado para presionar el papel.", en: "Drawn to be pressed into paper." },
+      text: {
+        es: "El isotipo se dibujó pensando en el relieve. Formas macizas, sin línea fina y sin ningún detalle que desaparezca al presionar el papel. Por eso aguanta igual en relieve seco sobre papel negro, en dorado y tallado en un sello de madera.",
+        en: "The symbol was drawn for emboss. Solid shapes, no hairlines, no detail that disappears when the paper is pressed. That is why it holds up in blind emboss on black paper, in gold, and carved into a wooden stamp.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${AL}/vintage-wooden-stamp-mockup-design.webp`, title: { es: "Sello de madera", en: "Wooden stamp" }, detail: alScene } },
+      ],
+    },
+  ],
+};
+
 const allianceProject: Project = {
   slug: "alliance",
   title: "Alliance",
@@ -7480,6 +7569,7 @@ const allianceProject: Project = {
     "/img/projects/alliance/alliance-logo-behance-07.webp",
     "/img/projects/alliance/embossed-logo-mockup-black-paper.webp",
   ],
+  story: allianceStory,
 };
 
 /**
