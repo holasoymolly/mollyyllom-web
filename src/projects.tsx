@@ -6273,11 +6273,11 @@ const spotlightProject: Project = {
   outcomeEn: ["The new headlight has been @spotlightadsapp's profile picture since 18 June 2026."],
   credits: [
     "Logo, marca y diseño de la web y el dashboard: Molly Yllom",
-    "Producto, desarrollo y comunidad de @spotlightadsapp: equipo de Aerosol",
+    "Producto, desarrollo y comunidad de @spotlightadsapp: Aerosol",
   ],
   creditsEn: [
     "Logo, brand, and website and dashboard design: Molly Yllom",
-    "Product, development and community for @spotlightadsapp: the Aerosol team",
+    "Product, development and community for @spotlightadsapp: Aerosol",
   ],
   portfolioImage: "/img/projects/spotlight/spotlight-logo-animado.mp4",
   heroImage: "/img/projects/spotlight/spotlight-x-MY-01.webp",
@@ -6505,7 +6505,7 @@ const seedMyWalletStory: CaseStory = {
           image: {
             src: `${SM}/seed-my-wallet-video-lanzamiento.mp4`,
             title: { es: "El video de lanzamiento", en: "The launch video" },
-            detail: { es: "Del equipo de Aerosol, con la marca", en: "By the Aerosol team, with the brand" },
+            detail: { es: "De Aerosol, con la marca", en: "By Aerosol, with the brand" },
           },
         },
       ],
@@ -6543,11 +6543,11 @@ const seedMyWalletProject: Project = {
   outcomeEn: ["The brand is live on seedmywallet.com and on SMW Faucet."],
   credits: [
     "Logo, sistema de marca, piezas de campaña y set de la tienda: Molly Yllom",
-    "Producto, desarrollo y videos de lanzamiento: equipo de Aerosol",
+    "Producto, desarrollo y videos de lanzamiento: Aerosol",
   ],
   creditsEn: [
     "Logo, brand system, campaign pieces and store listing: Molly Yllom",
-    "Product, development and launch videos: the Aerosol team",
+    "Product, development and launch videos: Aerosol",
   ],
   portfolioImage: "/img/projects/seed-my-wallet/seed-my-wallet-portada-cursor.mp4",
   heroImage: "/img/projects/seed-my-wallet/seed-my-wallet-x-MY-01.webp",
@@ -6968,13 +6968,13 @@ const synqProject: Project = {
     "Logo e identidad: Molly Yllom",
     "Pantallas de la app Synq Demo: Molly Yllom y Kelvin",
     "Ficha de tienda: Molly Yllom",
-    "Producto: equipo de Aerosol",
+    "Producto: Aerosol",
   ],
   creditsEn: [
     "Logo and identity: Molly Yllom",
     "Synq Demo app screens: Molly Yllom and Kelvin",
     "Store listing: Molly Yllom",
-    "Product: the Aerosol team",
+    "Product: Aerosol",
   ],
   portfolioImage: "/img/projects/synq/synq-logo-animado-portada.mp4",
   heroImage: "/img/projects/synq/synq-x-MY-01.webp",
@@ -7853,8 +7853,8 @@ const momStory: CaseStory = {
       label: { es: "El color", en: "The color" },
       heading: { es: "Seis colores, la misma caja.", en: "Six colors, the same box." },
       text: {
-        es: "Con este diseño, buscamos transmitir la esencia de MOM como un lugar donde la creatividad florece y las ideas se convierten en realidad.",
-        en: "With this design, we sought to convey MOM's essence as a place where creativity flourishes and ideas become reality.",
+        es: "Con este diseño, buscamos transmitir la esencia de MoM como un lugar donde la creatividad florece y las ideas se convierten en realidad.",
+        en: "With this design, we sought to convey MoM's essence as a place where creativity flourishes and ideas become reality.",
       },
       blocks: [
         {
@@ -7910,7 +7910,7 @@ const momStory: CaseStory = {
 
 const momProject: Project = {
   slug: "mom",
-  title: "MOM (Marketing of Minds)",
+  title: "MoM (Marketing of Minds)",
   client: "Marketing of Minds (MoM)",
   year: "2022",
   role: "Identidad visual",
@@ -7949,11 +7949,11 @@ const momProject: Project = {
   heroImage: "/img/projects/mom/mom-x-my-01.webp",
   paragraphs: [
     "En esta oportunidad les comparto la identidad visual que tuve la oportunidad de crear para la agencia de publicidad dominicana MOM (Marketing of Minds). La idea detrás de este logo era representar un espacio, en este caso la caja amarilla, donde cualquier cosa puede suceder en términos de creatividad y diseño. Este espacio es versátil y se transforma a cualquier forma que necesite.",
-    "Con este diseño, buscamos transmitir la esencia de MOM como un lugar donde la creatividad florece y las ideas se convierten en realidad."
+    "Con este diseño, buscamos transmitir la esencia de MoM como un lugar donde la creatividad florece y las ideas se convierten en realidad."
   ],
   paragraphsEn: [
     "Here is the visual identity I had the opportunity to create for MOM (Marketing of Minds), a Dominican advertising agency. The idea behind the logo was to represent a space, in this case the yellow box, where anything can happen in terms of creativity and design. This space is versatile and transforms into whatever shape it needs.",
-    "With this design, we sought to convey MOM's essence as a place where creativity flourishes and ideas become reality.",
+    "With this design, we sought to convey MoM's essence as a place where creativity flourishes and ideas become reality.",
   ],
   images: [
     "/img/projects/mom/mom-x-my-02.webp",
@@ -8092,11 +8092,11 @@ const neustackProject: Project = {
   brief: "Neustack necesitaba modernizar su imagen sin volverse otra empresa. El encargo era actualizar, no reinventar: mantener la simplicidad que ya tenía y darle una lectura más segura de sí misma.",
   briefEn: "Neustack needed to modernize its image without becoming another company. The brief was to update, not reinvent: keep the simplicity it already had and give it a more confident read.",
   shipped: [
-    "Una N resuelta en un trazo grueso y decidido, en azul y gris.",
+    "Una N resuelta en un trazo grueso y decidido, en azul, gris y morado.",
     "Una marca hecha para escalar del favicon al stand.",
   ],
   shippedEn: [
-    "An N resolved in one bold, decided stroke, in blue and gray.",
+    "An N resolved in one bold, decided stroke, in blue, gray and purple.",
     "A mark built to scale from favicon to trade stand.",
   ],
   outcome: ["La marca está en pausa, a la espera del relanzamiento de la empresa."],
@@ -8159,7 +8159,7 @@ const dinerologyStory: CaseStory = {
       label: { es: "El encargo", en: "The brief" },
       heading: { es: "Educación financiera, en YouTube.", en: "Financial education, on YouTube." },
       text: {
-        es: "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de Youtube «Dinerology», un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
+        es: "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de YouTube «Dinerology», un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
         en: "Looking back at when I worked to create the logo and graphic guidelines for the YouTube channel «Dinerology», a JMMB initiative. I drew inspiration from JMMB's essence and values, creating a design that reflects innovation, professionalism, and a passion for financial education.",
       },
       blocks: [
@@ -8235,14 +8235,16 @@ const dinerologyProject: Project = {
   outcomeEn: ["Bronze at the Effie Awards Dominican Republic 2023."],
   credits: [
     "Logotipo y lineamientos: Molly Yllom",
+    "Agencia: MoM (Marketing of Minds)",
   ],
   creditsEn: [
     "Logo and guidelines: Molly Yllom",
+    "Agency: MoM (Marketing of Minds)",
   ],
   portfolioImage: "/img/projects/dinerology/logo-6-remix-portada.mp4",
   heroImage: "/img/projects/dinerology/dinerology-japan-exterior-advertising-mockup.webp",
   paragraphs: [
-    "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de Youtube «Dinerology», un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
+    "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de YouTube «Dinerology», un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
     "El encargo tenía un límite claro: trabajar dentro de los lineamientos gráficos de JMMB, usando su paleta, sin inventar una marca nueva. La identidad del canal tenía que sentirse propia y seguir leyéndose como banco."
   ],
   paragraphsEn: [
