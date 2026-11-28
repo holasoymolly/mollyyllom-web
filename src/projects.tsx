@@ -465,6 +465,110 @@ const laColmenaProject: Project = {
   ],
 };
 
+/**
+ * Ciudad Fiel told in chapters (F3). Logo pieces come from the vector
+ * artboards in `Website/CF Music - IG/webproject-cfmusic.ai`, rendered at
+ * 500 dpi and cropped, with no labels (`04-portafolio/ciudad-fiel/`). The
+ * mockups and the brand panels (logo on its own colour) are the files the
+ * case already had. No carousel: on phones the large carousel crops
+ * horizontal pieces.
+ */
+const CF = "/img/projects/ciudad-fiel";
+const CFP = `${CF}/piezas`;
+const cfScene: Bilingual = { es: "Montaje", en: "Mockup" };
+const ciudadFielStory: CaseStory = {
+  cover: {
+    variant: "top",
+    // Borrador para Molly
+    promise: {
+      es: "Un sello y una escuela de música, con un solo círculo que da vueltas.",
+      en: "A record label and a music school, sharing one spinning circle.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      // Títulos de capítulo: borrador para Molly
+      heading: { es: "Una marca para dos cosas.", en: "One mark, two jobs." },
+      text: {
+        es: "Pedro Kelly pidió un logo para Ciudad Fiel. El problema real era que una sola marca tenía que sostener dos cosas distintas, un sello discográfico y una escuela para productores que empiezan, y funcionar igual firmando un lanzamiento que colgada en la pared de un salón de clase.",
+        en: "Pedro Kelly asked for a logo for Ciudad Fiel. The real problem was that a single mark had to hold two different things, a record label and a school for producers who are just starting, and work equally well signing a release and hanging on a classroom wall.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${CF}/10.webp`, title: { es: "Letrero", en: "Sign" }, detail: cfScene } },
+      ],
+    },
+    {
+      id: "isotipo",
+      label: { es: "El isotipo", en: "The symbol" },
+      heading: { es: "Una C, una F y una tornamesa.", en: "A C, an F and a turntable." },
+      text: {
+        es: "El isotipo es un solo gesto haciendo tres trabajos a la vez. De cerca es una C y una F encajadas, y de lejos es un tornamesa con el brazo apoyado sobre el disco. Un círculo lleno, un corte limpio, nada más. Esa economía es lo que le permite bordarse en una gorra, troquelarse en un pin o repujarse en cuero sin perder nada.",
+        en: "The symbol is a single move doing three jobs at once. Up close it is a C and an F locked together, and from across the room it is a turntable with the arm resting on the record. One filled circle, one clean cut, nothing else. That economy is what lets it be embroidered on a cap, die cut into a pin or embossed into leather without losing anything.",
+      },
+      blocks: [
+        { kind: "image", size: "wide", image: { src: `${CFP}/construccion.webp`, title: { es: "Construcción", en: "Construction" }, detail: { es: "La C, la F y la tornamesa", en: "The C, the F and the turntable" } } },
+        { kind: "image", size: "bleed", image: { src: `${CF}/1.webp`, title: { es: "Isotipo", en: "Symbol" }, detail: { es: "En blanco sobre el verde menta", en: "White on the mint green" } } },
+      ],
+    },
+    {
+      id: "sistema",
+      label: { es: "El sistema", en: "The system" },
+      heading: { es: "Verde menta, rojo cálido.", en: "Mint green, warm red." },
+      text: {
+        es: "El sistema se apoya en verde menta y rojo cálido, dos colores que se pelean lo suficiente para leerse desde lejos y se llevan bien en piezas pequeñas. El logotipo separa CF en fino y MUSIC en negrita, para que la marca madre y la línea musical convivan en el mismo bloque. En la merch el isotipo se repite girado en distintas posiciones, como un disco que nunca deja de dar vueltas.",
+        en: "The system runs on mint green and warm red, two colors that fight just enough to read from a distance and get along in small pieces. The wordmark splits CF in light and MUSIC in bold so the parent brand and the music line share one block. On merch the symbol repeats at different rotations, like a record that never stops spinning.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Verde menta", en: "Mint green" }, hex: "#29CDB5", codes: ["RGB 41 205 181", "CMYK 65.62 0 39.79 0", "Pantone Green C 60 %"] },
+            { name: { es: "Rojo cálido", en: "Warm red" }, hex: "#FF5D4A", codes: ["RGB 255 93 74", "CMYK 0 78.59 70.68 0", "Pantone Warm Red C 90 %"] },
+          ],
+        },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "8/5",
+          items: [
+            { src: `${CFP}/version-vertical.webp`, title: { es: "Vertical", en: "Stacked" }, detail: { es: "A todo color", en: "Full color" } },
+            { src: `${CFP}/version-horizontal.webp`, title: { es: "Horizontal", en: "Horizontal" }, detail: { es: "A todo color", en: "Full color" } },
+            { src: `${CFP}/version-positivo.webp`, title: { es: "Horizontal", en: "Horizontal" }, detail: { es: "A una tinta", en: "One color" } },
+            { src: `${CFP}/version-negativo.webp`, title: { es: "Horizontal", en: "Horizontal" }, detail: { es: "En negativo", en: "Reversed" } },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${CF}/11.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En blanco sobre el rojo", en: "White on the red" } } },
+      ],
+    },
+    {
+      id: "merch",
+      label: { es: "La merch", en: "The merch" },
+      heading: { es: "Bordado, troquelado y repujado.", en: "Embroidered, die cut, embossed." },
+      // Borrador para Molly
+      text: {
+        es: "La gorra, los pines, la taza y el cuero eran la prueba de fuego: si el círculo aguantaba un bordado y un repujado, aguantaba todo lo demás.",
+        en: "The cap, the pins, the mug and the leather were the real test: if the circle held up embroidered and embossed, it would hold up anywhere.",
+      },
+      blocks: [
+        { kind: "image", size: "solo", image: { src: `${CF}/9.mp4`, title: { es: "Gorra bordada", en: "Embroidered cap" }, detail: cfScene } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${CF}/6.webp`, title: { es: "Cuero repujado", en: "Embossed leather" }, detail: cfScene },
+            { src: `${CF}/8.webp`, title: { es: "Tazas", en: "Mugs" }, detail: cfScene },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${CF}/13.webp`, title: { es: "Pines troquelados", en: "Die cut pins" }, detail: cfScene } },
+      ],
+    },
+  ],
+};
+
 const ciudadFielProject: Project = {
   slug: "ciudad-fiel",
   title: "Ciudad Fiel",
@@ -519,6 +623,7 @@ const ciudadFielProject: Project = {
     "/img/projects/ciudad-fiel/12.webp",
     "/img/projects/ciudad-fiel/13.webp",
   ],
+  story: ciudadFielStory,
 };
 
 const BTS = "/img/projects/burn-that-sht";
