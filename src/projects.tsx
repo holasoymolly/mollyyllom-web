@@ -8427,7 +8427,6 @@ const gsMockup: Bilingual = { es: "Montaje", en: "Mockup" };
  * rendered from Molly's vector master (Green Spirit Logo - Uso Basico.ai);
  * the cover is the clean leaf photo embedded in that file, with the white
  * icon placed at a real size. Palette codes transcribed from its colour page.
- * The icon animation is the old GIF as MP4 with its poster.
  */
 const greenSpiritStory: CaseStory = {
   cover: {
@@ -8457,7 +8456,6 @@ const greenSpiritStory: CaseStory = {
       blocks: [
         { kind: "image", size: "solo", image: { src: `${GSP}/construccion.webp`, title: { es: "El ícono", en: "The icon" }, detail: { es: "Yin-yang más hoja", en: "Yin-yang plus leaf" } } },
         { kind: "image", size: "wide", image: { src: `${GSP}/logo-horizontal.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "A todo color", en: "Full color" } } },
-        { kind: "image", size: "column", image: { src: `${GSP}/icono-animado.mp4`, title: { es: "El ícono", en: "The icon" }, detail: { es: "Animado", en: "Animated" } } },
         {
           kind: "wall",
           width: "wide",
