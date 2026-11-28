@@ -9318,6 +9318,80 @@ const mlLogoProject: Project = {
   story: mariaLunaresStory,
 };
 
+const CDT = "/img/projects/canteras-del-tropico";
+const CDTP = `${CDT}/piezas`;
+
+const canterasStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "Una cantera que quería verse fuerte, pero también cercana.",
+      en: "A quarry that wanted to look strong, and approachable too.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Piedra, máquinas y gente.", en: "Stone, machines and people." },
+      text: {
+        es: "Canteras del Trópico extrae roca y materiales de alta calidad. La minería se comunica casi siempre desde la fuerza bruta, y aquí hacía falta que también se viera el lado humano y de servicio que diferencia a la empresa.",
+        en: "Canteras del Trópico extracts high quality rock and materials. Mining almost always communicates through brute force, and here the human, service-driven side that sets the company apart had to show as well.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${CDTP}/piedras.webp`, title: { es: "Las piedras del símbolo", en: "The stones of the symbol" }, detail: { es: "A gran escala", en: "At large scale" } } },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "El logo", en: "The logo" },
+      heading: { es: "Piedras que encajan.", en: "Stones that fit together." },
+      text: {
+        es: "El diseño integra elementos que evocan piedras y excavadoras, simbolizando la fuerza y precisión en sus operaciones.",
+        en: "The design integrates elements evoking stones and excavators, symbolizing the strength and precision of their operations.",
+      },
+      blocks: [
+        { kind: "image", size: "wide", image: { src: `${CDTP}/logo-vertical.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "A todo color", en: "Full color" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 3, phone: 1 },
+          ratio: "1/1",
+          items: [
+            { src: `${CDTP}/isotipo-azul.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "En negativo, sobre azul", en: "Reversed, on blue" } },
+            { src: `${CDTP}/logo-naranja.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "En negativo, sobre naranja", en: "Reversed, on orange" } },
+            { src: `${CDTP}/isotipo-blanco-fondo.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "A una tinta, en azul", en: "One colour, in blue" } },
+          ],
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Azul", en: "Blue" }, hex: "#4C86A0", codes: ["RGB 76 134 160", "CMYK 73 37 27 2", "Pantone 7697 C"] },
+            { name: { es: "Naranja", en: "Orange" }, hex: "#FFA400", codes: ["RGB 255 164 0", "CMYK 0 42 100 0", "Pantone 137 C"] },
+            { name: { es: "Coral", en: "Coral" }, hex: "#EA6852", codes: ["RGB 234 104 82", "CMYK 3 73 70 0", "Pantone 7416 C"] },
+            { name: { es: "Gris oscuro", en: "Dark grey" }, hex: "#5C5C5C", codes: ["RGB 92 92 92", "CMYK 62 54 53 26", "Pantone Neutral Black C 70 %"] },
+            { name: { es: "Gris medio", en: "Mid grey" }, hex: "#717171", codes: ["RGB 113 113 113", "CMYK 56 47 47 14", "Pantone Neutral Black C 60 %"] },
+            { name: { es: "Gris claro", en: "Light grey" }, hex: "#B5B5B5", codes: ["RGB 181 181 181", "CMYK 30 24 24 0", "Pantone Neutral Black C 30 %"] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "La marca, en el día a día.", en: "The brand, day to day." },
+      text: {
+        es: "Además, quise resaltar el aspecto de humanidad y servicio que distingue a la empresa, reflejando su compromiso con las comunidades y el medio ambiente.",
+        en: "I also wanted to highlight the human and service-oriented aspect that sets the company apart, reflecting their commitment to communities and the environment.",
+      },
+      blocks: [
+        { kind: "image", size: "wide", image: { src: `${CDTP}/papeleria.webp`, title: { es: "Papelería", en: "Stationery" }, detail: { es: "Carta, sobre, tarjetas y memoria USB", en: "Letterhead, envelope, cards and USB drive" } } },
+        { kind: "image", size: "bleed", image: { src: `${CDTP}/logo-coral.webp`, title: { es: "Logo vertical", en: "Vertical logo" }, detail: { es: "En negativo, sobre coral", en: "Reversed, on coral" } } },
+      ],
+    },
+  ],
+};
+
 const cdtLogoProject: Project = {
   slug: "canteras-del-tropico",
   title: "Canteras del Trópico",
@@ -9345,8 +9419,8 @@ const cdtLogoProject: Project = {
     "A logo that joins stone and excavation machinery.",
     "A visual system balancing strength with a human approach, and its applications.",
   ],
-  outcome: ["La marca sigue viva y en uso por la empresa."],
-  outcomeEn: ["The brand is still live and in use by the company."],
+  outcome: ["Una identidad visual que equilibra la robustez de la industria minera con un enfoque humano y orientado al servicio."],
+  outcomeEn: ["A visual identity that balances the robustness of the mining industry with a human, service-driven approach."],
   credits: [
     "Identidad de marca: Molly Yllom",
   ],
@@ -9370,6 +9444,7 @@ const cdtLogoProject: Project = {
     "/img/projects/canteras-del-tropico/canteras-del-tropico-logo-07.webp",
     "/img/projects/canteras-del-tropico/cdt-papeleria.webp",
   ],
+  story: canterasStory,
 };
 
 const advanced: Project = {
