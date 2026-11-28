@@ -7745,7 +7745,7 @@ const nsMockup: Bilingual = { es: "Montaje", en: "Mockup" };
  */
 const neuschoolStory: CaseStory = {
   cover: {
-    variant: "over",
+    variant: "top",
     promise: {
       es: "El logo que sus estudiantes ya conocían, ahora con una cara que guiña.",
       en: "The logo its students already knew, now with a face that winks.",
