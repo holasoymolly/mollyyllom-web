@@ -9013,6 +9013,96 @@ const ditoDicoProject: Project = {
   story: ditoDicoStory,
 };
 
+const BH = "/img/projects/bh-mobiliario";
+const bhMockup: Bilingual = { es: "Montaje", en: "Mockup" };
+
+/**
+ * BH Mobiliario told in chapters. There is no vector of this logo on Molly's
+ * Drive, so the brand panels go in whole (each version on its own horizontal
+ * band, with air between them). The card and stationery mockups are left out:
+ * they carry placeholder text and another client's contact details.
+ * Palette codes transcribed from the brand sheet (bh-mobiliario-x-my-03); its
+ * dark teal HEX is printed short there (#07472), the RGB gives #007472.
+ */
+const bhMobiliarioStory: CaseStory = {
+  cover: {
+    variant: "top",
+    promise: {
+      es: "Un estante de oficina que, visto de frente, dice BH.",
+      en: "An office shelf that, seen head on, reads BH.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Mobiliario que se vende por trato.", en: "Furniture sold on how they treat people." },
+      text: {
+        es: "En BH Mobiliario, la visión es clara: ofrecer soluciones de mobiliario que transformen espacios de trabajo en entornos productivos y acogedores. Mi trabajo en el desarrollo del branding para esta empresa se centró en crear una identidad visual que refleje su compromiso con la calidad y el servicio excepcional.",
+        en: "At BH Mobiliario, the vision is clear: to offer furniture solutions that transform workspaces into productive and welcoming environments. My work on the branding for this company focused on creating a visual identity that reflects their commitment to quality and exceptional service.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${BH}/bh-mobiliario-building-sign-mockup.webp`, title: { es: "Letrero en fachada", en: "Building sign" }, detail: bhMockup } },
+      ],
+    },
+    {
+      id: "logo",
+      label: { es: "El logo", en: "The logo" },
+      heading: { es: "Un estante que forma las letras.", en: "A shelf that forms the letters." },
+      text: {
+        es: "El logo diseñado representa un estante de oficina que forma elegantemente las letras 'BH', simbolizando tanto la funcionalidad de sus productos como la perspectiva de servicio personalizado que brindan a sus clientes. Esta representación visual encapsula la esencia de BH Mobiliario: un enfoque en la cotidianidad del trabajo y la elegancia del diseño, creando una conexión de confianza y respeto con su audiencia.",
+        en: "The logo represents an office shelf that elegantly forms the letters 'BH', symbolizing both the functionality of their products and the personalized service perspective they offer their clients. This visual representation encapsulates BH Mobiliario's essence: a focus on the everyday work environment and design elegance, building a relationship of trust and respect with their audience.",
+      },
+      blocks: [
+        { kind: "image", size: "wide", image: { src: `${BH}/bh-mobiliario-x-my-01.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "Sobre café", en: "On brown" } } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 1, phone: 1 },
+          items: [
+            { src: `${BH}/bh-mobiliario-x-my-02.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "A todo color", en: "Full color" } },
+            { src: `${BH}/bh-mobiliario-x-my-05.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En crema, sobre café", en: "Cream, on brown" } },
+            { src: `${BH}/bh-mobiliario-x-my-06.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre crema", en: "On cream" } },
+          ],
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Café", en: "Brown" }, hex: "#573D3E", codes: ["RGB 87 61 62", "CMYK 53 69 60 44", "Pantone 7617 C"] },
+            { name: { es: "Petróleo", en: "Dark teal" }, hex: "#007472", codes: ["RGB 0 116 114", "CMYK 88 36 54 14", "Pantone 7718 C"] },
+            { name: { es: "Turquesa", en: "Teal" }, hex: "#119391", codes: ["RGB 17 147 145", "CMYK 82 23 45 2", "Pantone 2461 C"] },
+            { name: { es: "Coral", en: "Coral" }, hex: "#F2533F", codes: ["RGB 242 83 63", "CMYK 0 83 79 0", "Pantone 2027 C"] },
+            { name: { es: "Crema", en: "Cream" }, hex: "#EFE4B2", codes: ["RGB 239 228 178", "CMYK 6 7 35 0", "Pantone 7499 C"] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "De la fachada a la oficina.", en: "From the facade to the office." },
+      text: {
+        es: "Cada pieza de mobiliario, desde escritorios ergonómicos hasta sillas de alta calidad, es una manifestación del compromiso de la empresa con la personalización y la eficiencia. Con esta nueva identidad, BH Mobiliario está listo para llevar su proyecto al siguiente nivel, destacando su profesionalismo y familiaridad en el sector.",
+        en: "Every piece of furniture, from ergonomic desks to high-quality chairs, is a manifestation of the company's commitment to customization and efficiency. With this new identity, BH Mobiliario is ready to take their project to the next level, highlighting their professionalism and familiarity in the sector.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${BH}/bh-mobiliario-door-logo-mockup.webp`, title: { es: "Vidrio de la entrada", en: "Entrance glass" }, detail: bhMockup } },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "3/2",
+          items: [
+            { src: `${BH}/bh-mobiliario-emboss-mockup.webp`, title: { es: "Relieve en papel", en: "Embossed paper" }, detail: bhMockup },
+            { src: `${BH}/bh-mobiliario-paper-texture-mockup.webp`, title: { es: "Papel", en: "Paper" }, detail: bhMockup },
+          ],
+        },
+        { kind: "image", size: "solo", image: { src: `${BH}/bh-mobiliario-tshirt-mockup.webp`, title: { es: "Camisetas del equipo", en: "Team T-shirts" }, detail: bhMockup } },
+      ],
+    },
+  ],
+};
+
 const bhMobiliarioProject: Project = {
   slug: "bh-mobiliario",
   title: "BH Mobiliario",
@@ -9040,8 +9130,8 @@ const bhMobiliarioProject: Project = {
     "A logo where an office shelf forms the letters BH.",
     "A visual system for the catalogue and communication, and its applications.",
   ],
-  outcome: ["La marca sigue viva y en uso por la empresa."],
-  outcomeEn: ["The brand is still live and in use by the company."],
+  outcome: ["Una identidad visual que refleja su compromiso con la calidad y el servicio excepcional."],
+  outcomeEn: ["A visual identity that reflects their commitment to quality and exceptional service."],
   credits: [
     "Identidad de marca: Molly Yllom",
   ],
@@ -9075,6 +9165,7 @@ const bhMobiliarioProject: Project = {
     "/img/projects/bh-mobiliario/bh-mobiliario-emboss-mockup.webp",
     "/img/projects/bh-mobiliario/bh-mobiliario-stationary-mockup.webp",
   ],
+  story: bhMobiliarioStory,
 };
 
 /**
