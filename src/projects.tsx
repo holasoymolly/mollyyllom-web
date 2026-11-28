@@ -7499,7 +7499,8 @@ const materStory: CaseStory = {
       es: "Cinco formas básicas que arman un nombre, y una paleta que no le roba la escena a nadie.",
       en: "Five basic shapes that build a name, and a palette that never steals the show.",
     },
-    media: `${MT}/mtr-dsgn-stationary-mockup.webp`,
+    // The ID badge: the stationery mockup carries template names ("MOCKUP", "JOHN SMITH")
+    media: `${MT}/mtr-dsgn-id-badge-mockup.webp`,
   },
   chapters: [
     {
@@ -7527,7 +7528,7 @@ const materStory: CaseStory = {
         {
           kind: "wall",
           width: "wide",
-          columns: { desktop: 5, phone: 2 },
+          columns: { desktop: 5, phone: 3 },
           ratio: "4/3",
           items: [
             { src: `${MTP}/forma-01.webp`, title: mtShape("La m", "The m"), detail: mtShape("Dos arcos", "Two arches") },
@@ -7571,7 +7572,7 @@ const materStory: CaseStory = {
             { src: `${MTP}/version-blanco.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En negativo", en: "Reversed" } },
           ],
         },
-        { kind: "image", size: "bleed", image: { src: `${MT}/mtr-dsgn-id-badge-mockup.webp`, title: { es: "Credencial", en: "ID badge" }, detail: mtScene } },
+        { kind: "image", size: "solo", image: { src: `${MTP}/carpeta-vaso.webp`, title: { es: "Carpeta y vaso", en: "Folder and cup" }, detail: mtScene } },
       ],
     },
   ],
