@@ -4355,6 +4355,38 @@
     "width": 2800,
     "height": 1440
   },
+  "/img/projects/synq/piezas/banner-x.webp": {
+    "width": 3125,
+    "height": 1042
+  },
+  "/img/projects/synq/piezas/icono-claro.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/img/projects/synq/piezas/icono-oscuro.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/img/projects/synq/piezas/icono-tintado.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/img/projects/synq/piezas/tienda-01.webp": {
+    "width": 1080,
+    "height": 1920
+  },
+  "/img/projects/synq/piezas/tienda-02.webp": {
+    "width": 1080,
+    "height": 1920
+  },
+  "/img/projects/synq/piezas/tienda-03.webp": {
+    "width": 1080,
+    "height": 1920
+  },
+  "/img/projects/synq/piezas/tienda-04.webp": {
+    "width": 1080,
+    "height": 1920
+  },
   "/img/projects/synq/synq-bienvenida-mockup-poster.webp": {
     "width": 1920,
     "height": 1542
@@ -4378,6 +4410,14 @@
   "/img/projects/synq/synq-laptop-mockup.webp": {
     "width": 2304,
     "height": 1856
+  },
+  "/img/projects/synq/synq-logo-animado-hero-poster.webp": {
+    "width": 3840,
+    "height": 1680
+  },
+  "/img/projects/synq/synq-logo-animado-hero.mp4": {
+    "width": 3840,
+    "height": 1680
   },
   "/img/projects/synq/synq-logo-animado-portada-poster.webp": {
     "width": 1080,

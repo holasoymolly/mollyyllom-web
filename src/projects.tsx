@@ -6369,6 +6369,192 @@ const sveltiProject: Project = {
   story: sveltiStory,
 };
 
+/**
+ * Synq told in chapters (F3, 28 Nov 2026). The logo is always the flat one and
+ * the discarded rounds (overlap, node) never appear. Loose pieces from
+ * `04-portafolio/synq/piezas-story.py`: the three final app icons with only
+ * their rounded corners, four store-listing screens as shipped, and the X
+ * banner as shipped. The cover is the logo animation redrawn wide
+ * (`synq/portada/portada-hero.py`, same geometry, more rings). The brand
+ * panels (logo on its own colour) keep their ground; the palette panel becomes
+ * the `palette` block. Chapter texts reuse the approved brief and paragraphs;
+ * the promise, headings and captions are new drafts for Molly.
+ */
+const SQ = "/img/projects/synq";
+const SQP = `${SQ}/piezas`;
+const synqStory: CaseStory = {
+  cover: {
+    variant: "top",
+    media: `${SQ}/synq-logo-animado-hero.mp4`,
+    ground: "#0A0612",
+    promise: {
+      es: "El inicio de sesión de Aerosol, dibujado como una telaraña.",
+      en: "Aerosol's sign-in, drawn as a spider web.",
+    },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Seria y al día, sin dejar la familia.", en: "Serious and current, still family." },
+      text: {
+        es: "Synq es el inicio de sesión de Aerosol: el que cada app conecta para que su gente entre con la marca de esa app. Se le vende a developers, así que tenía que sentirse seria y al día, sin dejar de ser parte de la familia de Aerosol.",
+        en: "Synq is Aerosol's sign-in: the one every app plugs in so its people get in under that app's own brand. It sells to developers, so it had to feel serious and current while still belonging to the Aerosol family.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "solo",
+          image: {
+            src: `${SQ}/synq-laptop-mockup.webp`,
+            title: { es: "La web", en: "The website" },
+            detail: { es: "La página de Solana Login", en: "The Solana Login page" },
+          },
+        },
+      ],
+    },
+    {
+      id: "telarana",
+      label: { es: "La telaraña", en: "The web" },
+      heading: { es: "Cada hilo vuelve al centro.", en: "Every thread leads back to the center." },
+      text: {
+        es: "Synq conecta: cada app, cada marca y cada persona pasan por el mismo punto. Por eso el símbolo es una telaraña, una red donde cada hilo vuelve al centro, con la araña que la teje en el medio. Y el nombre lo dibujé letra por letra, unidas por una sola línea, como si la palabra se estuviera cableando.",
+        en: "Synq connects: every app, every brand and every person goes through the same point. That's why the symbol is a spider web, a network where every thread leads back to the center, with the spider that weaves it in the middle. And I drew the name letter by letter, joined by one single line, as if the word were being wired together.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SQ}/synq-x-MY-04.webp`,
+            title: { es: "El ícono", en: "The symbol" },
+            detail: { es: "La araña al centro, en claro y en oscuro", en: "The spider at the center, light and dark" },
+          },
+        },
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SQ}/synq-x-MY-02.webp`,
+            title: { es: "El wordmark", en: "The wordmark" },
+            detail: { es: "Letra por letra, con una sola línea", en: "Letter by letter, in one single line" },
+          },
+        },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${SQ}/synq-x-MY-05.webp`, title: { es: "Horizontal", en: "Horizontal" }, detail: { es: "Sobre noche, con la telaraña detrás", en: "On night, with the web behind it" } },
+            { src: `${SQ}/synq-x-MY-06.webp`, title: { es: "Apilado", en: "Stacked" }, detail: { es: "En morado, sobre niebla", en: "In purple, on mist" } },
+          ],
+        },
+      ],
+    },
+    {
+      id: "sistema",
+      label: { es: "El sistema", en: "The system" },
+      heading: { es: "La telaraña sigue creciendo.", en: "The web keeps growing." },
+      text: {
+        es: "Después la telaraña se volvió sistema. Sus anillos siguen creciendo hacia afuera con el mismo trazo, en la espalda de una sudadera o en un sticker, y el ícono sigue siendo el centro de todo.",
+        en: "Then the web became a system. Its rings keep growing outward with the same stroke, on the back of a hoodie or on a sticker, and the symbol stays at the center of it all.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Noche", en: "Night" }, hex: "#0A0612", codes: ["R10 G6 B18"] },
+            { name: { es: "Morado", en: "Purple" }, hex: "#3C1253", codes: ["R60 G18 B83"] },
+            { name: { es: "Turquesa", en: "Turquoise" }, hex: "#5FD8CA", codes: ["R95 G216 B202"] },
+            { name: { es: "Niebla", en: "Mist" }, hex: "#F5F5F7", codes: ["R245 G245 B247"] },
+            { name: { es: "Blanco", en: "White" }, hex: "#FFFFFF", codes: ["R255 G255 B255"] },
+          ],
+        },
+        {
+          kind: "wall",
+          width: "column",
+          columns: { desktop: 3, phone: 3 },
+          ratio: "1/1",
+          fit: "contain",
+          items: [
+            { src: `${SQP}/icono-claro.webp`, title: { es: "Claro", en: "Light" } },
+            { src: `${SQP}/icono-oscuro.webp`, title: { es: "Oscuro", en: "Dark" } },
+            { src: `${SQP}/icono-tintado.webp`, title: { es: "Tintado", en: "Tinted" } },
+          ],
+        },
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SQP}/banner-x.webp`,
+            title: { es: "El banner de X", en: "The X banner" },
+            detail: { es: "Built to connect., sobre la telaraña", en: "Built to connect., over the web" },
+          },
+        },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${SQ}/synq-sudadera-mockup.webp`, title: { es: "La sudadera", en: "The hoodie" }, detail: { es: "La telaraña crece en la espalda", en: "The web grows across the back" } },
+            { src: `${SQ}/synq-stickers-mockup.webp`, title: { es: "Stickers", en: "Stickers" }, detail: { es: "La red, el ícono, el horizontal y el lema", en: "The web, the symbol, the horizontal logo and the tagline" } },
+          ],
+        },
+      ],
+    },
+    {
+      id: "lanzamiento",
+      label: { es: "El lanzamiento", en: "The launch" },
+      heading: { es: "Un solo centro, cada marca por su hilo.", en: "One center, every brand on its own thread." },
+      text: {
+        es: "Y en noviembre le tocó salir. Synq Demo, la app de prueba que diseñamos Kelvin y yo, ya está en la Solana dApp Store, y la ficha la armé yo: siete pantallas reales en el Seeker, cada una con una sola idea, y un video donde la misma app cambia de marca cinco veces sin tocar una línea de código. Ahí se ve lo que la telaraña venía diciendo desde el logo: un solo centro, y cada marca entra por su propio hilo.",
+        en: "Then in November it was time to go out. Synq Demo, the sample app Kelvin and I designed, is now on the Solana dApp Store, and I put its listing together: seven real screens on the Seeker, one idea each, and a video where the same app changes brands five times without touching a line of code. That's where you see what the web had been saying since the logo: one center, and every brand comes in through its own thread.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SQ}/synq-marcas-mockup.webp`,
+            title: { es: "Una app, tres marcas", en: "One app, three brands" },
+            detail: { es: "Synq Demo, Voltmoth Arcade y «Your dApp»", en: "Synq Demo, Voltmoth Arcade and “Your dApp”" },
+          },
+        },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${SQ}/synq-bienvenida-mockup.mp4`, title: { es: "La bienvenida", en: "The welcome" }, detail: { es: "Synq Demo en el Seeker", en: "Synq Demo on the Seeker" } },
+            { src: `${SQ}/synq-cambio-de-marca-mockup.mp4`, title: { es: "El cambio de marca", en: "The brand switch" }, detail: { es: "El video de la ficha", en: "The listing video" } },
+          ],
+        },
+        {
+          kind: "image",
+          size: "solo",
+          image: {
+            src: `${SQ}/synq-celular-mockup.webp`,
+            title: { es: "Al abrir", en: "On launch" },
+            detail: { es: "El ícono oscuro sobre noche", en: "The dark symbol on night" },
+          },
+        },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 4, phone: 2 },
+          ratio: "9/16",
+          items: [
+            { src: `${SQP}/tienda-01.webp`, title: { es: "Inicio de sesión", en: "Sign-in" } },
+            { src: `${SQP}/tienda-02.webp`, title: { es: "Doce formas de entrar", en: "Twelve ways in" } },
+            { src: `${SQP}/tienda-03.webp`, title: { es: "La cuenta no se pierde", en: "The account stays" } },
+            { src: `${SQP}/tienda-04.webp`, title: { es: "Token gates", en: "Token gates" } },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 const synqProject: Project = {
   slug: "synq",
   title: "Synq",
@@ -6411,6 +6597,7 @@ const synqProject: Project = {
   ],
   portfolioImage: "/img/projects/synq/synq-logo-animado-portada.mp4",
   heroImage: "/img/projects/synq/synq-x-MY-01.webp",
+  story: synqStory,
   paragraphs: [
     "Synq conecta: cada app, cada marca y cada persona pasan por el mismo punto. Por eso el símbolo es una telaraña, una red donde cada hilo vuelve al centro, con la araña que la teje en el medio. Y el nombre lo dibujé letra por letra, unidas por una sola línea, como si la palabra se estuviera cableando.",
     "Después la telaraña se volvió sistema. Sus anillos siguen creciendo hacia afuera con el mismo trazo, en la espalda de una sudadera o en un sticker, y el ícono sigue siendo el centro de todo.",
