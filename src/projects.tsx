@@ -8454,7 +8454,7 @@ const greenSpiritStory: CaseStory = {
       label: { es: "El logo", en: "The logo" },
       heading: { es: "Un yin-yang y una hoja.", en: "A yin-yang and a leaf." },
       blocks: [
-        { kind: "image", size: "solo", image: { src: `${GSP}/construccion.webp`, title: { es: "El ícono", en: "The icon" }, detail: { es: "Yin-yang más hoja", en: "Yin-yang plus leaf" } } },
+        { kind: "image", size: "wide", image: { src: `${GSP}/construccion.webp`, title: { es: "El ícono", en: "The icon" }, detail: { es: "Yin-yang más hoja", en: "Yin-yang plus leaf" } } },
         { kind: "image", size: "wide", image: { src: `${GSP}/logo-horizontal.webp`, title: { es: "Logo horizontal", en: "Horizontal logo" }, detail: { es: "A todo color", en: "Full color" } } },
         {
           kind: "wall",
