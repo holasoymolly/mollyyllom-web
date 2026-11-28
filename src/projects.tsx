@@ -7482,6 +7482,101 @@ const allianceProject: Project = {
   ],
 };
 
+/**
+ * Mater Design told in chapters (F3). No vectors exist, so the pieces are
+ * crops of the existing panels at their own size (never enlarged): the logo,
+ * the five shapes that build "mater", and four lockups on one 7:3 frame.
+ */
+const MT = "/img/projects/mater-design";
+const MTP = `${MT}/piezas`;
+const mtScene: Bilingual = { es: "Montaje", en: "Mockup" };
+const mtShape = (es: string, en: string): Bilingual => ({ es, en });
+const materStory: CaseStory = {
+  cover: {
+    variant: "top",
+    // Borrador para Molly
+    promise: {
+      es: "Cinco formas básicas que arman un nombre, y una paleta que no le roba la escena a nadie.",
+      en: "Five basic shapes that build a name, and a palette that never steals the show.",
+    },
+    media: `${MT}/mtr-dsgn-stationary-mockup.webp`,
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      // Títulos de capítulo: borrador para Molly
+      heading: { es: "Distinta, sin competir.", en: "Distinctive, without competing." },
+      text: {
+        es: "Mater Design es un estudio de diseño en Estados Unidos. La identidad de un estudio tiene un problema propio: debe ser distintiva sin competir con el trabajo de clientes que va a rodearla todos los días.",
+        en: "Mater Design is a design studio in the United States. A studio's own identity has a particular problem: it has to be distinctive without competing with the client work that will surround it every day.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${MT}/mtr-dsgn-paper-texture-mockup.webp`, title: { es: "Logo impreso", en: "Printed logo" }, detail: mtScene } },
+      ],
+    },
+    {
+      id: "formas",
+      label: { es: "Las formas", en: "The shapes" },
+      heading: { es: "Cuadrados, círculos y triángulos.", en: "Squares, circles and triangles." },
+      text: {
+        es: "Mater Design es un estudio de diseño radicado en Estados Unidos. Inspirado en palabras como: creatividad, diseño, ideas y pasión; el logo se construyó sobre formas simples como cuadrados, círculos y triángulos, volviendo a lo básico para crear algo impactante y con mucho estilo.",
+        en: "Mater Design is a design studio based in the United States. Inspired by words like creativity, design, ideas, and passion, the logo was built on simple shapes, squares, circles and triangles, going back to basics to make something bold and full of style.",
+      },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 5, phone: 2 },
+          ratio: "4/3",
+          items: [
+            { src: `${MTP}/forma-01.webp`, title: mtShape("La m", "The m"), detail: mtShape("Dos arcos", "Two arches") },
+            { src: `${MTP}/forma-02.webp`, title: mtShape("La a", "The a"), detail: mtShape("Un triángulo abierto", "An open triangle") },
+            { src: `${MTP}/forma-03.webp`, title: mtShape("La t", "The t"), detail: mtShape("Dos rectángulos", "Two rectangles") },
+            { src: `${MTP}/forma-04.webp`, title: mtShape("La e", "The e"), detail: mtShape("Un círculo partido", "A split circle") },
+            { src: `${MTP}/forma-05.webp`, title: mtShape("La r", "The r"), detail: mtShape("Un cuadrado recortado", "A cut square") },
+          ],
+        },
+        { kind: "image", size: "solo", image: { src: `${MTP}/logo.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "A todo color", en: "Full color" } } },
+      ],
+    },
+    {
+      id: "color",
+      label: { es: "El color", en: "The color" },
+      heading: { es: "Una paleta viva.", en: "A vibrant palette." },
+      text: {
+        es: "Una paleta viva le da versatilidad dentro del trabajo del propio estudio, donde la identidad tiene que convivir con proyectos de clientes sin competir con ellos.",
+        en: "A vibrant palette gives it versatility inside the studio's own work, where the identity has to sit next to client projects without competing with them.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Naranja", en: "Orange" }, hex: "#FF5400", codes: ["RGB 255 84 0"] },
+            { name: { es: "Amarillo", en: "Yellow" }, hex: "#FFBE0B", codes: ["RGB 255 190 11"] },
+            { name: { es: "Morado", en: "Purple" }, hex: "#8338EC", codes: ["RGB 131 56 236"] },
+            { name: { es: "Azul", en: "Blue" }, hex: "#3A86FF", codes: ["RGB 58 134 255"] },
+            { name: { es: "Verde", en: "Green" }, hex: "#06D6A0", codes: ["RGB 6 214 160"] },
+            { name: { es: "Petróleo", en: "Deep teal" }, hex: "#264653", codes: ["RGB 38 70 83"] },
+          ],
+        },
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          items: [
+            { src: `${MTP}/version-naranja.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre el naranja", en: "On the orange" } },
+            { src: `${MTP}/version-amarillo.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "Sobre el amarillo", en: "On the yellow" } },
+            { src: `${MTP}/version-negro.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "A una tinta", en: "One color" } },
+            { src: `${MTP}/version-blanco.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En negativo", en: "Reversed" } },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${MT}/mtr-dsgn-id-badge-mockup.webp`, title: { es: "Credencial", en: "ID badge" }, detail: mtScene } },
+      ],
+    },
+  ],
+};
+
 const materDesignProject: Project = {
   slug: "mater-design",
   title: "Mater Design",
@@ -7543,6 +7638,7 @@ const materDesignProject: Project = {
     "/img/projects/mater-design/mtr-dsgn-x-MY-11.webp",
     "/img/projects/mater-design/mtr-dsgn-id-badge-mockup.webp",
   ],
+  story: materStory,
 };
 
 const neuschoolProject: Project = {
