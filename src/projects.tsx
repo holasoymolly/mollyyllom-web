@@ -6208,7 +6208,7 @@ const seedMyWalletStory: CaseStory = {
           image: {
             src: `${SMP}/rondas.webp`,
             title: { es: "Las rondas", en: "The rounds" },
-            detail: { es: "Arriba los trazos, abajo las finalistas; en lila, el camino del prompt", en: "Line marks above, finalists below; in lilac, the prompt's path" },
+            detail: { es: "Arriba los trazos, abajo las finalistas; en verde, el camino del prompt", en: "Line marks above, finalists below; in green, the prompt's path" },
           },
         },
       ],
