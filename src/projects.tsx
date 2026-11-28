@@ -9263,7 +9263,6 @@ const bhMobiliarioProject: Project = {
   images: [
     "/img/projects/bh-mobiliario/bh-mobiliario-x-my-02.webp",
     "/img/projects/bh-mobiliario/bh-mobiliario-x-my-01.webp",
-    "/img/projects/bh-mobiliario/bh-mobiliario-card-mockup.webp",
     "/img/projects/bh-mobiliario/bh-mobiliario-x-my-03.webp",
     "/img/projects/bh-mobiliario/bh-mobiliario-x-my-04.webp",
     "/img/projects/bh-mobiliario/bh-mobiliario-building-sign-mockup.webp",
@@ -9273,7 +9272,6 @@ const bhMobiliarioProject: Project = {
     "/img/projects/bh-mobiliario/bh-mobiliario-paper-texture-mockup.webp",
     "/img/projects/bh-mobiliario/bh-mobiliario-x-my-06.webp",
     "/img/projects/bh-mobiliario/bh-mobiliario-emboss-mockup.webp",
-    "/img/projects/bh-mobiliario/bh-mobiliario-stationary-mockup.webp",
   ],
   story: bhMobiliarioStory,
 };
