@@ -7732,6 +7732,115 @@ const materDesignProject: Project = {
   story: materStory,
 };
 
+const NSC = "/img/projects/neuschool";
+const NSCP = `${NSC}/piezas`;
+const nsMockup: Bilingual = { es: "Montaje", en: "Mockup" };
+
+/**
+ * Neuschool told in chapters. The "before" is the logo Neuschool had, from
+ * Molly's editable file (NeuschoolLogoEditables.ai); the "after" and every
+ * other logo piece come from the final vector (Neuschool Logo - Uso Basico.ai).
+ * Palette codes transcribed from its colour page. The rounds presented to the
+ * client are not shown.
+ */
+const neuschoolStory: CaseStory = {
+  cover: {
+    variant: "over",
+    promise: {
+      es: "El logo que sus estudiantes ya conocían, ahora con una cara que guiña.",
+      en: "The logo its students already knew, now with a face that winks.",
+    },
+  },
+  origin: {
+    label: { es: "Así empezó", en: "Where it began" },
+    heading: { es: "Refrescarlo, no reemplazarlo.", en: "Refresh it, don't replace it." },
+    note: {
+      es: "A la izquierda, el logo que Neuschool ya tenía. A la derecha, el rediseño.",
+      en: "On the left, the logo Neuschool already had. On the right, the redesign.",
+    },
+    before: { src: `${NSCP}/antes-logo.webp`, title: { es: "Antes", en: "Before" }, detail: { es: "El logo que tenían", en: "The logo they had" } },
+    after: { src: `${NSCP}/despues-logo.webp`, title: { es: "Después", en: "After" }, detail: { es: "El rediseño", en: "The redesign" } },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Una escuela que nació a distancia.", en: "A school born at a distance." },
+      text: {
+        es: "Acá te presento el re-diseño del logo para Neuschool, una plataforma digital de gestión de estudios que surgió como respuesta a los desafíos que enfrentó la educación en tiempos de distanciamiento social por el Covid-19. Neuschool buscaba dar un nuevo giro a su logo existente y agregar un detalle distintivo que le diera vida propia a la marca.",
+        en: "Here is the logo redesign for Neuschool, a digital study management platform that emerged in response to the challenges education faced during the social distancing period of Covid-19. Neuschool wanted to give their existing logo a fresh twist and add a distinctive detail that would give the brand a life of its own.",
+      },
+      blocks: [
+        { kind: "image", size: "bleed", image: { src: `${NSC}/neuschool-ipad-mockup.webp`, title: { es: "Tableta", en: "Tablet" }, detail: nsMockup } },
+      ],
+    },
+    {
+      id: "detalle",
+      label: { es: "El detalle", en: "The detail" },
+      heading: { es: "Un lápiz con cara.", en: "A pencil with a face." },
+      text: {
+        es: "Inspirada en su compromiso con la innovación educativa, creé un diseño fresco y moderno que refleja la vitalidad y la adaptabilidad de la plataforma.",
+        en: "Inspired by their commitment to educational innovation, I created a fresh and modern design that reflects the platform's vitality and adaptability.",
+      },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 2 },
+          ratio: "1/1",
+          items: [
+            { src: `${NSCP}/antes-icono.webp`, title: { es: "Antes", en: "Before" }, detail: { es: "El ícono que tenían", en: "The icon they had" } },
+            { src: `${NSCP}/despues-icono.webp`, title: { es: "Después", en: "After" }, detail: { es: "El ícono nuevo", en: "The new icon" } },
+          ],
+        },
+        { kind: "image", size: "bleed", image: { src: `${NSCP}/guino.webp`, title: { es: "El guiño", en: "The wink" }, detail: { es: "Sobre rosado", en: "On pink" } } },
+      ],
+    },
+    {
+      id: "sistema",
+      label: { es: "El sistema", en: "The system" },
+      heading: { es: "Lo que ya se reconocía, más claro.", en: "What people knew, made clearer." },
+      text: {
+        es: "El rediseño conservó lo que los estudiantes ya reconocían y cambió solo lo que frenaba a la marca, para que la plataforma creciera sin pedirle a sus usuarios que la reaprendieran.",
+        en: "The redesign kept what students already recognized and changed only what was holding the brand back, so the platform could grow without asking its users to relearn it.",
+      },
+      blocks: [
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Rosado", en: "Pink" }, hex: "#FD4A5C", codes: ["RGB 253 74 92", "CMYK 0 86 55 0", "Pantone 1785 C"] },
+            { name: { es: "Morado", en: "Purple" }, hex: "#2E1A46", codes: ["RGB 46 26 70", "CMYK 88 96 40 43", "Pantone 2695 C"] },
+            { name: { es: "Rojo", en: "Red" }, hex: "#D7282F", codes: ["RGB 215 40 47", "CMYK 10 98 93 1", "Pantone 1795 C"] },
+            { name: { es: "Crema", en: "Cream" }, hex: "#F1D09F", codes: ["RGB 241 208 159", "CMYK 4 18 40 0", "Pantone 155 C"] },
+          ],
+        },
+        { kind: "image", size: "wide", image: { src: `${NSCP}/logo-sobre-morado.webp`, title: { es: "Logo", en: "Logo" }, detail: { es: "En negativo, sobre morado", en: "Reversed, on purple" } } },
+        { kind: "image", size: "solo", image: { src: `${NSCP}/icono-sobre-rosado.webp`, title: { es: "Ícono", en: "Icon" }, detail: { es: "En negativo, sobre rosado", en: "Reversed, on pink" } } },
+      ],
+    },
+    {
+      id: "aplicaciones",
+      label: { es: "Aplicaciones", en: "Applications" },
+      heading: { es: "En la mochila y en la mesa.", en: "In the backpack and on the desk." },
+      blocks: [
+        {
+          kind: "wall",
+          width: "wide",
+          columns: { desktop: 2, phone: 1 },
+          ratio: "3/2",
+          items: [
+            { src: `${NSC}/neuschool-headphones-mockup.webp`, title: { es: "Audífonos", en: "Headphones" }, detail: nsMockup },
+            { src: `${NSC}/neuschool-mug-mockup.webp`, title: { es: "Tazas", en: "Mugs" }, detail: nsMockup },
+          ],
+        },
+      ],
+    },
+  ],
+  closing: {
+    image: { src: `${NSCP}/icono-grande.webp`, title: { es: "Ícono", en: "Icon" }, detail: { es: "A todo color, sobre rosado", en: "Full color, on pink" } },
+  },
+};
+
 const neuschoolProject: Project = {
   slug: "neuschool",
   title: "Neuschool",
@@ -7791,6 +7900,7 @@ const neuschoolProject: Project = {
     "/img/projects/neuschool/neuschool-headphones-mockup.webp",
     "/img/projects/neuschool/neuschool-logo-uso-basico-10.webp",
   ],
+  story: neuschoolStory,
 };
 
 /**
@@ -9054,7 +9164,7 @@ const bhMobiliarioStory: CaseStory = {
         en: "The logo represents an office shelf that elegantly forms the letters 'BH', symbolizing both the functionality of their products and the personalized service perspective they offer their clients. This visual representation encapsulates BH Mobiliario's essence: a focus on the everyday work environment and design elegance, building a relationship of trust and respect with their audience.",
       },
       blocks: [
-        { kind: "image", size: "wide", image: { src: `${BH}/bh-mobiliario-x-my-01.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "Sobre café", en: "On brown" } } },
+        { kind: "image", size: "solo", image: { src: `${BH}/piezas/simbolo-cafe.webp`, title: { es: "Símbolo", en: "Symbol" }, detail: { es: "Sobre café", en: "On brown" } } },
         {
           kind: "wall",
           width: "wide",

@@ -1163,6 +1163,10 @@
     "width": 2918,
     "height": 625
   },
+  "/img/projects/bh-mobiliario/piezas/simbolo-cafe.webp": {
+    "width": 720,
+    "height": 540
+  },
   "/img/projects/burn-claim/1.webp": {
     "width": 2917,
     "height": 1501
@@ -3534,6 +3538,38 @@
   "/img/projects/neuschool/neuschool-notebook-mockup.webp": {
     "width": 4000,
     "height": 2667
+  },
+  "/img/projects/neuschool/piezas/antes-icono.webp": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/projects/neuschool/piezas/antes-logo.webp": {
+    "width": 1800,
+    "height": 900
+  },
+  "/img/projects/neuschool/piezas/despues-icono.webp": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/projects/neuschool/piezas/despues-logo.webp": {
+    "width": 1800,
+    "height": 900
+  },
+  "/img/projects/neuschool/piezas/guino.webp": {
+    "width": 3200,
+    "height": 1300
+  },
+  "/img/projects/neuschool/piezas/icono-grande.webp": {
+    "width": 2400,
+    "height": 2400
+  },
+  "/img/projects/neuschool/piezas/icono-sobre-rosado.webp": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/projects/neuschool/piezas/logo-sobre-morado.webp": {
+    "width": 3200,
+    "height": 1300
   },
   "/img/projects/neustack/neustack-curved-paper-mockup.webp": {
     "width": 3600,
