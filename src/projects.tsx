@@ -6071,6 +6071,178 @@ const daydreamProject: Project = {
   story: daydreamStory,
 };
 
+/**
+ * Spotlight told in chapters (F3, 28 Nov 2026). The cover is the wide logo
+ * animation (`spotlight-logo-animado-hero.mp4`). The refinement opens as the
+ * `origin`: the March headlight (shades and grin) and the June one, rendered
+ * at the same size and frame by `04-portafolio/spotlight/piezas-story.py`,
+ * which also makes the small sizes with no labels and the kit's app icons
+ * with only their corners. The colour panel becomes the `palette` block (its
+ * “One beam. No noise.” headline was baked text and stays out). Screens show
+ * only Molly's website and dashboard prototypes. Chapter texts reuse the
+ * approved brief and paragraphs (the second one split in two); the promise,
+ * headings and captions are new drafts for Molly.
+ */
+const SP = "/img/projects/spotlight";
+const SPP = `${SP}/piezas`;
+const spotlightStory: CaseStory = {
+  cover: {
+    variant: "top",
+    media: `${SP}/spotlight-logo-animado-hero.mp4`,
+    ground: "#ffffff",
+    promise: {
+      es: "El faro se quitó las gafas y se quedó con la luz.",
+      en: "The headlight took off its shades and kept the light.",
+    },
+  },
+  origin: {
+    label: { es: "Así empezó", en: "Where it began" },
+    heading: { es: "Un faro con gafas oscuras y una sonrisa.", en: "A headlight in dark shades, with a grin." },
+    before: { src: `${SPP}/origen-antes.webp`, title: { es: "Marzo", en: "March" }, detail: { es: "Con gafas y sonrisa", en: "Shades and a grin" } },
+    after: { src: `${SPP}/origen-despues.webp`, title: { es: "Junio", en: "June" }, detail: { es: "Un círculo de luz y tres anillos de oro", en: "A circle of light and three rings of gold" } },
+  },
+  chapters: [
+    {
+      id: "encargo",
+      label: { es: "El encargo", en: "The brief" },
+      heading: { es: "Dejarle la luz y quitarle el chiste.", en: "Keep the light, lose the joke." },
+      text: {
+        es: "Spotlight es la red de anuncios de Aerosol para Solana: los proyectos ponen sus anuncios dentro de las apps que la gente ya usa, y esas apps cobran por mostrarlos. Su primer logo era un faro con gafas oscuras y una sonrisa, muy simpático. Pero Spotlight le vende a equipos que van a meter dinero en campañas, y ahí la carita pesaba. Había que dejarle la luz y quitarle el chiste, sin que dejara de verse como de la familia.",
+        en: "Spotlight is Aerosol's ad network for Solana: projects run their ads inside the apps people already use, and those apps get paid to show them. Its first logo was a headlight wearing dark shades and a grin. Cute, honestly. But Spotlight sells to teams who are about to put money into campaigns, and the little face got in the way. It needed to keep the light, lose the joke, and still look like part of the family.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SP}/spotlight-web-mockup.webp`,
+            title: { es: "La web", en: "The website" },
+            detail: { es: "El inicio, en el celular", en: "The home page, on a phone" },
+          },
+        },
+      ],
+    },
+    {
+      id: "faro",
+      label: { es: "El faro", en: "The headlight" },
+      heading: { es: "El foco puesto encima de alguien.", en: "The spot on someone." },
+      text: {
+        es: "Me gustaba el faro con gafas, no te voy a mentir. Pero en Aerosol ya teníamos claro que la personalidad vive en los personajes, y que cada producto lleva una marca que aguante una reunión seria. Spotlight es justo el que más lo necesitaba, porque es el que le cobra a otros. Así que le quité las gafas y la sonrisa, y me quedé con lo que de verdad decía algo: un círculo de luz, tres anillos de oro, el foco puesto encima de alguien.",
+        en: "I liked the headlight with shades, I'll admit it. But at Aerosol we'd already agreed that personality lives in the characters, and every product gets a mark that can sit through a serious meeting. Spotlight needed that more than any of them, because it's the one asking other people for money. So the shades and the grin came off, and I kept what was actually saying something: a circle of light, three rings of gold, the spot on someone.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SP}/spotlight-formatos-mockup.webp`,
+            title: { es: "Dentro del círculo de luz", en: "Inside the circle of light" },
+            detail: { es: "La web, en la sección de los dos formatos de anuncio", en: "The website, on the two ad formats" },
+          },
+        },
+      ],
+    },
+    {
+      id: "marca",
+      label: { es: "La marca", en: "The brand" },
+      heading: { es: "El punto amarillo es la firma.", en: "The yellow dot is the signature." },
+      text: {
+        es: "El wordmark se quedó igual, porque funcionaba. Lo que cambió fue todo lo de alrededor: el faro se lee a 16 px como favicon y también llena un ícono de app, y el punto amarillo pasó a ser la firma de la marca.",
+        en: "The wordmark stayed as it was, because it worked. Everything around it changed. The headlight reads at 16 px as a favicon and still fills an app icon, and the yellow dot became the brand's signature.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SP}/spotlight-x-MY-01.webp`,
+            title: { es: "El wordmark", en: "The wordmark" },
+            detail: { es: "El faro dentro de la O", en: "The headlight inside the O" },
+          },
+        },
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SP}/spotlight-x-MY-02a.webp`,
+            title: { es: "Horizontal y apilado", en: "Horizontal and stacked" },
+            detail: { es: "En claro y en oscuro", en: "Light and dark" },
+          },
+        },
+        {
+          kind: "wall",
+          width: "column",
+          columns: { desktop: 3, phone: 3 },
+          ratio: "1/1",
+          fit: "contain",
+          items: [
+            { src: `${SPP}/icono-claro.webp`, title: { es: "Claro", en: "Light" } },
+            { src: `${SPP}/icono-oscuro.webp`, title: { es: "Oscuro", en: "Dark" } },
+            { src: `${SPP}/icono-tintado.webp`, title: { es: "Tintado", en: "Tinted" } },
+          ],
+        },
+        {
+          kind: "image",
+          size: "column",
+          image: {
+            src: `${SPP}/tamanos.webp`,
+            title: { es: "En chico", en: "Small" },
+            detail: { es: "El faro a 64, 32 y 16 px", en: "The headlight at 64, 32 and 16 px" },
+          },
+        },
+        {
+          kind: "palette",
+          colors: [
+            { name: { es: "Oro", en: "Gold" }, hex: "#F0C300", codes: ["R240 G195 B0"] },
+            { name: { es: "Oro claro", en: "Light gold" }, hex: "#F9D45E", codes: ["R249 G212 B94"] },
+            { name: { es: "Oro pálido", en: "Pale gold" }, hex: "#FEDF8D", codes: ["R254 G223 B141"] },
+            { name: { es: "Morado", en: "Purple" }, hex: "#3C1253", codes: ["R60 G18 B83"] },
+            { name: { es: "Noche", en: "Night" }, hex: "#09090B", codes: ["R9 G9 B11"] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "producto",
+      label: { es: "Banners, web y dashboard", en: "Banners, website and dashboard" },
+      heading: { es: "Un solo oro sobre negro.", en: "One gold on black." },
+      text: {
+        es: "En octubre rehice los banners en Rubik, con una sola idea: el faro grande, cortado por el borde, y «Ads for Solana projects.» al lado. Ese mismo idioma de un solo oro sobre negro, con el punto amarillo al final de cada título, es el que diseñé para la web y para el dashboard donde los anunciantes van a ver sus campañas.",
+        en: "In October I redid the banners in Rubik around one idea: the headlight big and cropped by the edge, with “Ads for Solana projects.” next to it. That same language, one gold on black with the yellow dot closing every title, is what I designed the website and the dashboard in, where advertisers will watch their campaigns.",
+      },
+      blocks: [
+        {
+          kind: "image",
+          size: "bleed",
+          image: {
+            src: `${SP}/spotlight-x-MY-05.webp`,
+            title: { es: "Foco", en: "Foco" },
+            detail: { es: "La dirección de los banners y la vista previa de enlaces", en: "The direction for the banners and the link preview" },
+          },
+        },
+        {
+          kind: "image",
+          size: "wide",
+          image: {
+            src: `${SP}/spotlight-dashboard-mockup.webp`,
+            title: { es: "El dashboard", en: "The dashboard" },
+            detail: { es: "Lo que ve el anunciante: gasto, campañas y rendimiento", en: "What the advertiser sees: spend, campaigns and performance" },
+          },
+        },
+        {
+          kind: "image",
+          size: "solo",
+          image: {
+            src: `${SP}/spotlight-dashboard-celular-mockup.webp`,
+            title: { es: "En el celular", en: "On a phone" },
+            detail: { es: "El mismo dashboard, a 393 px", en: "The same dashboard, at 393 px" },
+          },
+        },
+      ],
+    },
+  ],
+};
+
 const spotlightProject: Project = {
   slug: "spotlight",
   title: "Spotlight",
@@ -6109,6 +6281,7 @@ const spotlightProject: Project = {
   ],
   portfolioImage: "/img/projects/spotlight/spotlight-logo-animado.mp4",
   heroImage: "/img/projects/spotlight/spotlight-x-MY-01.webp",
+  story: spotlightStory,
   heroMedia: { src: "/img/projects/spotlight/spotlight-logo-animado-hero.mp4", ground: "#ffffff" },
   paragraphs: [
     "Me gustaba el faro con gafas, no te voy a mentir. Pero en Aerosol ya teníamos claro que la personalidad vive en los personajes, y que cada producto lleva una marca que aguante una reunión seria. Spotlight es justo el que más lo necesitaba, porque es el que le cobra a otros. Así que le quité las gafas y la sonrisa, y me quedé con lo que de verdad decía algo: un círculo de luz, tres anillos de oro, el foco puesto encima de alguien.",
