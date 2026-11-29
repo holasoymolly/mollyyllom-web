@@ -68,6 +68,10 @@
   padding: clamp(40px, 5.6vw, 96px) var(--m) clamp(28px, 3vw, 44px);
   animation: rise 1s var(--ease) both;
 }
+/* no promise: the title takes the whole width */
+.headSolo {
+  grid-template-columns: 1fr;
+}
 .headText {
   display: flex;
   flex-direction: column;
@@ -78,6 +82,9 @@
   font-size: clamp(46px, 7vw, 112px);
   line-height: 0.9;
   letter-spacing: -0.04em;
+}
+.titleAccent {
+  color: var(--accent);
 }
 .promise {
   font-size: clamp(17px, 1.35vw, 20px);

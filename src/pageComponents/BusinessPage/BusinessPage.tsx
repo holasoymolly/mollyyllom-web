@@ -1,16 +1,18 @@
 'use client';
 
-import { FC } from "react";
-import { motion } from "framer-motion";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { TransitionLink } from "@/components/TransitionLink";
-import { ProtectedImage } from "@/components/ProtectedImage";
-import { useLanguage } from "@/context/LanguageContext";
-import { projectTitle } from "@/lib/projectTitle";
-import type { GridItem } from "@/lib/projectSlices";
-import { trackBookingCTAClicked, trackEmailCTAClicked } from "@/lib/analytics";
-import { BOOKING_CALL_URL } from "@/lib/booking";
+import { FC } from 'react';
+import { motion } from 'framer-motion';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { TransitionLink } from '@/components/TransitionLink';
+import { ProtectedImage } from '@/components/ProtectedImage';
+import { InnerPage, PageHead, Chapters, Chapter, reveal, pad, inner } from '@/components/InnerPage';
+import { useLanguage } from '@/context/LanguageContext';
+import { projectTitle } from '@/lib/projectTitle';
+import type { GridItem } from '@/lib/projectSlices';
+import { trackBookingCTAClicked, trackEmailCTAClicked } from '@/lib/analytics';
+import { BOOKING_CALL_URL } from '@/lib/booking';
+import e from './business.module.css';
 
 /**
  * The page cold outreach and the email signature point at. The home page
@@ -19,167 +21,107 @@ import { BOOKING_CALL_URL } from "@/lib/booking";
  * commissioning brand and website work: no availability, no resume.
  */
 
-const ease = [0.25, 0.1, 0.25, 1] as const;
-
-const TwoLineHeading: FC<{ text: string; dark?: boolean }> = ({ text, dark }) => {
-  const [first, ...rest] = text.split("\n");
-  return (
-    <h2 className={`text-4xl sm:text-5xl font-black leading-tight ${dark ? "text-stone-200" : "text-indigo-950"}`}>
-      {first}
-      <br />
-      <span className={dark ? "text-violet-400" : "text-violet-500"}>{rest.join(" ")}</span>
-    </h2>
-  );
-};
+const IDS = ['lo-que-hago', 'trabajos', 'como-trabajo', 'contacto'];
+const oneLine = (s: string) => s.replace('\n', ' ');
 
 /** `cases` comes from the route (businessGridItems in src/lib/projectSlices.ts). */
 export const BusinessPage: FC<{ cases: GridItem[] }> = ({ cases }) => {
   const { lang, t } = useLanguage();
   const b = t.business;
-  const [titleFirst, ...titleRest] = b.title.split("\n");
+  const [titleFirst, ...titleRest] = b.title.split('\n');
   const mailto = `mailto:hola@mollyyllom.com?subject=${encodeURIComponent(b.emailSubject)}`;
+  const labels = [b.offerLabel, b.casesLabel, b.processLabel, b.ctaLabel];
+  const ch = (i: number, heading: string) => ({ id: IDS[i], n: i + 1, total: IDS.length, label: labels[i], heading });
 
   return (
     <div>
       <Header />
+      <InnerPage progress>
+        <PageHead kicker={b.label} title={[titleFirst, titleRest.join(' ')]} />
+        <motion.section className={e.intro} {...reveal}>
+          <p>{b.intro}</p>
+          <a href={mailto} onClick={() => trackEmailCTAClicked('empresas', lang)} className={`${inner.btn} ${inner.btnSolid}`}>
+            {b.emailCta}
+          </a>
+        </motion.section>
 
-      {/* Hero */}
-      <section className="bg-indigo-950 text-stone-200 px-6 md:px-16 lg:px-24 pt-20 pb-24">
-        <motion.p
-          className="text-violet-300 label-mono mb-6"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-        >
-          {b.label}
-        </motion.p>
-        <motion.h1
-          className="text-[clamp(2.5rem,12vw,3.75rem)] sm:text-7xl md:text-8xl font-black leading-[0.9] tracking-tight"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease }}
-        >
-          {titleFirst}
-          <br />
-          <span className="text-violet-400">{titleRest.join(" ")}</span>
-        </motion.h1>
-        <motion.p
-          className="text-slate-300 text-lg leading-relaxed max-w-2xl mt-10"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease }}
-        >
-          {b.intro}
-        </motion.p>
-        <motion.a
-          href={mailto}
-          onClick={() => trackEmailCTAClicked("empresas", lang)}
-          className="inline-block mt-10 bg-violet-500 text-stone-200 font-bold px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-400"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease }}
-        >
-          {b.emailCta}
-        </motion.a>
-      </section>
+        <Chapters chapters={IDS.map((id, i) => ({ id, label: labels[i] }))} label={b.label}>
+          <Chapter {...ch(0, oneLine(b.offerTitle))}>
+            <ol className={`${inner.rows} ${inner.block}`}>
+              {b.offer.map((item, i) => (
+                <motion.li key={item.title} {...reveal}>
+                  <div className={`${inner.row} ${e.offer}`}>
+                    <span className={e.num}>{pad(i + 1)}</span>
+                    <span className={e.offerTitle}>{item.title}</span>
+                    <span className={e.text}>{item.description}</span>
+                  </div>
+                </motion.li>
+              ))}
+            </ol>
+          </Chapter>
 
-      {/* What I do */}
-      <section className="bg-stone-200 px-6 md:px-16 lg:px-24 py-20 md:py-28">
-        <span className="text-violet-500 label-mono">{b.offerLabel}</span>
-        <div className="mt-2 mb-12">
-          <TwoLineHeading text={b.offerTitle} />
-        </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {b.offer.map((item) => (
-            <div key={item.title} className="bg-white rounded-2xl p-8">
-              <h3 className="text-xl font-black text-indigo-950 mb-3">{item.title}</h3>
-              <p className="text-indigo-950/70 text-lg leading-relaxed">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+          <Chapter {...ch(1, oneLine(b.casesTitle))}>
+            <ul className={`${e.cases} ${inner.block}`}>
+              {cases.map((item, i) => (
+                <motion.li key={item.slug} {...reveal} transition={{ ...reveal.transition, delay: (i % 2) * 0.08 }}>
+                  <TransitionLink href={`/proyectos/${item.slug}`} className={e.case}>
+                    <span className={e.caseImg}>
+                      <ProtectedImage
+                        src={item.portfolioImage}
+                        alt={projectTitle(item, lang)}
+                        fill
+                        lazyVideo
+                        sizes="(max-width: 767px) 100vw, 36vw"
+                        className="object-cover"
+                      />
+                    </span>
+                    <span className={e.caseLabel}>
+                      {(lang === 'en' ? item.gridLabelEn : item.gridLabel) ?? t.portfolio.brandingLabel}
+                    </span>
+                    <span className={e.caseTitle}>
+                      {projectTitle(item, lang)} <span aria-hidden>→</span>
+                    </span>
+                  </TransitionLink>
+                </motion.li>
+              ))}
+            </ul>
+          </Chapter>
 
-      {/* Work */}
-      <section className="bg-stone-200 border-t border-indigo-950/10">
-        <div className="px-6 md:px-16 lg:px-24 py-14">
-          <span className="text-violet-500 label-mono">{b.casesLabel}</span>
-          <div className="mt-2">
-            <TwoLineHeading text={b.casesTitle} />
-          </div>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4">
-          {cases.map((item) => (
-            <TransitionLink
-              key={item.slug}
-              href={`/proyectos/${item.slug}`}
-              className="relative overflow-hidden group"
-            >
-              <div className="relative overflow-hidden aspect-square">
-                <ProtectedImage
-                  src={item.portfolioImage}
-                  alt={projectTitle(item, lang)}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  quality={90}
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-              <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-10 md:px-6 md:pb-6 md:pt-16 bg-gradient-to-t from-indigo-950/95 from-55% md:from-45% via-indigo-950/60 via-80% md:via-75% to-transparent">
-                <p className="text-violet-300 label-mono mb-1">
-                  {(lang === "en" ? item.gridLabelEn : item.gridLabel) ?? t.portfolio.brandingLabel}
-                </p>
-                <span className="text-stone-200 font-bold text-sm md:text-base leading-tight">{projectTitle(item, lang)}</span>
-              </div>
-            </TransitionLink>
-          ))}
-        </div>
-      </section>
+          <Chapter {...ch(2, oneLine(b.processTitle))}>
+            <ol className={`${inner.rows} ${inner.block}`}>
+              {b.process.map((step, i) => (
+                <motion.li key={step.title} {...reveal}>
+                  <div className={`${inner.row} ${e.offer}`}>
+                    <span className={e.num}>{pad(i + 1)}</span>
+                    <span className={e.offerTitle}>{step.title}</span>
+                    <span className={e.text}>{step.description}</span>
+                  </div>
+                </motion.li>
+              ))}
+            </ol>
+            <motion.p className={e.payment} {...reveal}>
+              {b.paymentNote}
+            </motion.p>
+          </Chapter>
 
-      {/* Process */}
-      <section className="bg-indigo-950 px-6 md:px-16 lg:px-24 py-20 md:py-28">
-        <span className="text-violet-300 label-mono">{b.processLabel}</span>
-        <div className="mt-2 mb-12">
-          <TwoLineHeading text={b.processTitle} dark />
-        </div>
-        <ol className="grid gap-10 md:grid-cols-4">
-          {b.process.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-3">
-              <span className="text-violet-400 text-sm font-bold">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="text-stone-200 text-xl font-black">{step.title}</h3>
-              <p className="text-slate-300 text-lg leading-relaxed">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="text-slate-400 text-lg leading-relaxed mt-14 max-w-2xl">{b.paymentNote}</p>
-      </section>
-
-      {/* Contact */}
-      <section className="bg-stone-200 px-6 md:px-16 lg:px-24 py-20 md:py-28">
-        <div className="max-w-3xl">
-          <span className="text-violet-500 label-mono">{b.ctaLabel}</span>
-          <h2 className="text-4xl sm:text-5xl font-black text-indigo-950 leading-tight mt-2">{b.ctaTitle}</h2>
-          <p className="text-indigo-950/70 text-lg leading-relaxed mt-6">{b.ctaBody}</p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-10">
-            <a
-              href={mailto}
-              onClick={() => trackEmailCTAClicked("empresas", lang)}
-              className="bg-indigo-950 text-stone-200 font-bold px-8 py-4 rounded-full text-center transition-colors duration-300 hover:bg-violet-500"
-            >
-              {b.emailCta}
-            </a>
-            <a
-              href={BOOKING_CALL_URL}
-              target="_blank"
-              rel="noreferrer noopener"
-              onClick={() => trackBookingCTAClicked("empresas", lang)}
-              className="border-2 border-indigo-950 text-indigo-950 font-bold px-8 py-4 rounded-full text-center transition-colors duration-300 hover:bg-indigo-950 hover:text-stone-200"
-            >
-              {b.callCta}
-            </a>
-          </div>
-        </div>
-      </section>
-
+          <Chapter {...ch(3, b.ctaTitle)} lead={b.ctaBody}>
+            <motion.div className={inner.btns} {...reveal}>
+              <a href={mailto} onClick={() => trackEmailCTAClicked('empresas', lang)} className={`${inner.btn} ${inner.btnSolid}`}>
+                {b.emailCta}
+              </a>
+              <a
+                href={BOOKING_CALL_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={() => trackBookingCTAClicked('empresas', lang)}
+                className={`${inner.btn} ${inner.btnGhost}`}
+              >
+                {b.callCta}
+              </a>
+            </motion.div>
+          </Chapter>
+        </Chapters>
+      </InnerPage>
       <Footer />
     </div>
   );

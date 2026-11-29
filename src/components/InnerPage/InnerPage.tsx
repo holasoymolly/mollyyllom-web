@@ -28,7 +28,8 @@ export const InnerPage: FC<{ children: ReactNode; progress?: boolean }> = ({ chi
 
 interface PageHeadProps {
   kicker: string;
-  title: string;
+  /** A string, or two lines with the second in violet: `['Marca y sitio,', 'con la misma mano.']`. */
+  title: string | [string, string];
   promise?: string;
   /** An image below the head, near full bleed. */
   media?: ReactNode;
@@ -40,10 +41,20 @@ interface PageHeadProps {
 /** The head every inner page opens with: label, big title, one line, then the image. */
 export const PageHead: FC<PageHeadProps> = ({ kicker, title, promise, media, meta, metaLive }) => (
   <>
-    <section className={s.head}>
+    <section className={promise ? s.head : `${s.head} ${s.headSolo}`}>
       <div className={s.headText}>
         <p className={s.kicker}>{kicker}</p>
-        <h1 className={s.title}>{title}</h1>
+        <h1 className={s.title}>
+          {typeof title === 'string' ? (
+            title
+          ) : (
+            <>
+              {title[0]}
+              <br />
+              <span className={s.titleAccent}>{title[1]}</span>
+            </>
+          )}
+        </h1>
       </div>
       {promise && <p className={s.promise}>{promise}</p>}
     </section>
