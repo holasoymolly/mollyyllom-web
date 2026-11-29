@@ -65,8 +65,8 @@ Non-trivial changes ship as a sequence of small commits (one per logical phase),
 | `/conoceme` · `/en/conoceme` | `ConocemePage` | Inner-page system (`components/InnerPage`): head on the page colour, six chapters with sticky index. Copy in `t.about`; the path and clients link to their cases. Two photos only (Molly is the designer, not the subject): `molly-conoceme-portada` (2023, shown whole, never cropped) and `molly-conoceme-cierre` (2025) |
 | `/proyectos` · `/en/proyectos` | `ProjectsPage` | Grid via `PortfolioGrid`, uncapped |
 | `/proyectos/[slug]` · `/en/proyectos/[slug]` | `ProjectPage` | Data from `projectsBySlug` |
-| `/blog` · `/en/blog` | `BlogPage` | Listing from `activePosts`, newest first |
-| `/blog/[slug]` · `/en/blog/[slug]` | `PostPage` | Data from `postsBySlug` |
+| `/blog` · `/en/blog` | `BlogPage` | Listing from `activePosts`, newest first: the latest large with its `coverImage`, then topic filters and the rest as rows with their cover. Inner-page system, no `QuoteBanner` |
+| `/blog/[slug]` · `/en/blog/[slug]` | `PostPage` | Data from `postsBySlug`. A reading column on the stone ground with a progress bar; closes with "Sigue leyendo" (newer and older entry), no `QuoteBanner` |
 | `/contacto` · `/en/contacto` | `ContactPage` | |
 | `/descargas` · `/en/descargas` | `DownloadsPage` | |
 | `/empresas` · `/en/empresas` | `BusinessPage` | The page for companies commissioning brand + website work. Cold outreach and the email signature point here. No availability block, no resume. Not in the nav |

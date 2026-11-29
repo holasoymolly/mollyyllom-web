@@ -1,105 +1,140 @@
 'use client';
 
-import { FC } from 'react';
+import { FC, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { QuoteBanner } from '@/components/QuoteBanner';
+import { ProtectedImage } from '@/components/ProtectedImage';
 import { TransitionLink } from '@/components/TransitionLink';
+import { InnerPage, PageHead, reveal, inner } from '@/components/InnerPage';
 import { useLanguage } from '@/context/LanguageContext';
-import { activePosts, formatPostDate, readingMinutes } from '@/posts';
+import { activePosts, formatPostDate, readingMinutes, type Post } from '@/posts';
+import b from './blog.module.css';
+
+export const shortDate = (date: string, lang: 'es' | 'en') =>
+  new Date(`${date}T12:00:00`)
+    .toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' })
+    .replace('.', '');
 
 export const BlogPage: FC = () => {
   const { lang, t } = useLanguage();
+  const [topic, setTopic] = useState<string | null>(null);
+  const [latest, ...rest] = activePosts;
+
+  const T = (p: Post) => ({
+    title: lang === 'en' ? p.titleEn : p.title,
+    excerpt: lang === 'en' ? p.excerptEn : p.excerpt,
+    topic: lang === 'en' ? p.topicEn ?? p.topic : p.topic,
+    minutes: readingMinutes(lang === 'en' ? p.paragraphsEn : p.paragraphs),
+  });
+
+  // Topics keyed by the Spanish name, so a chosen filter survives the language toggle.
+  const topics = useMemo(() => {
+    const map = new Map<string, { label: string; count: number }>();
+    activePosts.slice(1).forEach((p) => {
+      if (!p.topic) return;
+      const label = (lang === 'en' ? p.topicEn : undefined) ?? p.topic;
+      map.set(p.topic, { label, count: (map.get(p.topic)?.count ?? 0) + 1 });
+    });
+    return [...map.entries()];
+  }, [lang]);
+  const shown = topic ? rest.filter((p) => p.topic === topic) : rest;
 
   return (
     <div>
       <Header />
+      <InnerPage>
+        <PageHead kicker={t.blog.label} title={t.blog.title} promise={t.blog.subtitle} />
 
-      {/* Hero */}
-      <section className="bg-indigo-950 text-stone-200 px-6 md:px-16 lg:px-24 pt-20 pb-24">
-        <motion.p
-          className="text-violet-300 label-mono mb-6"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          {t.blog.label}
-        </motion.p>
-        <motion.h1
-          className="text-[clamp(2.5rem,14vw,3.75rem)] sm:text-7xl md:text-8xl font-black leading-[0.9] tracking-tight mb-10"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          {t.blog.title}
-        </motion.h1>
-        <motion.p
-          className="text-slate-300 text-lg leading-relaxed max-w-xl"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          {t.blog.subtitle}
-        </motion.p>
-      </section>
+        {!latest ? (
+          <p className={b.list}>{t.blog.empty}</p>
+        ) : (
+          <>
+            <motion.div {...reveal}>
+              <TransitionLink href={`/blog/${latest.slug}`} className={b.feat}>
+                {latest.coverImage && (
+                  <div className={b.featImg}>
+                    <ProtectedImage
+                      src={latest.coverImage}
+                      alt=""
+                      fill
+                      priority
+                      sizes="(max-width: 767px) 100vw, 58vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className={b.featText}>
+                  <span className={inner.kicker}>
+                    {t.blog.latest}
+                    {T(latest).topic && ` · ${T(latest).topic}`}
+                  </span>
+                  <h2 className={b.featTitle}>{T(latest).title}</h2>
+                  <p className={b.featExcerpt}>{T(latest).excerpt}</p>
+                  <span className={b.meta}>
+                    {formatPostDate(latest.date, lang)} · {T(latest).minutes} {t.blog.readingTime}
+                  </span>
+                  <span className={`${inner.btn} ${inner.btnSolid} ${b.readBtn}`}>
+                    {t.blog.readCta} <span aria-hidden>→</span>
+                  </span>
+                </div>
+              </TransitionLink>
+            </motion.div>
 
-      <main className="bg-stone-200 px-6 md:px-16 lg:px-24 py-20">
-        <div className="max-w-4xl mx-auto">
-          {activePosts.length === 0 ? (
-            <p className="text-lg text-indigo-950/60 leading-relaxed">{t.blog.empty}</p>
-          ) : (
-            <ul className="flex flex-col gap-6">
-              {activePosts.map((post, i) => {
-                const title = lang === 'en' ? post.titleEn : post.title;
-                const excerpt = lang === 'en' ? post.excerptEn : post.excerpt;
-                const topic = lang === 'en' ? post.topicEn ?? post.topic : post.topic;
-                const minutes = readingMinutes(lang === 'en' ? post.paragraphsEn : post.paragraphs);
-
-                return (
-                  <motion.li
-                    key={post.slug}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: i * 0.06, ease: [0.25, 0.1, 0.25, 1] }}
-                  >
-                    <TransitionLink
-                      href={`/blog/${post.slug}`}
-                      className="block bg-white rounded-2xl border border-stone-200 p-6 md:p-8 transition-colors duration-300 hover:border-violet-500/40 group"
+            {rest.length > 0 && (
+              <section className={b.list}>
+                {topics.length > 1 && (
+                  <motion.div className={b.topics} role="group" aria-label={t.blog.topicsLabel} {...reveal}>
+                    <button
+                      type="button"
+                      className={topic === null ? b.on : undefined}
+                      aria-pressed={topic === null}
+                      onClick={() => setTopic(null)}
                     >
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4 label-mono">
-                        {topic && <span className="text-violet-500">{topic}</span>}
-                        {topic && <span className="text-indigo-950/20">·</span>}
-                        <span className="text-indigo-950/40">{formatPostDate(post.date, lang)}</span>
-                        <span className="text-indigo-950/20">·</span>
-                        <span className="text-indigo-950/40">
-                          {minutes} {t.blog.readingTime}
-                        </span>
-                      </div>
-
-                      <h2 className="text-2xl md:text-3xl font-black text-indigo-950 leading-tight mb-3 group-hover:text-violet-900 transition-colors duration-300">
-                        {title}
-                      </h2>
-
-                      <p className="text-lg text-indigo-950/70 leading-relaxed mb-5">{excerpt}</p>
-
-                      <span className="text-violet-500 label-mono inline-flex items-center gap-2">
-                        {t.blog.readCta}
-                        <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-                          →
-                        </span>
-                      </span>
-                    </TransitionLink>
-                  </motion.li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </main>
-
-      <QuoteBanner />
+                      {t.blog.all} <sup>{rest.length}</sup>
+                    </button>
+                    {topics.map(([key, v]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        className={topic === key ? b.on : undefined}
+                        aria-pressed={topic === key}
+                        onClick={() => setTopic(key)}
+                      >
+                        {v.label} <sup>{v.count}</sup>
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+                <ol className={inner.rows}>
+                  {shown.map((p) => {
+                    const x = T(p);
+                    return (
+                      <motion.li key={p.slug} {...reveal}>
+                        <TransitionLink href={`/blog/${p.slug}`} className={`${inner.row} ${b.post}`}>
+                          <time className={b.date} dateTime={p.date}>
+                            {shortDate(p.date, lang)}
+                          </time>
+                          <span className={b.topic}>{x.topic}</span>
+                          <span className={b.postText}>
+                            <span className={b.postTitle}>{x.title}</span>
+                            <span className={b.postExcerpt}>{x.excerpt}</span>
+                          </span>
+                          {p.coverImage && (
+                            <span className={b.thumb} aria-hidden>
+                              <ProtectedImage src={p.coverImage} alt="" fill sizes="230px" className="object-cover" />
+                            </span>
+                          )}
+                        </TransitionLink>
+                      </motion.li>
+                    );
+                  })}
+                </ol>
+              </section>
+            )}
+          </>
+        )}
+      </InnerPage>
       <Footer />
     </div>
   );

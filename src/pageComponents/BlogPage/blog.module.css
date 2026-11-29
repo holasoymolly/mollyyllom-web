@@ -1,0 +1,289 @@
+/* Blog index and entry. Layout, rows and buttons come from components/InnerPage. */
+
+/* the latest entry, large, with its cover */
+.feat {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  margin: 0 var(--m2);
+  padding-right: calc(var(--m) - var(--m2));
+}
+.featImg {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink);
+}
+.featImg > * {
+  transition: transform 1.2s var(--ease);
+}
+.feat:hover .featImg > * {
+  transform: scale(1.03);
+}
+.featText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.featTitle {
+  font-weight: 900;
+  font-size: clamp(30px, 3.3vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: color 0.3s;
+}
+.feat:hover .featTitle {
+  color: var(--accentInk);
+}
+.featExcerpt {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 42ch;
+}
+.meta {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.feat .readBtn {
+  margin-top: 8px;
+}
+.feat:hover .readBtn {
+  background: var(--accent);
+}
+
+/* the list */
+.list {
+  padding: clamp(88px, 9vw, 140px) var(--m) clamp(110px, 10vw, 170px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-bottom: clamp(24px, 2.6vw, 36px);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.topics button {
+  color: var(--ink3);
+  padding: 6px 0;
+  border-bottom: 1.5px solid transparent;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.topics button:hover {
+  color: var(--ink);
+}
+.topics .on {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.topics sup {
+  color: var(--accent);
+  font-size: 9px;
+  margin-left: 2px;
+}
+.post {
+  grid-template-columns: 110px 120px minmax(0, 1fr) clamp(160px, 16vw, 230px);
+  align-items: start;
+}
+.date {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding-top: 7px;
+}
+.topic {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 7px;
+}
+.postText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.postTitle {
+  font-weight: 900;
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  transition: color 0.3s;
+}
+.post:hover .postTitle,
+.post:focus-visible .postTitle {
+  color: var(--accentInk);
+}
+.postExcerpt {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 62ch;
+}
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.thumb > * {
+  transition: transform 0.9s var(--ease);
+}
+.post:hover .thumb > * {
+  transform: scale(1.05);
+}
+
+/* ---------- the entry ---------- */
+.article {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(40px, 5.6vw, 96px) var(--m) 0;
+  box-sizing: content-box;
+}
+.back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  margin-bottom: 28px;
+  transition: color 0.3s;
+}
+.back:hover {
+  color: var(--accent);
+}
+.back span {
+  transition: transform 0.2s;
+}
+.back:hover span {
+  transform: translateX(-3px);
+}
+.postHead {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: clamp(32px, 3.4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.postH1 {
+  font-weight: 900;
+  font-size: clamp(38px, 5vw, 76px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+.body {
+  padding: clamp(36px, 4vw, 56px) 0 clamp(72px, 7vw, 110px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35em;
+}
+.lead {
+  font-weight: 700;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.para {
+  font-size: clamp(17px, 1.25vw, 19px);
+  line-height: 1.7;
+  color: var(--ink2);
+  white-space: pre-line;
+}
+.para a,
+.lead a {
+  color: var(--accentInk);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(139, 92, 246, 0.4);
+  transition: text-decoration-color 0.2s;
+}
+.para a:hover,
+.lead a:hover {
+  text-decoration-color: currentColor;
+}
+.original {
+  margin-top: 1em;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  transition: color 0.2s;
+}
+.original:hover {
+  color: var(--accentInk);
+}
+
+/* keep reading: the newer and the older entry, as rows with their cover */
+.more {
+  padding: 0 var(--m) clamp(110px, 10vw, 170px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.moreHead {
+  margin-bottom: clamp(20px, 2vw, 28px);
+}
+.next {
+  grid-template-columns: 140px minmax(0, 1fr) clamp(160px, 16vw, 230px) 24px;
+  align-items: center;
+}
+
+@media (max-width: 1023px) {
+  .post {
+    grid-template-columns: 96px minmax(0, 1fr) 160px;
+  }
+  .post .topic {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .feat {
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 0;
+  }
+  .featText {
+    padding: 0 var(--m);
+  }
+  .post {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .post .topic {
+    display: none;
+  }
+  .date {
+    padding: 0;
+  }
+  .thumb {
+    display: none;
+  }
+  .next {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 8px 16px;
+  }
+  .next .thumb {
+    display: none;
+  }
+  .next .date {
+    grid-column: 1 / -1;
+  }
+}

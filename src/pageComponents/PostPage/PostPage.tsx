@@ -4,11 +4,14 @@ import { FC, ReactNode, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { QuoteBanner } from '@/components/QuoteBanner';
+import { ProtectedImage } from '@/components/ProtectedImage';
 import { TransitionLink } from '@/components/TransitionLink';
+import { InnerPage, reveal, inner } from '@/components/InnerPage';
 import { useLanguage } from '@/context/LanguageContext';
-import { activePosts, formatPostDate, postsBySlug, readingMinutes } from '@/posts';
+import { activePosts, formatPostDate, postsBySlug, readingMinutes, type Post } from '@/posts';
 import { trackArticleViewed } from '@/lib/analytics';
+import { shortDate } from '@/pageComponents/BlogPage/BlogPage';
+import b from '@/pageComponents/BlogPage/blog.module.css';
 
 /**
  * Links inside a paragraph, written the Markdown way: `[the IBM article](https://…)`.
@@ -24,15 +27,9 @@ function renderInline(text: string): ReactNode[] {
     const start = match.index ?? 0;
     if (start > last) parts.push(text.slice(last, start));
     parts.push(
-      <a
-        key={start}
-        href={match[2]}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-violet-500 underline underline-offset-4 decoration-violet-500/40 hover:text-violet-600 hover:decoration-violet-600 transition-colors duration-200"
-      >
+      <a key={start} href={match[2]} target="_blank" rel="noopener noreferrer">
         {match[1]}
-      </a>
+      </a>,
     );
     last = start + match[0].length;
   }
@@ -66,16 +63,19 @@ export const PostPage: FC<PostPageProps> = ({ slug }) => {
     return (
       <div>
         <Header />
-        <main className="flex flex-col justify-center items-center h-[80vh] text-center px-6">
-          <h1 className="text-5xl font-black text-indigo-950">{t.blog.notFound}</h1>
-          <p className="text-indigo-950/60 mt-4">{t.blog.notFoundSub}</p>
-          <TransitionLink
-            href="/blog"
-            className="mt-8 bg-indigo-950 text-stone-200 font-bold py-3 px-8 rounded-full transition-colors duration-300 hover:bg-violet-500"
-          >
-            {t.blog.viewAll}
-          </TransitionLink>
-        </main>
+        <InnerPage>
+          <main className={b.article}>
+            <div className={b.postHead}>
+              <h1 className={b.postH1}>{t.blog.notFound}</h1>
+              <p className={b.para}>{t.blog.notFoundSub}</p>
+            </div>
+            <div className={inner.btns}>
+              <TransitionLink href="/blog" className={`${inner.btn} ${inner.btnSolid}`}>
+                {t.blog.viewAll}
+              </TransitionLink>
+            </div>
+          </main>
+        </InnerPage>
         <Footer />
       </div>
     );
@@ -85,76 +85,37 @@ export const PostPage: FC<PostPageProps> = ({ slug }) => {
   const topic = lang === 'en' ? post.topicEn ?? post.topic : post.topic;
   const paragraphs = lang === 'en' ? post.paragraphsEn : post.paragraphs;
   const [lead, ...body] = paragraphs;
+  const more = [
+    newerPost && { p: newerPost, label: t.blog.newer },
+    olderPost && { p: olderPost, label: t.blog.older },
+  ].filter(Boolean) as { p: Post; label: string }[];
 
   return (
     <div>
       <Header />
+      <InnerPage progress>
+        <article className={b.article}>
+          <header className={b.postHead}>
+            <div>
+              <TransitionLink href="/blog" className={b.back}>
+                <span aria-hidden>←</span>
+                {t.blog.backLink}
+              </TransitionLink>
+              {topic && <p className={inner.kicker}>{topic}</p>}
+            </div>
+            <h1 className={b.postH1}>{title}</h1>
+            <p className={b.meta}>
+              <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> · {readingMinutes(paragraphs)}{' '}
+              {t.blog.readingTime}
+            </p>
+          </header>
 
-      {/* Hero title */}
-      <section className="bg-indigo-950 text-stone-200 px-6 md:px-16 lg:px-24 pt-20 pb-24">
-        {/* Same column as the article body below, so the title and the text
-            share one left edge instead of the title hugging the page padding. */}
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mb-6"
-          >
-            <TransitionLink
-              href="/blog"
-              className="inline-flex items-center gap-2 text-slate-300 hover:text-violet-300 transition-colors duration-200 label-mono group"
-            >
-              <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1">←</span>
-              {t.blog.backLink}
-            </TransitionLink>
-          </motion.div>
-
-          {topic && (
-            <motion.p
-              className="text-violet-300 label-mono mb-6"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.05, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              {topic}
-            </motion.p>
-          )}
-
-          <motion.h1
-            className="text-4xl sm:text-5xl md:text-6xl font-black leading-[1] tracking-tight"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            {title}
-          </motion.h1>
-
-          <motion.div
-            className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 label-mono text-slate-300"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time>
-            <span className="text-stone-200/20">·</span>
-            <span>
-              {readingMinutes(paragraphs)} {t.blog.readingTime}
-            </span>
-          </motion.div>
-        </div>
-      </section>
-
-      <main>
-        <article className="bg-stone-200 px-6 md:px-16 lg:px-24 py-20">
-          <div className="max-w-3xl mx-auto flex flex-col gap-6">
-            {lead && (
-              <p className="text-2xl md:text-3xl font-black text-indigo-950 leading-snug">{renderInline(lead)}</p>
-            )}
+          <div className={b.body}>
+            {lead && <p className={b.lead}>{renderInline(lead)}</p>}
             {body.map((paragraph) => (
-              // `whitespace-pre-line` so a paragraph holding a list keeps its
-              // line breaks, which is how her posts are actually written.
-              <p key={paragraph} className="text-lg text-indigo-950/70 leading-relaxed whitespace-pre-line">
+              // `pre-line` so a paragraph holding a list keeps its line breaks,
+              // which is how her posts are actually written.
+              <p key={paragraph} className={b.para}>
                 {renderInline(paragraph)}
               </p>
             ))}
@@ -162,57 +123,44 @@ export const PostPage: FC<PostPageProps> = ({ slug }) => {
             {/* The LinkedIn original, credited rather than hidden. External, so
                 a plain anchor and not TransitionLink. */}
             {post.linkedinUrl && (
-              <a
-                href={post.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 pt-8 border-t border-indigo-950/10 text-violet-500 label-mono hover:text-violet-600 transition-colors duration-200"
-              >
+              <a href={post.linkedinUrl} target="_blank" rel="noopener noreferrer" className={b.original}>
                 {t.blog.originalPost}
               </a>
             )}
           </div>
         </article>
-      </main>
 
-      {/* Prev / Next */}
-      {(newerPost || olderPost) && (
-        <section className="bg-stone-200 border-t border-indigo-950/10 grid grid-cols-1 md:grid-cols-2">
-          {newerPost ? (
-            <TransitionLink
-              href={`/blog/${newerPost.slug}`}
-              className="flex flex-col gap-1 px-6 md:px-16 lg:px-24 py-10 border-b md:border-b-0 md:border-r border-indigo-950/10 group hover:bg-indigo-950/5 transition-colors duration-300"
-            >
-              <span className="text-violet-500 label-mono group-hover:-translate-x-1 transition-transform duration-300">
-                {t.blog.prev}
-              </span>
-              <span className="text-xl md:text-2xl font-black text-indigo-950 leading-tight group-hover:text-violet-900 transition-colors duration-300">
-                {lang === 'en' ? newerPost.titleEn : newerPost.title}
-              </span>
-            </TransitionLink>
-          ) : (
-            <div />
-          )}
-
-          {olderPost ? (
-            <TransitionLink
-              href={`/blog/${olderPost.slug}`}
-              className="flex flex-col gap-1 items-end text-right px-6 md:px-16 lg:px-24 py-10 group hover:bg-indigo-950/5 transition-colors duration-300"
-            >
-              <span className="text-violet-500 label-mono group-hover:translate-x-1 transition-transform duration-300">
-                {t.blog.next}
-              </span>
-              <span className="text-xl md:text-2xl font-black text-indigo-950 leading-tight group-hover:text-violet-900 transition-colors duration-300">
-                {lang === 'en' ? olderPost.titleEn : olderPost.title}
-              </span>
-            </TransitionLink>
-          ) : (
-            <div />
-          )}
-        </section>
-      )}
-
-      <QuoteBanner />
+        {/* Keep reading: the newer and the older entry, the page's only closing. */}
+        {more.length > 0 && (
+          <motion.section className={b.more} {...reveal}>
+            <p className={`${inner.kicker} ${b.moreHead}`}>{t.blog.keepReading}</p>
+            <ul className={inner.rows}>
+              {more.map(({ p, label }) => (
+                <li key={p.slug}>
+                  <TransitionLink href={`/blog/${p.slug}`} className={`${inner.row} ${b.post} ${b.next}`}>
+                    <span className={b.date}>
+                      {label}
+                      <br />
+                      {shortDate(p.date, lang)}
+                    </span>
+                    <span className={b.postText}>
+                      <span className={b.postTitle}>{lang === 'en' ? p.titleEn : p.title}</span>
+                    </span>
+                    {p.coverImage && (
+                      <span className={b.thumb} aria-hidden>
+                        <ProtectedImage src={p.coverImage} alt="" fill sizes="230px" className="object-cover" />
+                      </span>
+                    )}
+                    <span className={inner.arrow} aria-hidden>
+                      →
+                    </span>
+                  </TransitionLink>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
+        )}
+      </InnerPage>
       <Footer />
     </div>
   );
