@@ -20,22 +20,24 @@ export interface DownloadItem {
 }
 
 /*
- * The four templates and checklists share one cover (option B, chosen by Molly on
+ * All six downloads share one cover (option B, chosen by Molly on
  * 29 Nov 2026): a pictogram of the resource drawn in code, centred on flat indigo,
  * with a mono line under it (type in violet, format on the right), one file per
  * language. Source: Documents/Molly ylloM/Claude/04-portafolio/refresh-conoceme/
- * descargas-opciones/portadas-b.html. The CV covers keep their previews.
+ * descargas-opciones/portadas-b.html. The two CVs use the same cover (Molly, 29 Nov).
  */
 export const downloadData: DownloadItem[] = [
   {
     // The thumbnails preview the document itself, the way the template covers
     // below do. A portrait of Molly told a reader nothing about what the file is.
-    image: "/img/downloads/cv-pdf-preview.webp",
+    image: "/img/downloads/descargas-cv-pdf-es.webp",
+    imageEn: "/img/downloads/descargas-cv-pdf-en.webp",
     downloadUrl: RESUME_PDF_URL,
     external: true,
   },
   {
-    image: "/img/downloads/cv-online-preview.webp",
+    image: "/img/downloads/descargas-cv-online-es.webp",
+    imageEn: "/img/downloads/descargas-cv-online-en.webp",
     downloadUrl: { es: "/cv/es", en: "/cv" },
     external: false,
     action: "view",
