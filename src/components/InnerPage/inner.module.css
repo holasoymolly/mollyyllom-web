@@ -1,0 +1,391 @@
+/*
+ * The inner pages (Conóceme, Blog, Contacto, Descargas, Empresas, Talleres,
+ * Privacidad), Nov 2026 refresh, direction A "capítulos". The same language as
+ * the case pages (src/pageComponents/ProjectPage/story): site colours only,
+ * stone-200 ground, indigo-950 ink, violet-500 accent; Roboto to read, IBM Plex
+ * Mono only for small labels. A page opens on the page colour (never an indigo
+ * band), long pages read in numbered chapters with a sticky index, lists are
+ * rows with a hairline (never white cards), and each page closes once.
+ */
+.root {
+  --ink: #1e1b4b;
+  --ink2: rgba(30, 27, 75, 0.72);
+  --ink3: rgba(30, 27, 75, 0.56);
+  --line: rgba(30, 27, 75, 0.14);
+  --bg: #e7e5e4;
+  --accent: #8b5cf6;
+  --accentInk: #6d28d9;
+  /* Same side margins as the header (px-6 md:px-16 lg:px-24). */
+  --m: 24px;
+  --m2: clamp(0px, 2.2vw, 32px);
+  --gap: clamp(12px, 1.6vw, 24px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --head: 103px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+@media (min-width: 768px) {
+  .root {
+    --m: 64px;
+  }
+}
+@media (min-width: 1024px) {
+  .root {
+    --m: 96px;
+  }
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  z-index: 60;
+}
+
+.kicker {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* ---------- page head: on the page colour, image below ---------- */
+.head {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: var(--gap);
+  align-items: end;
+  padding: clamp(40px, 5.6vw, 96px) var(--m) clamp(28px, 3vw, 44px);
+  animation: rise 1s var(--ease) both;
+}
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.6vw, 24px);
+}
+.title {
+  font-weight: 900;
+  font-size: clamp(46px, 7vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.promise {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+  color: var(--ink2);
+  max-width: 32ch;
+  padding-bottom: 8px;
+}
+.media {
+  margin: 0 var(--m2);
+  overflow: hidden;
+}
+.media > * {
+  animation: settle 1.8s var(--ease) both;
+}
+.meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(24px, 3.6vw, 56px);
+  padding: 20px var(--m) 0;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.meta li:last-child {
+  color: var(--ink);
+}
+
+/* the "available now" dot */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: relative;
+  margin-right: 9px;
+  vertical-align: 1px;
+}
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: pulse 2.4s var(--ease) infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- body with chapter index (as on the case pages) ---------- */
+.body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(32px, 3vw, 56px);
+  padding: 0 var(--m);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.index {
+  position: sticky;
+  top: calc(var(--head) + 40px);
+  align-self: start;
+  padding-top: clamp(110px, 10vw, 160px);
+}
+.index ol {
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+.index a {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 7px 0 7px 16px;
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.index a::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: height 0.35s var(--ease);
+}
+.index a:hover {
+  color: var(--ink2);
+}
+.index .on {
+  color: var(--ink);
+}
+.index .on::before {
+  height: 18px;
+}
+.num {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 11px;
+  padding-top: 2px;
+  width: 18px;
+  flex: 0 0 auto;
+}
+.index .on .num {
+  color: var(--accent);
+}
+.currentWrap,
+.current {
+  display: none;
+}
+.currentIdle {
+  visibility: hidden;
+}
+.main {
+  min-width: 0;
+}
+.chapter {
+  padding-top: clamp(110px, 10vw, 160px);
+  scroll-margin-top: calc(var(--head) + 16px);
+}
+.chapter:last-child {
+  padding-bottom: clamp(110px, 10vw, 170px);
+}
+.chapterRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+.chapterCount {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--ink3);
+}
+.heading {
+  font-weight: 900;
+  font-size: clamp(34px, 4.4vw, 70px);
+  line-height: 0.97;
+  letter-spacing: -0.032em;
+  max-width: 15ch;
+}
+.lead {
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.6;
+  color: var(--ink2);
+  margin-top: 24px;
+  max-width: 50ch;
+}
+.block {
+  margin-top: clamp(40px, 4.5vw, 64px);
+}
+
+/* ---------- rows: every list on these pages ---------- */
+.rows {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.rows > li {
+  border-bottom: 1px solid var(--line);
+}
+.row {
+  display: grid;
+  align-items: baseline;
+  gap: 12px clamp(16px, 2.4vw, 40px);
+  padding: clamp(18px, 2vw, 28px) 0;
+  transition: color 0.3s;
+}
+.arrow {
+  justify-self: end;
+  font-size: 20px;
+  transition:
+    transform 0.35s var(--ease),
+    color 0.3s;
+}
+a.row:hover .arrow,
+a.row:focus-visible .arrow {
+  transform: translateX(6px);
+  color: var(--accent);
+}
+a.row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ---------- buttons ---------- */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.btnSolid {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btnSolid:hover {
+  background: var(--accent);
+}
+.btnGhost {
+  border: 1.5px solid var(--ink);
+}
+.btnGhost:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@media (max-width: 767px) {
+  .head {
+    grid-template-columns: 1fr;
+    padding: 32px var(--m) 28px;
+  }
+  .media {
+    margin: 0;
+  }
+  .body {
+    grid-template-columns: 1fr;
+  }
+  .index {
+    display: none;
+  }
+  /* Phone chapter bar: takes no room, shows up once the first chapter starts. */
+  .currentWrap {
+    display: block;
+    position: sticky;
+    top: var(--head);
+    height: 0;
+    z-index: 5;
+    margin: 0 calc(-1 * var(--m));
+  }
+  .current {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: rgba(231, 229, 228, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 11px var(--m);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .current .num {
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .chapter {
+    padding-top: 80px;
+    scroll-margin-top: calc(var(--head) + 56px);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .body {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .head,
+  .media > *,
+  .dot::after {
+    animation: none;
+  }
+}

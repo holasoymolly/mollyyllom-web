@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ConocemePage } from "@/pageComponents/ConocemePage";
+import { ConocemePage, conocemeCovers } from "@/pageComponents/ConocemePage";
 import { languageAlternates } from "@/i18n/metadata";
 
 export const metadata: Metadata = {
@@ -19,5 +19,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ConocemePage />;
+  return <ConocemePage covers={conocemeCovers()} />;
 }

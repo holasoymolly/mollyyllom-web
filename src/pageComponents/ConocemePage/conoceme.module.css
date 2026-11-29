@@ -1,0 +1,313 @@
+/* Conóceme blocks. Layout, rows and buttons come from components/InnerPage. */
+.cover {
+  aspect-ratio: 2880 / 1921; /* the whole photograph: nothing of her cut */
+  position: relative;
+  background: #5b4f57;
+}
+
+.bio p {
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 46ch;
+}
+.bio p:first-child {
+  color: var(--ink);
+}
+.bio p + p {
+  margin-top: 1.1em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(56px, 6vw, 88px);
+}
+.stat {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.statValue {
+  font-weight: 900;
+  font-size: clamp(52px, 5.4vw, 92px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+.statLabel {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink2);
+  max-width: 24ch;
+}
+
+/* the path: the slides run out to the right edge of the page, the controls stay in the column */
+.path [role='group'] {
+  margin-right: calc(-1 * var(--m));
+  padding-right: var(--m);
+  scroll-padding-right: var(--m);
+}
+.year {
+  width: clamp(250px, 23vw, 330px);
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.yearNum {
+  font-weight: 900;
+  font-size: clamp(44px, 4.2vw, 68px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  margin-bottom: 22px;
+}
+.year h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.year p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink2);
+  margin-top: 8px;
+}
+.toCase {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 14px;
+  transition: color 0.3s;
+}
+.toCase:hover {
+  color: var(--accentInk);
+}
+
+.school {
+  list-style: none;
+  margin-top: clamp(48px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+}
+.school li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.school li span:last-child {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink3);
+  text-align: right;
+  max-width: 34ch;
+}
+
+.svc {
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.25fr);
+}
+.svcNum {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+.svcTitle {
+  font-weight: 900;
+  font-size: clamp(22px, 2.1vw, 32px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.svcText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.client {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 52px 24px;
+  padding: clamp(16px, 1.6vw, 24px) 0;
+}
+.clientName {
+  font-weight: 900;
+  font-size: clamp(26px, 3vw, 46px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition: color 0.3s;
+}
+.client:hover .clientName,
+.client:focus-visible .clientName {
+  color: var(--accentInk);
+}
+.clientDetail {
+  font-size: 14px;
+  color: var(--ink3);
+}
+.clientYear {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--ink3);
+}
+.thumb {
+  display: none;
+}
+/* the case cover that follows the mouse over a client */
+.peek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  width: clamp(240px, 22vw, 340px);
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.9;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -20px rgba(30, 27, 75, 0.45);
+  transition:
+    opacity 0.3s,
+    scale 0.45s var(--ease);
+}
+.peekOn {
+  opacity: 1;
+  scale: 1;
+}
+
+.how {
+  font-weight: 700;
+  font-size: clamp(24px, 2.5vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  max-width: 30ch;
+}
+.howNote {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-top: 20px;
+}
+.tools {
+  grid-template-columns: 110px 1fr;
+  padding: 18px 0;
+}
+.toolsLabel {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.toolsList {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.avail {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+/* The photo starts level with the top of "Trabajemos" and shows whole. */
+.availPhoto {
+  position: relative;
+  aspect-ratio: 1600 / 2399;
+  margin-top: clamp(5px, 0.65vw, 11px);
+  overflow: hidden;
+  background: #cfcfcf;
+}
+.cta {
+  font-weight: 900;
+  font-size: clamp(44px, 5.4vw, 92px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.cta em {
+  font-style: normal;
+  color: var(--accent);
+  display: block;
+}
+.availText {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink2);
+  max-width: 56ch;
+  margin-top: 28px;
+}
+.clock {
+  display: block;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  margin-top: 22px;
+}
+.clock b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+@media (max-width: 767px) {
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .stat {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+  }
+  .statLabel {
+    text-align: right;
+    max-width: 20ch;
+  }
+  .school li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .school li span:last-child {
+    text-align: left;
+  }
+  .svc {
+    grid-template-columns: 36px 1fr;
+  }
+  .svcText {
+    grid-column: 2;
+  }
+  .client {
+    grid-template-columns: 1fr 72px;
+    align-items: center;
+    gap: 4px 16px;
+  }
+  .clientDetail,
+  .clientYear,
+  .arrowCol {
+    display: none;
+  }
+  .thumb {
+    display: block;
+    position: relative;
+    grid-row: 1;
+    grid-column: 2;
+    width: 72px;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+  .tools {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .avail {
+    grid-template-columns: 1fr;
+  }
+}

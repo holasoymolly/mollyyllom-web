@@ -62,7 +62,7 @@ Non-trivial changes ship as a sequence of small commits (one per logical phase),
 | Route | Page Component | Notes |
 |-------|---------------|-------|
 | `/` · `/en` | `HomePage` | Grid via `PortfolioGrid`, capped at `HOME_GRID_LIMIT` (15). `Availability` sits directly under the hero |
-| `/conoceme` · `/en/conoceme` | `ConocemePage` | |
+| `/conoceme` · `/en/conoceme` | `ConocemePage` | Inner-page system (`components/InnerPage`): head on the page colour, six chapters with sticky index. Copy in `t.about`; the path and clients link to their cases. Two photos only (Molly is the designer, not the subject): `molly-conoceme-portada` (2023, shown whole, never cropped) and `molly-conoceme-cierre` (2025) |
 | `/proyectos` · `/en/proyectos` | `ProjectsPage` | Grid via `PortfolioGrid`, uncapped |
 | `/proyectos/[slug]` · `/en/proyectos/[slug]` | `ProjectPage` | Data from `projectsBySlug` |
 | `/blog` · `/en/blog` | `BlogPage` | Listing from `activePosts`, newest first |
@@ -192,7 +192,7 @@ Autocapture records every click as a generic `[Amplitude] Element Clicked` ident
 | `Quote CTA Clicked` | The project quote form is opened, the design-client counterpart to a booking | `location`, `lang` | `ContactPage` |
 | `Newsletter Signup Submitted` | The footer newsletter form is submitted to Kit (form `10170155`). Replaced `Newsletter CTA Clicked` in Nov 2026, when the footer stopped linking to a Google Form | `location`, `lang` | `Footer` |
 | `Waitlist Signup Submitted` | The /talleres waitlist form is submitted to Kit | `location`, `lang` | `WaitlistPage` |
-| `Asset Downloaded` | A downloadable asset is opened, on `/descargas` or from the home availability block | `assetTitle`, `assetUrl`, `lang` | `DownloadsPage`, `HomePage/components/Availability` |
+| `Asset Downloaded` | A downloadable asset is opened, on `/descargas`, from the home availability block or from the closing of `/conoceme` (the CV) | `assetTitle`, `assetUrl`, `lang` | `DownloadsPage`, `HomePage/components/Availability`, `ConocemePage` |
 | `Project Viewed` | A case study page mounts (once per slug; the language toggle does not re-fire it) | `projectSlug`, `projectTitle`, `lang` | `ProjectPage` |
 | `Article Viewed` | A blog entry mounts (once per slug; the language toggle does not re-fire it) | `articleSlug`, `articleTitle`, `lang` | `PostPage` |
 
@@ -208,6 +208,9 @@ To verify events locally: uncomment `NEXT_PUBLIC_AMPLITUDE_API_KEY` in `.env.loc
 ---
 
 ## Design System
+
+### Inner pages (Nov 2026 refresh)
+Conóceme, Blog, Contacto, Descargas, Empresas, Talleres and Privacidad are moving, page by page, onto `src/components/InnerPage` (Molly chose direction A "capítulos" on 29 Nov 2026), the same language as the case pages: the page opens on the stone ground with `PageHead` (mono kicker, big title, one line, image near full bleed below; never an indigo band), long pages read in numbered `Chapter`s inside `Chapters` (sticky index on desktop, a chapter bar on phones, reading progress), lists are hairline rows (`inner.rows` / `inner.row`), never white rounded cards, and each page closes once (no `QuoteBanner` stacked after its own closing). Carousels reuse the case pages' `Carousel` (arrows, mouse drag, swipe, keys). The older notes below still describe the pages not yet moved.
 
 ### Color palette
 | Token | Value | Usage |
