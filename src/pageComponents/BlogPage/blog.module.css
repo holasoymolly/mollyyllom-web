@@ -273,6 +273,22 @@
   }
 }
 @media (max-width: 767px) {
+  /* The topics on one line that scrolls sideways, out to the edge, instead of wrapping into three. */
+  .topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(-1 * var(--m));
+    padding-right: var(--m);
+    gap: 22px;
+  }
+  .topics::-webkit-scrollbar {
+    display: none;
+  }
+  .topics button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
   .feat {
     grid-template-columns: 1fr;
     gap: 20px;

@@ -231,7 +231,14 @@ export const ConocemePage: FC<{ covers: Covers }> = ({ covers }) => {
             </ul>
           </Chapter>
 
-          <Chapter {...ch(5)}>
+          <Chapter
+            {...ch(5)}
+            heading={
+              <>
+                {a.ctaHeadline} <em className={c.ctaAccent}>{a.ctaHighlight}</em>
+              </>
+            }
+          >
             <motion.div className={`${c.avail} ${inner.block}`} {...reveal}>
               <div className={c.availPhoto}>
                 <ProtectedImage
@@ -243,9 +250,6 @@ export const ConocemePage: FC<{ covers: Covers }> = ({ covers }) => {
                 />
               </div>
               <div>
-                <p className={c.cta}>
-                  {a.ctaHeadline} <em>{a.ctaHighlight}</em>
-                </p>
                 <p className={c.availText}>{a.availability}</p>
                 <Clock label={a.clock} lang={lang} />
                 <div className={inner.btns}>

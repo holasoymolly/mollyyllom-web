@@ -130,7 +130,8 @@ interface ChapterProps {
   n: number;
   total: number;
   label: string;
-  heading: string;
+  /** A string, or a node when part of it is in violet. */
+  heading: ReactNode;
   lead?: string;
   children?: ReactNode;
 }

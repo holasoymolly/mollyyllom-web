@@ -95,7 +95,8 @@
   padding-bottom: 8px;
 }
 .media {
-  margin: 0 var(--m2);
+  /* On the page grid, the same margins as the header and the title above it. */
+  margin: 0 var(--m);
   overflow: hidden;
 }
 .media > * {

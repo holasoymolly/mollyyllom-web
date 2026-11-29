@@ -216,31 +216,23 @@
   gap: clamp(28px, 4vw, 64px);
   align-items: start;
 }
-/* The photo starts level with the top of "Trabajemos" and shows whole. */
+/* The photo starts level with the top of the text beside it and shows whole. */
 .availPhoto {
   position: relative;
   aspect-ratio: 1080 / 1350;
-  margin-top: clamp(5px, 0.65vw, 11px);
   overflow: hidden;
   background: #cfcfcf;
 }
-.cta {
-  font-weight: 900;
-  font-size: clamp(44px, 5.4vw, 92px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-}
-.cta em {
+.ctaAccent {
   font-style: normal;
   color: var(--accent);
-  display: block;
 }
 .availText {
   font-size: 16px;
   line-height: 1.6;
   color: var(--ink2);
   max-width: 56ch;
-  margin-top: 28px;
+  margin-top: -0.35em; /* first line's cap height level with the photo's top */
 }
 .clock {
   display: block;
