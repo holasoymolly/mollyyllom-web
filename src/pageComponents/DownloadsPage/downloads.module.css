@@ -1,6 +1,6 @@
 /* Descargas. The page head and labels come from components/InnerPage. */
 .wrap {
-  padding: clamp(24px, 3vw, 48px) var(--m) clamp(110px, 10vw, 170px);
+  padding: clamp(40px, 4.4vw, 72px) var(--m) clamp(110px, 10vw, 170px);
   max-width: 1600px;
   margin: 0 auto;
 }

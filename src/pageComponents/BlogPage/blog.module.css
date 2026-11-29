@@ -1,6 +1,6 @@
 /* Blog index and entry. Layout, rows and buttons come from components/InnerPage. */
 
-/* the latest entry: same grid and margins as the page head (8 / 4) */
+/* the latest entry: same grid and margins as the page head (7 / 5) */
 .featWrap {
   padding: clamp(40px, 4.4vw, 72px) var(--m) 0;
 }
@@ -11,7 +11,7 @@
 }
 .feat {
   display: grid;
-  grid-template-columns: 8fr 4fr;
+  grid-template-columns: 7fr 5fr;
   gap: var(--gap);
   align-items: end;
 }

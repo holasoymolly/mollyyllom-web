@@ -4,6 +4,7 @@ import { FC, ReactNode, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { QuoteBanner } from '@/components/QuoteBanner';
 import { ProtectedImage } from '@/components/ProtectedImage';
 import { TransitionLink } from '@/components/TransitionLink';
 import { InnerPage, reveal, inner } from '@/components/InnerPage';
@@ -161,6 +162,7 @@ export const PostPage: FC<PostPageProps> = ({ slug }) => {
           </motion.section>
         )}
       </InnerPage>
+      <QuoteBanner />
       <Footer />
     </div>
   );

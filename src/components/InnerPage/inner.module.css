@@ -62,10 +62,11 @@
 /* ---------- page head: on the page colour, image below ---------- */
 .head {
   display: grid;
-  grid-template-columns: 8fr 4fr;
+  /* Same proportions and air as the case pages' head (story.module.css .coverTop). */
+  grid-template-columns: 7fr 5fr;
   gap: var(--gap);
   align-items: end;
-  padding: clamp(40px, 5.6vw, 96px) var(--m) clamp(28px, 3vw, 44px);
+  padding: clamp(28px, 4vw, 64px) var(--m) clamp(28px, 3vw, 44px);
   animation: rise 1s var(--ease) both;
 }
 /* no promise: the title takes the whole width */
@@ -79,9 +80,9 @@
 }
 .title {
   font-weight: 900;
-  font-size: clamp(46px, 7vw, 112px);
+  font-size: clamp(46px, 6.4vw, 104px);
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.038em;
 }
 .titleAccent {
   color: var(--accent);
@@ -90,7 +91,7 @@
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.45;
   color: var(--ink2);
-  max-width: 32ch;
+  max-width: 30ch;
   padding-bottom: 8px;
 }
 .media {
@@ -316,8 +317,8 @@ a.row:focus-visible {
   align-items: center;
   gap: 10px;
   font-weight: 700;
-  font-size: 15px;
-  padding: 16px 30px;
+  font-size: 16px;
+  padding: 16px 32px;
   border-radius: 999px;
   transition:
     background 0.3s,
@@ -342,7 +343,7 @@ a.row:focus-visible {
 @media (max-width: 767px) {
   .head {
     grid-template-columns: 1fr;
-    padding: 32px var(--m) 28px;
+    padding: 26px var(--m);
   }
   .media {
     margin: 0;

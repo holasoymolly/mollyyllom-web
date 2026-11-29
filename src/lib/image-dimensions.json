@@ -1,9 +1,21 @@
 {
+  "/img/blog/a-veces-disenar-es-escuchar-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
   "/img/blog/a-veces-disenar-es-escuchar-hero.webp": {
     "width": 1600,
     "height": 900
   },
+  "/img/blog/casa-de-herrero-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
   "/img/blog/casa-de-herrero-hero.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/blog/desde-el-caribe-para-el-mundo-hero-en.webp": {
     "width": 3200,
     "height": 1800
   },
@@ -11,25 +23,49 @@
     "width": 1600,
     "height": 900
   },
+  "/img/blog/el-tiempo-no-es-la-variable-es-la-energia-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
   "/img/blog/el-tiempo-no-es-la-variable-es-la-energia-hero.webp": {
     "width": 1600,
     "height": 900
+  },
+  "/img/blog/ia-para-hacernos-mas-capaces-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
   },
   "/img/blog/ia-para-hacernos-mas-capaces-hero.webp": {
     "width": 1600,
     "height": 900
   },
+  "/img/blog/la-conversacion-sobre-nfts-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
   "/img/blog/la-conversacion-sobre-nfts-hero.webp": {
     "width": 1600,
     "height": 900
+  },
+  "/img/blog/la-disciplina-invisible-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
   },
   "/img/blog/la-disciplina-invisible-hero.webp": {
     "width": 1600,
     "height": 900
   },
+  "/img/blog/la-parte-invisible-del-trabajo-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
   "/img/blog/la-parte-invisible-del-trabajo-hero.webp": {
     "width": 1600,
     "height": 900
+  },
+  "/img/blog/lora-la-capa-encima-hero-en.webp": {
+    "width": 3200,
+    "height": 1800
   },
   "/img/blog/lora-la-capa-encima-hero.webp": {
     "width": 1600,
@@ -42,6 +78,38 @@
   "/img/downloads/cv-pdf-preview.webp": {
     "width": 1600,
     "height": 900
+  },
+  "/img/downloads/descargas-checklist-logo-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/downloads/descargas-checklist-logo-es.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/downloads/descargas-checklist-manual-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/downloads/descargas-checklist-manual-es.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/downloads/descargas-preferencias-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/downloads/descargas-preferencias-es.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/downloads/descargas-presentacion-en.webp": {
+    "width": 3200,
+    "height": 1800
+  },
+  "/img/downloads/descargas-presentacion-es.webp": {
+    "width": 3200,
+    "height": 1800
   },
   "/img/downloads/molly-yllom-plantilla-preferencias-portada.webp": {
     "width": 4001,

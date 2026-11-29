@@ -4,6 +4,7 @@ import { FC, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { QuoteBanner } from '@/components/QuoteBanner';
 import { ProtectedImage } from '@/components/ProtectedImage';
 import { TransitionLink } from '@/components/TransitionLink';
 import { InnerPage, PageHead, reveal, inner } from '@/components/InnerPage';
@@ -65,7 +66,7 @@ export const BlogPage: FC = () => {
                       alt={T(latest).title}
                       fill
                       priority
-                      sizes="(max-width: 767px) 100vw, 62vw"
+                      sizes="(max-width: 767px) 100vw, 55vw"
                       className="object-cover"
                     />
                   </div>
@@ -137,6 +138,7 @@ export const BlogPage: FC = () => {
           </>
         )}
       </InnerPage>
+      <QuoteBanner />
       <Footer />
     </div>
   );

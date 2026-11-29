@@ -4,6 +4,7 @@ import { FC, ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { QuoteBanner } from '@/components/QuoteBanner';
 import { ProtectedImage } from '@/components/ProtectedImage';
 import { TransitionLink } from '@/components/TransitionLink';
 import { InnerPage, PageHead, reveal, pad, inner } from '@/components/InnerPage';
@@ -31,7 +32,7 @@ export const DownloadsPage: FC = () => {
     const body = (
       <>
         <span className={d.preview}>
-          <ProtectedImage src={item.image} alt={title} fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" />
+          <ProtectedImage src={(lang === 'en' ? item.imageEn : undefined) ?? item.image} alt={title} fill sizes="(max-width: 767px) 100vw, 45vw" className="object-cover" />
         </span>
         <span className={d.caption}>
           <span className={d.num}>{pad(index + 1)}</span>
@@ -73,6 +74,7 @@ export const DownloadsPage: FC = () => {
           ))}
         </div>
       </InnerPage>
+      <QuoteBanner />
       <Footer />
     </div>
   );
