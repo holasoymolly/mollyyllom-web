@@ -199,6 +199,7 @@ export const translations = {
       subtitle: 'Plantillas y recursos gratuitos para mejorar tu proceso creativo.',
       downloadCta: 'Descargar',
       viewCta: 'Ver',
+      groups: ['Mi CV', 'Plantillas y checklists'],
       items: [
         'CV (PDF)',
         'CV completo en línea',
@@ -451,6 +452,7 @@ export const translations = {
       subtitle: 'Free templates and resources to improve your creative process.',
       downloadCta: 'Download',
       viewCta: 'View',
+      groups: ['My CV', 'Templates and checklists'],
       items: [
         'Resume (PDF)',
         'Full CV online',

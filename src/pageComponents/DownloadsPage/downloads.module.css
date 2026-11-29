@@ -1,0 +1,94 @@
+/* Descargas. The page head and labels come from components/InnerPage. */
+.wrap {
+  padding: clamp(24px, 3vw, 48px) var(--m) clamp(110px, 10vw, 170px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.group + .group {
+  margin-top: clamp(88px, 9vw, 140px);
+}
+.groupHead {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-bottom: clamp(24px, 2.6vw, 36px);
+}
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 5vw, 80px) clamp(20px, 2.4vw, 36px);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+}
+/* the document itself, large enough to read what it is */
+.preview {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink);
+}
+.preview > * {
+  transition: transform 1s var(--ease);
+}
+.card:hover .preview > * {
+  transform: scale(1.03);
+}
+.caption {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 18px;
+}
+.num {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+.title {
+  font-weight: 900;
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transition: color 0.3s;
+}
+.cta {
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+.cta span {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+.card:hover .title,
+.card:focus-visible .title {
+  color: var(--accentInk);
+}
+.card:hover .cta {
+  color: var(--accent);
+}
+.card:hover .cta span {
+  transform: translateY(2px);
+}
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .caption {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+  .cta {
+    grid-column: 2;
+  }
+}
