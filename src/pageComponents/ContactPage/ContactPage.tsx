@@ -1,193 +1,130 @@
 'use client';
 
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { QuoteBanner } from "@/components/QuoteBanner";
-import { FC } from "react";
-import { motion } from "framer-motion";
-import { DeviconPlainLinkedin } from '@/icons/DeviconPlainLinkedin';
-import { IcOutlineTiktok } from "@/icons/IcOutlineTiktok";
-import { RiInstagramLine } from "@/icons/RiInstagramLine";
-import { XIcon } from "@/icons/XIcon";
-import { useLanguage } from "@/context/LanguageContext";
-import { trackBookingCTAClicked, trackEmailCTAClicked, trackMentorshipCTAClicked, trackQuoteCTAClicked } from "@/lib/analytics";
-import { BOOKING_CALL_URL, MENTORSHIP_URL } from "@/lib/booking";
+import { FC, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { InnerPage, PageHead, reveal, pad, inner } from '@/components/InnerPage';
+import { useLanguage } from '@/context/LanguageContext';
+import { trackBookingCTAClicked, trackEmailCTAClicked, trackMentorshipCTAClicked, trackQuoteCTAClicked } from '@/lib/analytics';
+import { BOOKING_CALL_URL, MENTORSHIP_URL } from '@/lib/booking';
+import k from './contact.module.css';
+
+const EMAIL = 'hola@mollyyllom.com';
 
 const socials = [
-  { href: "https://www.instagram.com/holasoymolly", label: "Instagram", Icon: RiInstagramLine },
-  { href: "https://www.tiktok.com/@soymollyyllom", label: "TikTok", Icon: IcOutlineTiktok },
-  { href: "https://www.linkedin.com/in/mollyyllom", label: "LinkedIn", Icon: DeviconPlainLinkedin },
-  { href: "https://x.com/holasoymolly", label: "X", Icon: XIcon },
+  { href: 'https://www.linkedin.com/in/mollyyllom', label: 'LinkedIn' },
+  { href: 'https://www.instagram.com/holasoymolly', label: 'Instagram' },
+  { href: 'https://www.tiktok.com/@soymollyyllom', label: 'TikTok' },
+  { href: 'https://x.com/holasoymolly', label: 'X' },
 ];
 
 export const ContactPage: FC = () => {
   const { lang, t } = useLanguage();
+  const c = t.contact;
+  const [copied, setCopied] = useState(false);
+  const [now, setNow] = useState('');
+
+  useEffect(() => {
+    const tick = () =>
+      setNow(
+        new Date().toLocaleTimeString(lang === 'es' ? 'es-DO' : 'en-US', {
+          timeZone: 'America/Santo_Domingo',
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+      );
+    tick();
+    const id = setInterval(tick, 15000);
+    return () => clearInterval(id);
+  }, [lang]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* no clipboard (old browser, insecure context): the mailto link still works */
+    }
+  };
+
+  /*
+    The three doors. The quote is the quote form's only entry point on the
+    whole site (the hero and the closing banner send everyone here): never
+    remove it.
+  */
+  const ways = [
+    { label: c.callLabel, text: c.callDescription, cta: c.callButton, href: BOOKING_CALL_URL, track: () => trackBookingCTAClicked('contacto', lang) },
+    { label: c.quoteLabel, text: c.quoteDescription, cta: c.quoteButton, href: c.quoteUrl, track: () => trackQuoteCTAClicked('contacto', lang) },
+    {
+      label: c.mentorshipLabel,
+      text: c.mentorshipDescription,
+      cta: c.mentorshipButton,
+      href: MENTORSHIP_URL,
+      track: () => trackMentorshipCTAClicked('contacto', lang),
+    },
+  ];
 
   return (
     <div>
       <Header />
+      <InnerPage>
+        <PageHead kicker={c.label} title={c.title} promise={c.promise} />
 
-      {/* Hero */}
-      <section className="bg-indigo-950 text-stone-200 px-6 md:px-16 lg:px-24 pt-20 pb-24">
-        <motion.p
-          className="text-violet-300 label-mono mb-6"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          {t.contact.label}
-        </motion.p>
-        <motion.h1
-          className="text-[clamp(2.5rem,14vw,3.75rem)] sm:text-7xl md:text-8xl font-black leading-[0.9] tracking-tight"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          {t.contact.title}
-        </motion.h1>
-      </section>
-
-      {/* Contact content */}
-      <section className="bg-stone-200 px-6 md:px-16 lg:px-24 py-20 md:py-28">
-        <div className="max-w-3xl flex flex-col gap-14">
-
-          {/* Email */}
-          <motion.div
-            className="flex flex-col gap-2 border-b border-indigo-950/10 pb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <span className="text-violet-500 label-mono">
-              {t.contact.emailLabel}
-            </span>
-            <a
-              href="mailto:hola@mollyyllom.com"
-              onClick={() => trackEmailCTAClicked('contacto', lang)}
-              className="text-[clamp(1.375rem,7.5vw,1.875rem)] md:text-4xl lg:text-5xl font-black text-indigo-950 hover:text-violet-500 transition-colors duration-300 leading-none break-all"
-            >
-              hola@mollyyllom.com
-            </a>
-          </motion.div>
-
-          {/* Schedule a call */}
-          <motion.div
-            className="flex flex-col gap-2 border-b border-indigo-950/10 pb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.05, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <span className="text-violet-500 label-mono">
-              {t.contact.callLabel}
-            </span>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <p className="text-indigo-950/60 text-lg leading-snug max-w-sm">
-                {t.contact.callDescription}
-              </p>
-              <a
-                href={BOOKING_CALL_URL}
-                target="_blank"
-                rel="noreferrer noopener"
-                onClick={() => trackBookingCTAClicked('contacto', lang)}
-                className="shrink-0 bg-indigo-950 text-stone-200 font-bold px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-500 whitespace-nowrap"
-              >
-                {t.contact.callButton}
+        <section className={k.wrap}>
+          <motion.div className={k.email} {...reveal}>
+            <p className={inner.kicker}>{c.emailLabel}</p>
+            <div className={k.emailRow}>
+              <a href={`mailto:${EMAIL}`} onClick={() => trackEmailCTAClicked('contacto', lang)} className={k.address}>
+                {EMAIL}
               </a>
+              <button type="button" onClick={copy} className={`${k.copy} ${copied ? k.copied : ''}`} aria-live="polite">
+                {copied ? c.copied : c.copy}
+              </button>
             </div>
-          </motion.div>
-
-          {/* Paid mentorship: Payhip checkout first, the booking link comes with the purchase. */}
-          <motion.div
-            className="flex flex-col gap-2 border-b border-indigo-950/10 pb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.065, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <span className="text-violet-500 label-mono">
-              {t.contact.mentorshipLabel}
-            </span>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <p className="text-indigo-950/60 text-lg leading-snug max-w-sm">
-                {t.contact.mentorshipDescription}
-              </p>
-              <a
-                href={MENTORSHIP_URL}
-                target="_blank"
-                rel="noreferrer noopener"
-                onClick={() => trackMentorshipCTAClicked('contacto', lang)}
-                className="shrink-0 bg-indigo-950 text-stone-200 font-bold px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-500 whitespace-nowrap"
-              >
-                {t.contact.mentorshipButton}
-              </a>
-            </div>
-          </motion.div>
-
-          {/*
-            Project quote. The hero and the closing banner now send everyone to
-            this page, so this is the quote form's only door: one page serving
-            both readers, whoever hires a person and whoever commissions work.
-          */}
-          <motion.div
-            className="flex flex-col gap-2 border-b border-indigo-950/10 pb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <span className="text-violet-500 label-mono">
-              {t.contact.quoteLabel}
-            </span>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <p className="text-indigo-950/60 text-lg leading-snug max-w-sm">
-                {t.contact.quoteDescription}
-              </p>
-              <a
-                href={t.contact.quoteUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                onClick={() => trackQuoteCTAClicked('contacto', lang)}
-                className="shrink-0 bg-indigo-950 text-stone-200 font-bold px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-500 whitespace-nowrap"
-              >
-                {t.contact.quoteButton}
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Social */}
-          <motion.div
-            className="flex flex-col gap-6"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <span className="text-violet-500 label-mono">
-              {t.contact.socialsLabel}
-            </span>
-            <div className="flex flex-wrap gap-4">
-              {socials.map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 bg-indigo-950/5 hover:bg-indigo-950 hover:text-stone-200 text-indigo-950 font-semibold text-sm px-5 py-3 rounded-full transition-all duration-300 group"
-                >
-                  <Icon className="w-4 h-4" />
-                  {label}
-                </a>
+            <ul className={k.meta}>
+              {t.about.meta.map((m) => (
+                <li key={m}>{m}</li>
               ))}
-            </div>
+              <li>
+                <span className={inner.dot} aria-hidden />
+                {t.about.clock} · <b>{now}</b>
+              </li>
+            </ul>
           </motion.div>
 
-        </div>
-      </section>
+          <motion.p className={`${inner.kicker} ${k.waysHead}`} {...reveal}>
+            {c.waysLabel}
+          </motion.p>
+          <ol className={inner.rows}>
+            {ways.map((w, i) => (
+              <motion.li key={w.label} {...reveal}>
+                <a href={w.href} target="_blank" rel="noreferrer noopener" onClick={w.track} className={`${inner.row} ${k.way}`}>
+                  <span className={k.num}>{pad(i + 1)}</span>
+                  <span className={k.wayTitle}>{w.label}</span>
+                  <span className={k.wayText}>{w.text}</span>
+                  <span className={k.wayCta}>{w.cta}</span>
+                </a>
+              </motion.li>
+            ))}
+          </ol>
 
-      <QuoteBanner />
+          <motion.div className={k.social} {...reveal}>
+            <p className={inner.kicker}>{c.socialsLabel}</p>
+            <ul>
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                    <span aria-hidden>↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </section>
+      </InnerPage>
       <Footer />
     </div>
   );

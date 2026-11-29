@@ -67,7 +67,7 @@ Non-trivial changes ship as a sequence of small commits (one per logical phase),
 | `/proyectos/[slug]` · `/en/proyectos/[slug]` | `ProjectPage` | Data from `projectsBySlug` |
 | `/blog` · `/en/blog` | `BlogPage` | Listing from `activePosts`, newest first: the latest large with its `coverImage`, then topic filters and the rest as rows with their cover. Inner-page system, no `QuoteBanner` |
 | `/blog/[slug]` · `/en/blog/[slug]` | `PostPage` | Data from `postsBySlug`. A reading column on the stone ground with a progress bar; closes with "Sigue leyendo" (newer and older entry), no `QuoteBanner` |
-| `/contacto` · `/en/contacto` | `ContactPage` | |
+| `/contacto` · `/en/contacto` | `ContactPage` | Inner-page system: the email large with a copy button and Santo Domingo's time, then call, quote and mentorship as rows (the quote row is the quote form's only door), socials as text links. No `QuoteBanner` |
 | `/descargas` · `/en/descargas` | `DownloadsPage` | |
 | `/empresas` · `/en/empresas` | `BusinessPage` | The page for companies commissioning brand + website work. Cold outreach and the email signature point here. No availability block, no resume. Not in the nav |
 | `/talleres` · `/en/talleres` | `WaitlistPage` | Workshops waitlist (Kit form `10170146`). Until the January 2027 reveal it must not mention AI. Kit redirects back with `?lista=ok` (signed up) and `?lista=confirmada` (confirmed by email), which switch the page to its thank-you states. Not in the nav |

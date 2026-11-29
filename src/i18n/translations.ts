@@ -188,6 +188,10 @@ export const translations = {
       quoteButton: 'Cotizar →',
       quoteUrl: 'https://forms.gle/KjbtdoYvXz4PL1Ek6',
       socialsLabel: 'Redes sociales',
+      promise: 'Escríbeme, agenda una llamada o cuéntame tu proyecto.',
+      copy: 'Copiar',
+      copied: 'Copiado',
+      waysLabel: 'Otras formas',
     },
     downloads: {
       label: 'Recursos gratuitos',
@@ -436,6 +440,10 @@ export const translations = {
       quoteButton: 'Request a quote →',
       quoteUrl: 'https://forms.gle/ZmTZ9CE8hsnpgoUz5',
       socialsLabel: 'Social media',
+      promise: 'Write to me, book a call or tell me about your project.',
+      copy: 'Copy',
+      copied: 'Copied',
+      waysLabel: 'Other ways',
     },
     downloads: {
       label: 'Free resources',

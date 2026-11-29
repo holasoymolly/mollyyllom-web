@@ -1,0 +1,174 @@
+/* Contacto. Layout, rows and buttons come from components/InnerPage. */
+.wrap {
+  padding: clamp(24px, 3vw, 48px) var(--m) clamp(110px, 10vw, 170px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.email {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(28px, 3vw, 44px);
+}
+.emailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 16px;
+}
+.address {
+  font-weight: 900;
+  font-size: clamp(30px, 6.4vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+.address:hover {
+  color: var(--accent);
+}
+.copy {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 18px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.copy:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.copied,
+.copied:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(24px, 3.6vw, 56px);
+  margin-top: clamp(24px, 2.6vw, 36px);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.meta b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.waysHead {
+  margin: clamp(88px, 9vw, 140px) 0 clamp(20px, 2vw, 28px);
+}
+.way {
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.2fr) 230px;
+  align-items: center;
+}
+.num {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+.wayTitle {
+  font-weight: 900;
+  font-size: clamp(24px, 2.6vw, 40px);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  transition: color 0.3s;
+}
+.wayText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 44ch;
+}
+.wayCta {
+  justify-self: end;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  transition: background 0.3s;
+}
+.way:hover .wayTitle,
+.way:focus-visible .wayTitle {
+  color: var(--accentInk);
+}
+.way:hover .wayCta,
+.way:focus-visible .wayCta {
+  background: var(--accent);
+}
+
+.social {
+  margin-top: clamp(88px, 9vw, 140px);
+}
+.social ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(28px, 4vw, 64px);
+  margin-top: 18px;
+}
+.social a {
+  display: inline-flex;
+  gap: 8px;
+  font-weight: 900;
+  font-size: clamp(26px, 3vw, 46px);
+  letter-spacing: -0.03em;
+  transition: color 0.3s;
+}
+.social a span {
+  font-weight: 400;
+  font-size: 0.55em;
+  color: var(--accent);
+  transition: transform 0.35s var(--ease);
+}
+.social a:hover {
+  color: var(--accentInk);
+}
+.social a:hover span {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 1023px) {
+  .way {
+    grid-template-columns: 36px minmax(0, 1fr) 230px;
+  }
+  .wayText {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .wayCta {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+}
+@media (max-width: 767px) {
+  .way {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+  .wayText {
+    grid-column: 2;
+    grid-row: auto;
+  }
+  .wayCta {
+    grid-column: 2;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
