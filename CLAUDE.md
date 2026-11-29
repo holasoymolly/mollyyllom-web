@@ -62,7 +62,7 @@ Non-trivial changes ship as a sequence of small commits (one per logical phase),
 | Route | Page Component | Notes |
 |-------|---------------|-------|
 | `/` · `/en` | `HomePage` | Grid via `PortfolioGrid`, capped at `HOME_GRID_LIMIT` (15). `Availability` sits directly under the hero |
-| `/conoceme` · `/en/conoceme` | `ConocemePage` | Inner-page system (`components/InnerPage`): head on the page colour, six chapters with sticky index. Copy in `t.about`; the path and clients link to their cases. Two photos only (Molly is the designer, not the subject): `molly-conoceme-portada` (2023, shown whole, never cropped) and `molly-conoceme-cierre` (2025) |
+| `/conoceme` · `/en/conoceme` | `ConocemePage` | Inner-page system (`components/InnerPage`): head on the page colour, six chapters with sticky index. Copy in `t.about`; the path and clients link to their cases. Two photos only (Molly is the designer, not the subject): `molly-conoceme-portada-2025` (SEV_1589 cut 16:9 from the original, a 4:5 window on phones; face and glasses never cut) and `molly-conoceme-cierre-garabatos` (SEV_1589_POST, her doodles over the photo, shown whole). Molly's originals live in `~/Documents/Molly ylloM/Assets/Fotos/2025` and are never edited |
 | `/proyectos` · `/en/proyectos` | `ProjectsPage` | Grid via `PortfolioGrid`, uncapped |
 | `/proyectos/[slug]` · `/en/proyectos/[slug]` | `ProjectPage` | Data from `projectsBySlug` |
 | `/blog` · `/en/blog` | `BlogPage` | Listing from `activePosts`, newest first: the latest large with its `coverImage`, then topic filters and the rest as rows with their cover. Inner-page system, no `QuoteBanner` |

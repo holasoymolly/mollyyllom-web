@@ -1,8 +1,8 @@
 /* Conóceme blocks. Layout, rows and buttons come from components/InnerPage. */
 .cover {
-  aspect-ratio: 2880 / 1921; /* the whole photograph: nothing of her cut */
+  aspect-ratio: 2880 / 1620; /* SEV_1589 (2025) cut 16:9 from the original: head to mid torso, face and glasses whole */
   position: relative;
-  background: #5b4f57;
+  background: #b9b7b6;
 }
 
 .bio p {
@@ -219,7 +219,7 @@
 /* The photo starts level with the top of "Trabajemos" and shows whole. */
 .availPhoto {
   position: relative;
-  aspect-ratio: 1600 / 2399;
+  aspect-ratio: 1080 / 1350;
   margin-top: clamp(5px, 0.65vw, 11px);
   overflow: hidden;
   background: #cfcfcf;
@@ -256,6 +256,13 @@
 }
 
 @media (max-width: 767px) {
+  /* On phones the same file, closer: a 4:5 window on her, a touch right so the glasses keep their air. */
+  .cover {
+    aspect-ratio: 4 / 5;
+  }
+  .cover img {
+    object-position: 56% 50%;
+  }
   .stats {
     grid-template-columns: 1fr;
     gap: 0;

@@ -137,7 +137,7 @@ export const ConocemePage: FC<{ covers: Covers }> = ({ covers }) => {
           media={
             <div className={c.cover}>
               <ProtectedImage
-                src="/img/molly/molly-conoceme-portada.webp"
+                src="/img/molly/molly-conoceme-portada-2025.webp"
                 alt={a.photoAlt}
                 fill
                 priority
@@ -235,7 +235,7 @@ export const ConocemePage: FC<{ covers: Covers }> = ({ covers }) => {
             <motion.div className={`${c.avail} ${inner.block}`} {...reveal}>
               <div className={c.availPhoto}>
                 <ProtectedImage
-                  src="/img/molly/molly-conoceme-cierre.webp"
+                  src="/img/molly/molly-conoceme-cierre-garabatos.webp"
                   alt={a.closingPhotoAlt}
                   fill
                   sizes="(max-width: 767px) 100vw, 34vw"
