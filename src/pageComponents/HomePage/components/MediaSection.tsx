@@ -22,7 +22,7 @@ export const MediaSection = () => {
       {/* Photo — left half */}
       <figure className="w-full md:w-1/2 h-56 md:h-auto overflow-hidden shrink-0">
         <ProtectedImage
-          src="/img/molly/molly1.webp"
+          src="/img/molly/molly-home-2025.webp"
           alt="Molly Yllom"
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
