@@ -35,8 +35,8 @@ export async function generateMetadata(props: {
       title: `${post.titleEn} | MOLLY YLLOM`,
       description,
       url: `/en/blog/${post.slug}`,
-      ...(post.coverImage
-        ? { images: [{ url: post.coverImage, alt: `${post.titleEn} | MOLLY YLLOM` }] }
+      ...((post.coverImageEn ?? post.coverImage)
+        ? { images: [{ url: (post.coverImageEn ?? post.coverImage)!, alt: `${post.titleEn} | MOLLY YLLOM` }] }
         : {}),
       locale: "en_US",
       alternateLocale: "es_ES",

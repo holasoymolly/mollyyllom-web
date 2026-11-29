@@ -38,6 +38,8 @@ export interface Post {
   linkedinUrl?: string;
   /** Optional OG image. Without one the entry falls back to the site default. */
   coverImage?: string;
+  /** The same cover with its headline written in English (`<slug>-hero-en.webp`). Read through `postCover()`. */
+  coverImageEn?: string;
 }
 
 /**
@@ -55,6 +57,7 @@ export interface Post {
 const disenarNoEsCrearDesdeCero: Post = {
   slug: 'a-veces-disenar-es-escuchar',
   coverImage: '/img/blog/a-veces-disenar-es-escuchar-hero.webp',
+  coverImageEn: '/img/blog/a-veces-disenar-es-escuchar-hero-en.webp',
   date: '2025-07-14',
   topic: 'Oficio',
   topicEn: 'Craft',
@@ -91,6 +94,7 @@ const disenarNoEsCrearDesdeCero: Post = {
 const loQueNoSeVeEnUnaFoto: Post = {
   slug: 'la-parte-invisible-del-trabajo',
   coverImage: '/img/blog/la-parte-invisible-del-trabajo-hero.webp',
+  coverImageEn: '/img/blog/la-parte-invisible-del-trabajo-hero-en.webp',
   date: '2025-08-08',
   topic: 'Proceso',
   topicEn: 'Process',
@@ -125,6 +129,7 @@ const loQueNoSeVeEnUnaFoto: Post = {
 const cuandoDigoQueHagoNfts: Post = {
   slug: 'la-conversacion-sobre-nfts',
   coverImage: '/img/blog/la-conversacion-sobre-nfts-hero.webp',
+  coverImageEn: '/img/blog/la-conversacion-sobre-nfts-hero-en.webp',
   date: '2026-07-08',
   topic: 'Arte digital',
   topicEn: 'Digital art',
@@ -172,6 +177,7 @@ const cuandoDigoQueHagoNfts: Post = {
 const elTiempoYLaEnergia: Post = {
   slug: 'el-tiempo-no-es-la-variable-es-la-energia',
   coverImage: '/img/blog/el-tiempo-no-es-la-variable-es-la-energia-hero.webp',
+  coverImageEn: '/img/blog/el-tiempo-no-es-la-variable-es-la-energia-hero-en.webp',
   date: '2026-07-22',
   topic: 'Trabajo',
   topicEn: 'Work',
@@ -223,6 +229,7 @@ const elTiempoYLaEnergia: Post = {
 const desdeElCaribeParaElMundo: Post = {
   slug: 'desde-el-caribe-para-el-mundo',
   coverImage: '/img/blog/desde-el-caribe-para-el-mundo-hero.webp',
+  coverImageEn: '/img/blog/desde-el-caribe-para-el-mundo-hero-en.webp',
   date: '2026-09-07',
   topic: 'Remoto',
   topicEn: 'Remote',
@@ -252,6 +259,7 @@ const desdeElCaribeParaElMundo: Post = {
 const laConsistenciaNoEsSexy: Post = {
   slug: 'la-disciplina-invisible',
   coverImage: '/img/blog/la-disciplina-invisible-hero.webp',
+  coverImageEn: '/img/blog/la-disciplina-invisible-hero-en.webp',
   date: '2026-07-02',
   topic: 'Oficio',
   topicEn: 'Craft',
@@ -299,6 +307,7 @@ const laConsistenciaNoEsSexy: Post = {
 const iaParaHacernosMasCapaces: Post = {
   slug: 'ia-para-hacernos-mas-capaces',
   coverImage: '/img/blog/ia-para-hacernos-mas-capaces-hero.webp',
+  coverImageEn: '/img/blog/ia-para-hacernos-mas-capaces-hero-en.webp',
   date: '2026-06-26',
   topic: 'IA',
   topicEn: 'AI',
@@ -385,6 +394,7 @@ const casaDeHerrero: Post = {
   excerpt: `Me dedico a ayudar a marcas a decir con claridad quiénes son. Un día abrí mi propio perfil y me di cuenta de que llevaba años haciendo lo contrario conmigo misma.`,
   excerptEn: `I help brands say clearly who they are. One day I opened my own profile and realized I'd spent years doing the exact opposite with myself.`,
   coverImage: '/img/blog/casa-de-herrero-hero.webp',
+  coverImageEn: '/img/blog/casa-de-herrero-hero-en.webp',
   paragraphs: [
     `Hay un refrán que me estaba acechando y yo me hacía la loca: "En casa de herrero, cuchillo de palo."`,
     `Me dedico a esto. A ayudar a marcas a decir con claridad quiénes son. Reestructuro identidades, ordeno mensajes, decido qué va primero, qué va después y qué sobra. Cuando un cliente llega perdido entre mil cosas que quiere comunicar, mi trabajo es sentarme con ese enredo y salir con algo que se entienda rápido y que conecte. Es lo que hago, y se puede decir que lo hago bien.`,
@@ -448,6 +458,7 @@ const loraLaCapaEncima: Post = {
   excerpt: `Un amigo me dijo que yo era "dura" en LoRA. Me lo leí completo y lo entendí más rápido de lo que pensaba, porque desde el diseño se parece muchísimo a un brand book.`,
   excerptEn: `A friend told me I was "a beast" at LoRA. I read the whole thing and got it faster than I expected, because from the design side it looks a lot like a brand book.`,
   coverImage: '/img/blog/lora-la-capa-encima-hero.webp',
+  coverImageEn: '/img/blog/lora-la-capa-encima-hero-en.webp',
   paragraphs: [
     `Un amigo me mandó un artículo de IBM sobre LoRA y me dijo que yo era "dura" en eso. Me dio risa, porque pensé "¿Qué es eso? Si no sé ni qué es, dura, dura... No me puedo considerar dura en eso"... Pero me puse a leerlo completo y, para mi sorpresa, lo entendí más rápido de lo que pensaba. Y creo que fue porque es algo que estoy viviendo ahora mismo con una campaña.`,
     `Así que te lo voy a explicar como lo entiendo yo, desde el diseño, sin tanta matemática. Tal vez tú también eres "durx" en eso y no lo sabes.`,
@@ -535,4 +546,9 @@ export function readingMinutes(paragraphs: string[]): number {
   // Count a link's text, not its URL.
   const words = paragraphs.join(' ').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+/** The cover in the reader's language: the English one on /en when it exists. */
+export function postCover(post: Post, lang: Language): string | undefined {
+  return (lang === 'en' ? post.coverImageEn : undefined) ?? post.coverImage;
 }

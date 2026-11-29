@@ -8,7 +8,7 @@ import { ProtectedImage } from '@/components/ProtectedImage';
 import { TransitionLink } from '@/components/TransitionLink';
 import { InnerPage, reveal, inner } from '@/components/InnerPage';
 import { useLanguage } from '@/context/LanguageContext';
-import { activePosts, formatPostDate, postsBySlug, readingMinutes, type Post } from '@/posts';
+import { activePosts, formatPostDate, postCover, postsBySlug, readingMinutes, type Post } from '@/posts';
 import { trackArticleViewed } from '@/lib/analytics';
 import { shortDate } from '@/pageComponents/BlogPage/BlogPage';
 import b from '@/pageComponents/BlogPage/blog.module.css';
@@ -146,9 +146,9 @@ export const PostPage: FC<PostPageProps> = ({ slug }) => {
                     <span className={b.postText}>
                       <span className={b.postTitle}>{lang === 'en' ? p.titleEn : p.title}</span>
                     </span>
-                    {p.coverImage && (
+                    {postCover(p, lang) && (
                       <span className={b.thumb} aria-hidden>
-                        <ProtectedImage src={p.coverImage} alt="" fill sizes="230px" className="object-cover" />
+                        <ProtectedImage src={postCover(p, lang)!} alt="" fill sizes="230px" className="object-cover" />
                       </span>
                     )}
                     <span className={inner.arrow} aria-hidden>

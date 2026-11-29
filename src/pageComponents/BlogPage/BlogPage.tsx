@@ -8,7 +8,7 @@ import { ProtectedImage } from '@/components/ProtectedImage';
 import { TransitionLink } from '@/components/TransitionLink';
 import { InnerPage, PageHead, reveal, inner } from '@/components/InnerPage';
 import { useLanguage } from '@/context/LanguageContext';
-import { activePosts, formatPostDate, readingMinutes, type Post } from '@/posts';
+import { activePosts, formatPostDate, postCover, readingMinutes, type Post } from '@/posts';
 import b from './blog.module.css';
 
 export const shortDate = (date: string, lang: 'es' | 'en') =>
@@ -50,36 +50,38 @@ export const BlogPage: FC = () => {
           <p className={b.list}>{t.blog.empty}</p>
         ) : (
           <>
-            <motion.div {...reveal}>
+            {/* The latest entry: on the same grid as the head (image under the title, text under
+                the intro). Its cover already carries the title, so the title is not repeated beside it. */}
+            <motion.section className={b.featWrap} {...reveal}>
+              <p className={`${inner.kicker} ${b.featHead}`}>
+                {t.blog.latest}
+                {T(latest).topic && ` · ${T(latest).topic}`}
+              </p>
               <TransitionLink href={`/blog/${latest.slug}`} className={b.feat}>
-                {latest.coverImage && (
+                {postCover(latest, lang) && (
                   <div className={b.featImg}>
                     <ProtectedImage
-                      src={latest.coverImage}
-                      alt=""
+                      src={postCover(latest, lang)!}
+                      alt={T(latest).title}
                       fill
                       priority
-                      sizes="(max-width: 767px) 100vw, 58vw"
+                      sizes="(max-width: 767px) 100vw, 62vw"
                       className="object-cover"
                     />
                   </div>
                 )}
                 <div className={b.featText}>
-                  <span className={inner.kicker}>
-                    {t.blog.latest}
-                    {T(latest).topic && ` · ${T(latest).topic}`}
-                  </span>
-                  <h2 className={b.featTitle}>{T(latest).title}</h2>
+                  <h2 className={postCover(latest, lang) ? 'sr-only' : b.featTitle}>{T(latest).title}</h2>
                   <p className={b.featExcerpt}>{T(latest).excerpt}</p>
                   <span className={b.meta}>
                     {formatPostDate(latest.date, lang)} · {T(latest).minutes} {t.blog.readingTime}
                   </span>
-                  <span className={`${inner.btn} ${inner.btnSolid} ${b.readBtn}`}>
+                  <span className={b.readLink}>
                     {t.blog.readCta} <span aria-hidden>→</span>
                   </span>
                 </div>
               </TransitionLink>
-            </motion.div>
+            </motion.section>
 
             {rest.length > 0 && (
               <section className={b.list}>
@@ -120,9 +122,9 @@ export const BlogPage: FC = () => {
                             <span className={b.postTitle}>{x.title}</span>
                             <span className={b.postExcerpt}>{x.excerpt}</span>
                           </span>
-                          {p.coverImage && (
+                          {postCover(p, lang) && (
                             <span className={b.thumb} aria-hidden>
-                              <ProtectedImage src={p.coverImage} alt="" fill sizes="230px" className="object-cover" />
+                              <ProtectedImage src={postCover(p, lang)!} alt="" fill sizes="230px" className="object-cover" />
                             </span>
                           )}
                         </TransitionLink>
