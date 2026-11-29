@@ -4,6 +4,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FC } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { InnerPage, PageHead, pad } from "@/components/InnerPage";
+import p from "./privacy.module.css";
 
 /**
  * Privacy notice. Written by hand in each language (not translated), in plain
@@ -115,29 +117,24 @@ export const PrivacyPage: FC = () => {
     <div>
       <Header />
 
-      <section className="bg-indigo-950 text-stone-200 px-6 md:px-16 lg:px-24 pt-20 pb-20">
-        <p className="text-violet-300 label-mono mb-6">{c.label}</p>
-        <h1 className="text-[clamp(2.25rem,10vw,3.5rem)] sm:text-6xl md:text-7xl font-black leading-[0.95] tracking-tight max-w-4xl">
-          {c.title}
-        </h1>
-      </section>
-
-      <section className="bg-stone-200 px-6 md:px-16 lg:px-24 py-16 md:py-24">
-        <div className="max-w-2xl flex flex-col gap-10">
-          <div className="flex flex-col gap-3">
-            <p className="text-indigo-950/50 text-sm">{c.updated}</p>
-            <p className="text-indigo-950 text-lg md:text-xl leading-relaxed">{c.intro}</p>
-          </div>
-          {c.sections.map((s) => (
-            <div key={s.title} className="flex flex-col gap-3">
-              <h2 className="text-violet-500 text-xl md:text-2xl font-black tracking-tight">{s.title}</h2>
-              {s.body.map((p) => (
-                <p key={p} className="text-indigo-950/70 text-lg leading-relaxed">{p}</p>
+      <InnerPage>
+        <PageHead kicker={c.label} title={c.title} />
+        <section className={p.wrap}>
+          <p className={p.updated}>{c.updated}</p>
+          <p className={p.intro}>{c.intro}</p>
+          {c.sections.map((s, i) => (
+            <div key={s.title} className={p.section}>
+              <h2>
+                <span className={p.num}>{pad(i + 1)}</span>
+                {s.title}
+              </h2>
+              {s.body.map((para) => (
+                <p key={para}>{para}</p>
               ))}
             </div>
           ))}
-        </div>
-      </section>
+        </section>
+      </InnerPage>
 
       <Footer />
     </div>

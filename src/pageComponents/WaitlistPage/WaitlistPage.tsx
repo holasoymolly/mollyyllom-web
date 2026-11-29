@@ -7,8 +7,8 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackWaitlistSignupSubmitted } from "@/lib/analytics";
 import { KIT_WAITLIST_FORM_ID, kitFormAction } from "@/lib/kit";
-
-const ease = [0.25, 0.1, 0.25, 1] as const;
+import { InnerPage, PageHead, reveal, inner } from "@/components/InnerPage";
+import v from "./waitlist.module.css";
 
 export const WaitlistPage: FC = () => {
   const { lang, t } = useLanguage();
@@ -29,47 +29,18 @@ export const WaitlistPage: FC = () => {
     <div>
       <Header />
 
-      <section className="bg-indigo-950 text-stone-200 px-6 md:px-16 lg:px-24 pt-20 pb-24">
-        <motion.p
-          className="text-violet-300 label-mono mb-6"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-        >
-          {w.label}
-        </motion.p>
-        <motion.h1
-          className="text-[clamp(2.5rem,12vw,3.75rem)] sm:text-7xl md:text-8xl font-black leading-[0.9] tracking-tight max-w-5xl"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease }}
-        >
-          {w.title}
-        </motion.h1>
-      </section>
-
-      <section className="bg-stone-200 px-6 md:px-16 lg:px-24 py-20 md:py-28">
-        <motion.div
-          className="max-w-2xl flex flex-col gap-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease }}
-        >
+      <InnerPage>
+        <PageHead kicker={w.label} title={w.title} />
+        <motion.section className={v.wrap} {...reveal}>
           {status !== 'form' ? (
-            <div className="flex flex-col gap-4">
-              <h2 className="text-violet-500 text-3xl md:text-4xl font-black tracking-tight">
-                {status === 'confirmed' ? w.confirmedTitle : w.thanksTitle}
-              </h2>
-              <p className="text-indigo-950/70 text-lg leading-relaxed">
-                {status === 'confirmed' ? w.confirmedBody : w.thanksBody}
-              </p>
+            <div className={v.done}>
+              <h2>{status === 'confirmed' ? w.confirmedTitle : w.thanksTitle}</h2>
+              <p>{status === 'confirmed' ? w.confirmedBody : w.thanksBody}</p>
             </div>
           ) : (
             <>
-              <div className="flex flex-col gap-4">
-                <p className="text-indigo-950 text-xl md:text-2xl font-semibold leading-snug">{w.intro}</p>
-                <p className="text-indigo-950/70 text-lg leading-relaxed">{w.body}</p>
-              </div>
+              <p className={v.intro}>{w.intro}</p>
+              <p className={v.body}>{w.body}</p>
 
               <form
                 action={ready ? kitFormAction(KIT_WAITLIST_FORM_ID) : undefined}
@@ -81,9 +52,11 @@ export const WaitlistPage: FC = () => {
                   }
                   trackWaitlistSignupSubmitted('talleres', lang);
                 }}
-                className="flex flex-col sm:flex-row gap-3"
+                className={v.form}
               >
-                <label htmlFor="waitlist-email" className="sr-only">{w.emailLabel}</label>
+                <label htmlFor="waitlist-email" className="sr-only">
+                  {w.emailLabel}
+                </label>
                 <input
                   id="waitlist-email"
                   type="email"
@@ -92,22 +65,18 @@ export const WaitlistPage: FC = () => {
                   autoComplete="email"
                   placeholder={w.emailPlaceholder}
                   disabled={!ready}
-                  className="flex-1 min-w-0 bg-white border border-indigo-950/15 rounded-full px-6 py-4 text-indigo-950 placeholder:text-indigo-950/40 focus:outline-none focus:border-violet-500 disabled:opacity-60"
+                  className={v.input}
                 />
-                <button
-                  type="submit"
-                  disabled={!ready}
-                  className="bg-violet-500 text-stone-200 font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:bg-violet-400 disabled:opacity-60 disabled:hover:bg-violet-500 whitespace-nowrap"
-                >
+                <button type="submit" disabled={!ready} className={`${inner.btn} ${inner.btnSolid} ${v.button}`}>
                   {ready ? w.button : w.soon}
                 </button>
               </form>
 
-              <p className="text-indigo-950/50 text-sm">{w.fineprint}</p>
+              <p className={v.fine}>{w.fineprint}</p>
             </>
           )}
-        </motion.div>
-      </section>
+        </motion.section>
+      </InnerPage>
 
       <Footer />
     </div>
