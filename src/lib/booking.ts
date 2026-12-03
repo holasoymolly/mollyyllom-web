@@ -5,7 +5,7 @@
  *
  * - BOOKING_CALL_URL: the free 30-min call ("Llamada de 30 min con Molly Yllom").
  * - MENTORSHIP_URL: the Payhip checkout for "Mentoría x Molly ylloM · 1 h"
- *   (USD 100; coupon ALUMNOS25 for workshop students). The buyer receives a
+ *   (USD 100; coupon MENTOLLY for workshop students). The buyer receives a
  *   PDF with the private 1-h booking schedule, which is never linked from here.
  */
 export const BOOKING_CALL_URL =

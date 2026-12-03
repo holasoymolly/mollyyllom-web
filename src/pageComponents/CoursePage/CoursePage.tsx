@@ -18,14 +18,15 @@ import {
   RiCompass3Line,
   RiFileTextLine,
   RiFlagLine,
+  RiGiftLine,
   RiGlobalLine,
   RiImageLine,
+  RiInstagramLine,
   RiMagicLine,
   RiMailLine,
   RiMegaphoneLine,
   RiPenNibLine,
   RiScales3Line,
-  RiShieldCheckLine,
   RiTimeLine,
   RiVideoLine,
   RiWhatsappLine,
@@ -37,17 +38,20 @@ import {
   COURSE_NAME,
   COURSE_SUBTITLE,
   COURSE_SUBTITLE_EN,
-  LAUNCH_PRICE_ENDS_AT,
-  LIST_COUPON_ENDS_AT,
-  LIST_COUPON_PRICE_USD,
+  COURSE_OPENS_AT,
+  FOUNDER_BONUS_AT,
   MENTORSHIP_PRICE_USD,
   MENTORSHIP_STUDENT_PRICE_USD,
   PAYHIP_COURSE_URL,
+  PRESALE_ENDS_AT,
+  PRICE_LAUNCH_USD,
   PRICE_REGULAR_USD,
   SalePhase,
   approxDop,
+  formatDay,
   formatDeadline,
   priceForPhase,
+  whatsappUrl,
 } from "./pricing";
 import { useSalePhase } from "./useSalePhase";
 import { EN, FAQ_ES, FEED_GRID, FOR_YOU, HOW, INCLUDES, MODULES, NOT_FOR_YOU, PATH, SHOWCASE, ShowcaseItem, TOTAL_MINUTES } from "./copy";
@@ -133,32 +137,44 @@ const Stats: FC<{ items: { value: string; label: string }[] }> = ({ items }) => 
 
 type PriceCopy = {
   label: string;
+  launchLabel: string;
   regularLabel: string;
   now: string;
   bullets: string[];
-  openWindow: (deadline: string) => string;
-  untilDeadline: (deadline: string) => string;
+  /** Line under the price: until when it lasts and what comes next. */
+  window: (phase: SalePhase, lang: Language) => string | null;
   beforeTitle: string;
   beforeNote: string;
-  beforeCoupon: ReactNode;
-  listCoupon: (deadline: string) => string;
+  liveButton: string;
+  /** Box under the buttons: opening date, plus the founder bonus while it applies. */
+  note: (phase: SalePhase, lang: Language) => string | null;
   buy: (price: number) => string;
   soon: string;
-  guarantee: string;
+  /** Pay from the Dominican Republic by bank transfer, through WhatsApp. Spanish page only. */
+  rd?: {
+    button: string;
+    message: (price: number) => string;
+    note: string;
+    noWhatsapp: string;
+  };
+  gift: string;
   timezoneNote: string;
   approx?: (price: number) => string;
 };
 
 const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }> = ({ copy, phase, lang }) => {
   const ready = PAYHIP_COURSE_URL !== '';
-  const price = priceForPhase(phase ?? 'before');
-  const launchDeadline = formatDeadline(LAUNCH_PRICE_ENDS_AT, lang);
-  const selling = phase === 'list' || phase === 'launch' || phase === 'regular';
+  const p = phase ?? 'before';
+  const price = priceForPhase(p);
+  const selling = phase === 'presale' || phase === 'launch' || phase === 'regular';
+  const windowLine = phase ? copy.window(p, lang) : null;
+  const note = phase ? copy.note(p, lang) : null;
+  const rdUrl = copy.rd ? whatsappUrl(copy.rd.message(price)) : '';
 
   return (
     <div className="bg-indigo-950 text-stone-200 rounded-3xl p-8 md:p-12 max-w-3xl mx-auto text-left shadow-[0_30px_80px_-30px_rgba(30,27,75,0.6)]">
       <div className="flex items-center justify-between gap-4 mb-4">
-        <span className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase">{phase === 'regular' ? copy.regularLabel : copy.label}</span>
+        <span className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase">{phase === 'regular' ? copy.regularLabel : phase === 'launch' ? copy.launchLabel : copy.label}</span>
         {selling && (
           <span className="text-[10px] font-bold tracking-[0.2em] uppercase bg-violet-500 text-stone-200 px-3 py-1 rounded-full">
             {copy.now}
@@ -170,11 +186,7 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
         <span className="text-6xl md:text-7xl font-black tracking-tight leading-none">{formatUsd(price)}</span>
         {copy.approx && <span className="font-mono text-xs text-slate-400">{copy.approx(price)}</span>}
       </div>
-      {phase !== 'regular' && (
-        <p className="text-slate-300 text-base">
-          {phase === 'before' || phase === null ? copy.openWindow(launchDeadline) : copy.untilDeadline(launchDeadline)}
-        </p>
-      )}
+      {windowLine && <p className="text-slate-300 text-base">{windowLine}</p>}
       <div className="mb-8" />
 
       <ul className="flex flex-col gap-3 mb-10">
@@ -189,47 +201,70 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
       {/* Reserved height so nothing jumps when the phase resolves on mount. */}
       <div className="min-h-[4rem] flex flex-col gap-4">
         {phase === 'before' && (
-          <div className="flex flex-col gap-1">
-            <p className="text-3xl md:text-4xl font-black tracking-tight">{copy.beforeTitle}</p>
-            <p className="text-slate-400 text-base">{copy.beforeNote}</p>
-          </div>
-        )}
-        {selling &&
-          (ready ? (
+          <>
+            <div className="flex flex-col gap-1">
+              <p className="text-3xl md:text-4xl font-black tracking-tight">{copy.beforeTitle}</p>
+              <p className="text-slate-400 text-base">{copy.beforeNote}</p>
+            </div>
             <a
-              href={PAYHIP_COURSE_URL}
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer noopener"
-              onClick={() => trackCoursePurchaseClicked(COURSE_SLUG, price, lang)}
-              className="text-center sm:self-start bg-violet-500 text-stone-200 font-bold text-lg px-10 py-5 rounded-full transition-colors duration-300 hover:bg-violet-400"
+              className="inline-flex items-center justify-center gap-2 sm:self-start bg-violet-500 text-stone-200 font-bold text-lg px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-400"
             >
-              {copy.buy(price)}
+              <RiInstagramLine size={22} aria-hidden />
+              {copy.liveButton}
             </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="sm:self-start bg-violet-500 text-stone-200 font-bold text-lg px-10 py-5 rounded-full opacity-60 cursor-not-allowed"
-            >
-              {copy.soon}
-            </button>
-          ))}
+          </>
+        )}
+        {selling && (
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            {ready ? (
+              <a
+                href={PAYHIP_COURSE_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={() => trackCoursePurchaseClicked(COURSE_SLUG, price, lang)}
+                className="text-center bg-violet-500 text-stone-200 font-bold text-lg px-10 py-5 rounded-full transition-colors duration-300 hover:bg-violet-400"
+              >
+                {copy.buy(price)}
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="bg-violet-500 text-stone-200 font-bold text-lg px-10 py-5 rounded-full opacity-60 cursor-not-allowed"
+              >
+                {copy.soon}
+              </button>
+            )}
+            {copy.rd && rdUrl && (
+              <a
+                href={rdUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center justify-center gap-2 border border-stone-200/30 text-stone-200 font-bold text-lg px-8 py-5 rounded-full transition-colors duration-300 hover:border-violet-400 hover:text-violet-400"
+              >
+                <RiWhatsappLine size={22} aria-hidden />
+                {copy.rd.button}
+              </a>
+            )}
+          </div>
+        )}
+        {selling && copy.rd && (
+          <p className="text-slate-400 text-sm leading-relaxed max-w-xl">{rdUrl ? copy.rd.note : copy.rd.noWhatsapp}</p>
+        )}
       </div>
 
-      {phase === 'list' && (
+      {note && (
         <p className="mt-6 bg-violet-500/15 border border-violet-400/40 rounded-2xl px-5 py-4 text-stone-200 font-semibold leading-snug">
-          {copy.listCoupon(formatDeadline(LIST_COUPON_ENDS_AT, lang))}
-        </p>
-      )}
-      {phase === 'before' && (
-        <p className="mt-6 bg-violet-500/15 border border-violet-400/40 rounded-2xl px-5 py-4 text-stone-200 leading-snug">
-          {copy.beforeCoupon}
+          {note}
         </p>
       )}
 
       <p className="mt-8 pt-6 border-t border-stone-200/10 flex items-center gap-3 text-slate-300">
-        <RiShieldCheckLine className="text-violet-400 shrink-0" size={22} aria-hidden />
-        {copy.guarantee}
+        <RiGiftLine className="text-violet-400 shrink-0" size={22} aria-hidden />
+        {copy.gift}
       </p>
       <p className="mt-3 font-mono text-[11px] text-slate-500">{copy.timezoneNote}</p>
     </div>
@@ -241,29 +276,44 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
 /* ------------------------------------------------------------------ */
 
 const PRICE_ES: PriceCopy = {
-  label: 'Precio de lanzamiento',
+  label: 'Preventa de fundador',
+  launchLabel: 'Antes de abrir',
   regularLabel: 'Precio',
   now: 'Ahora',
-  bullets: [`Unas ${HOURS} horas de video`, 'Plantillas, skills y La Mecedora', 'Dudas por correo y comunidad'],
-  openWindow: (d) => `Del 2 de febrero al ${d}; después, ${formatUsd(PRICE_REGULAR_USD)}.`,
-  untilDeadline: (d) => `Hasta el ${d}; después, ${formatUsd(PRICE_REGULAR_USD)}.`,
-  beforeTitle: 'La venta abre el 2 de febrero.',
-  beforeNote: 'Al terminar la clase gratis en vivo por Instagram.',
-  beforeCoupon: (
-    <>
-      ¿Estás en la{' '}
-      <TransitionLink href="/talleres" className="underline decoration-violet-400 underline-offset-4 hover:text-violet-400">
-        lista de espera
-      </TransitionLink>
-      ? Te llega por correo un código para pagarlo a {formatUsd(LIST_COUPON_PRICE_USD)} las primeras 48 horas.
-    </>
-  ),
-  listCoupon: (d) =>
-    `¿Estás en la lista de espera? Te llegó por correo un código para pagarlo a ${formatUsd(LIST_COUPON_PRICE_USD)} hasta el ${d} (hora de Santo Domingo).`,
-  buy: (price) => `Comprar el taller · ${formatUsd(price)} →`,
+  bullets: [
+    `Unas ${HOURS} horas de video, en ${MODULES.length} bloques`,
+    'Plantillas, skills y La Mecedora',
+    'Comunidad de WhatsApp de alumnos',
+    'Dudas por correo',
+    `Mentoría 1 a 1 a ${formatUsd(MENTORSHIP_STUDENT_PRICE_USD)} (en vez de ${MENTORSHIP_PRICE_USD})`,
+  ],
+  window: (phase, lang) => {
+    if (phase === 'before') return `Del 17 al ${formatDeadline(PRESALE_ENDS_AT, lang)}; después, ${formatUsd(PRICE_LAUNCH_USD)}.`;
+    if (phase === 'presale') return `Hasta el ${formatDeadline(PRESALE_ENDS_AT, lang)}; después, ${formatUsd(PRICE_LAUNCH_USD)}.`;
+    if (phase === 'launch') return `Hasta que abra el curso, el ${formatDay(COURSE_OPENS_AT, lang)}; después, ${formatUsd(PRICE_REGULAR_USD)}.`;
+    return null;
+  },
+  beforeTitle: 'La preventa abre el jueves 17 en el Live.',
+  beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD). Te enseño el método con un caso real y, al final, abro la preventa.',
+  liveButton: 'Activa el recordatorio en Instagram →',
+  note: (phase, lang) => {
+    const opens = formatDay(COURSE_OPENS_AT, lang);
+    if (phase === 'before' || phase === 'presale')
+      return `El curso abre completo el martes ${opens}. Bono de fundador: si compras en la preventa, mi idea es abrirte antes los módulos 0.5 a 2.5, el lunes ${formatDay(FOUNDER_BONUS_AT, lang)}, si termino de editarlos a tiempo. Si no llego, te aviso.`;
+    if (phase === 'launch') return `El curso abre completo el martes ${opens}. Si compras ahora, ese día entras con todo.`;
+    return null;
+  },
+  buy: (price) => `Comprar en Payhip · ${formatUsd(price)} →`,
   soon: 'Muy pronto',
-  guarantee: '14 días de garantía. Si no es para ti, te devuelvo el dinero.',
-  timezoneNote: 'Hora de Santo Domingo y Puerto Rico. Cobro en USD; los pesos son aproximados.',
+  rd: {
+    button: 'Pagar desde RD',
+    message: (price) =>
+      `Hola, Molly. Quiero el taller «${COURSE_NAME}» (${formatUsd(price)}) y voy a pagar desde RD por transferencia. ¿Me pasas los datos y el monto en pesos de hoy?`,
+    note: 'Desde RD pagas en pesos, por transferencia al Banco Popular, a la tasa de venta del Banco Central del día. Me escribes por WhatsApp, te paso los datos y el monto, me mandas el comprobante y te doy acceso.',
+    noWhatsapp: 'Desde RD pagas en pesos, por transferencia, a la tasa de venta del Banco Central del día. Escríbeme a hola@mollyyllom.com y te paso los datos y el monto.',
+  },
+  gift: '¿Conoces a alguien que diseña? Regálaselo. Escríbeme antes de pagar y el acceso le llega a esa persona.',
+  timezoneNote: 'Hora de Santo Domingo y Puerto Rico. Precio en USD; los pesos son aproximados.',
   approx: (price) => `unos ${formatDop(approxDop(price))} (aprox.)`,
 };
 
@@ -300,6 +350,28 @@ const HeroPhone: FC = () => {
   );
 };
 
+/** One line under the hero that follows the sale: the Live, the open presale, the opening date. */
+const PhaseChip: FC<{ phase: SalePhase | null }> = ({ phase }) => {
+  const text =
+    phase === 'before'
+      ? 'Clase gratis por Instagram Live · jueves 17 de diciembre, 8:00 p. m.'
+      : phase === 'presale'
+        ? `Preventa abierta · ${formatUsd(priceForPhase('presale'))} hasta el miércoles 23, 8:00 p. m.`
+        : phase === 'launch'
+          ? `El curso abre el martes ${formatDay(COURSE_OPENS_AT, 'es')}`
+          : null;
+  return (
+    <div className="min-h-[2.5rem] mb-8">
+      {text && (
+        <p className="inline-flex items-center gap-2 border border-violet-400/50 bg-violet-500/15 text-stone-200 font-semibold text-sm md:text-base px-4 py-2 rounded-full">
+          <span className="w-2 h-2 rounded-full bg-violet-400 shrink-0" aria-hidden />
+          {text}
+        </p>
+      )}
+    </div>
+  );
+};
+
 const NO_SCROLLBAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
@@ -316,12 +388,14 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
           {...fadeUp(0.1)}
         >
           {COURSE_NAME}
-          <br />
-          <span className="text-violet-400">{COURSE_SUBTITLE}</span>
         </motion.h1>
-        <motion.p className="text-slate-300 text-xl md:text-2xl leading-snug max-w-2xl mb-10" {...fadeUp(0.2)}>
+        <motion.p className="text-violet-400 text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight mb-8" {...fadeUp(0.15)}>
+          {COURSE_SUBTITLE}
+        </motion.p>
+        <motion.p className="text-slate-300 text-xl md:text-2xl leading-snug max-w-2xl mb-8" {...fadeUp(0.2)}>
           Una marca completa, de la estrategia a la campaña, con un flujo de IA que puedes cobrar.
         </motion.p>
+        <PhaseChip phase={phase} />
         <motion.div {...fadeUp(0.3)}>
           <a
             href="#precio"
@@ -341,7 +415,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
       items={[
         { value: `${HOURS} h`, label: 'de video' },
         { value: '27', label: 'posts en noviembre' },
-        { value: '14', label: 'días de garantía' },
+        { value: `${MODULES.length}`, label: 'bloques' },
         { value: 'Mac', label: 'solamente' },
       ]}
     />
@@ -416,7 +490,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
             <RiArrowDownSLine size={20} className="transition-transform duration-300 group-open:rotate-180" aria-hidden />
           </summary>
           <p className="font-mono text-xs text-slate-400 mt-6 mb-4">
-            Todo abierto desde el primer día
+            Todo se abre junto el 12 de enero
           </p>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {MODULES.map((m) => (
@@ -633,28 +707,30 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
 /* ------------------------------------------------------------------ */
 
 const PRICE_EN: PriceCopy = {
-  label: 'Launch price',
+  label: 'Founders presale',
+  launchLabel: 'Before it opens',
   regularLabel: 'Price',
   now: 'Now',
-  bullets: [`About ${HOURS} hours of video`, 'Templates, skills and a sample brand', 'Email support and community'],
-  openWindow: (d) => `From February 2 until ${d}; then ${formatUsd(PRICE_REGULAR_USD)}.`,
-  untilDeadline: (d) => `Until ${d}; then ${formatUsd(PRICE_REGULAR_USD)}.`,
-  beforeTitle: 'Sales open on February 2.',
-  beforeNote: 'Right after the free Instagram Live class.',
-  beforeCoupon: (
-    <>
-      On the{' '}
-      <TransitionLink href="/talleres" className="underline decoration-violet-400 underline-offset-4 hover:text-violet-400">
-        waitlist
-      </TransitionLink>
-      ? You&apos;ll get a code by email to pay {formatUsd(LIST_COUPON_PRICE_USD)} in the first 48 hours.
-    </>
-  ),
-  listCoupon: (d) =>
-    `On the waitlist? You got a code by email to pay ${formatUsd(LIST_COUPON_PRICE_USD)} until ${d} (Santo Domingo time).`,
-  buy: (price) => `Buy the workshop · ${formatUsd(price)} →`,
+  bullets: [`About ${HOURS} hours of video, in ${MODULES.length} blocks`, 'Templates, skills and a sample brand', 'Student WhatsApp community', 'Email support'],
+  window: (phase, lang) => {
+    if (phase === 'before') return `From December 17 until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;
+    if (phase === 'presale') return `Until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;
+    if (phase === 'launch') return `Until the course opens on ${formatDay(COURSE_OPENS_AT, lang)}; then ${formatUsd(PRICE_REGULAR_USD)}.`;
+    return null;
+  },
+  beforeTitle: 'Presale opens on Thursday, December 17, in the Live.',
+  beforeNote: 'Free class on Instagram Live, 8:00 PM Santo Domingo time (in Spanish). The presale opens at the end.',
+  liveButton: 'Set a reminder on Instagram →',
+  note: (phase, lang) => {
+    const opens = formatDay(COURSE_OPENS_AT, lang);
+    if (phase === 'before' || phase === 'presale')
+      return `The full course opens on Tuesday, ${opens}. Founders bonus: if you buy in the presale, I plan to open modules 0.5 to 2.5 early, on Monday, ${formatDay(FOUNDER_BONUS_AT, lang)}, if the editing is done in time. If it isn't, I'll let you know.`;
+    if (phase === 'launch') return `The full course opens on Tuesday, ${opens}. Buy now and you get everything that day.`;
+    return null;
+  },
+  buy: (price) => `Buy on Payhip · ${formatUsd(price)} →`,
   soon: 'Coming soon',
-  guarantee: "14-day refund. If it's not for you, you get your money back.",
+  gift: 'Know someone who designs? Give it as a gift: message me before paying and access goes straight to them.',
   timezoneNote: 'Santo Domingo and Puerto Rico time (AST, UTC-4).',
 };
 
@@ -675,9 +751,10 @@ const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
             {...fadeUp(0.1)}
           >
             {COURSE_NAME}
-            <br />
-            <span className="text-violet-400">{COURSE_SUBTITLE_EN}</span>
           </motion.h1>
+          <motion.p className="text-violet-400 text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight mb-8" {...fadeUp(0.15)}>
+            {COURSE_SUBTITLE_EN}
+          </motion.p>
           <motion.p className="text-slate-300 text-xl md:text-2xl leading-snug max-w-2xl mb-4" {...fadeUp(0.2)}>
             {EN.line}
           </motion.p>
@@ -700,7 +777,7 @@ const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
         items={[
           { value: `${HOURS} h`, label: 'of video' },
           { value: '27', label: 'posts in November' },
-          { value: '14', label: 'day refund' },
+          { value: `${MODULES.length}`, label: 'blocks' },
           { value: 'Mac', label: 'only' },
         ]}
       />

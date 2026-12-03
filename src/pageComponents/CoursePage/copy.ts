@@ -9,9 +9,10 @@
  * Corta a propósito (pedido de Molly, 12 nov 2026): frases cortas, nada de
  * párrafos de más de dos líneas en escritorio.
  *
- * El temario sale de talleres/docs/estructura-del-curso.md (12 nov 2026). Los
- * minutos son los de cada guion. Desde el cambio a febrero (12 nov 2026) todos
- * los módulos se abren juntos el 2 feb, así que el temario no lleva fechas.
+ * El temario sale de talleres/docs/estructura-del-curso.md (12 nov 2026; el 2
+ * dic, módulo 2 = 65 min y módulo 5 = 72 min). Los minutos son los de cada
+ * guion. Todos los módulos se abren juntos el 12 ene 2027 (preventa de
+ * diciembre, plan del 2 dic), así que el temario no lleva fechas.
  * Si cambia un guion, se regenera esa tabla y
  * se actualiza esta. Las cifras de la franja salen de los docs del taller:
  * 27 posts en noviembre (registro, en docs/pendientes-de-molly.md).
@@ -29,11 +30,11 @@ export const MODULES: Module[] = [
   { number: '0.5', title: 'Fundamentos: entender la IA antes de dirigirla', minutes: 50 },
   { number: '1', title: 'Mentalidad', minutes: 20 },
   { number: '1.5', title: 'Del chat al Project: contexto y Connectors', minutes: 30 },
-  { number: '2', title: 'Tu estudio con agents', minutes: 60 },
+  { number: '2', title: 'Tu estudio con agents', minutes: 65 },
   { number: '2.5', title: 'Cuando algo sale mal', minutes: 20 },
   { number: '3', title: 'Estrategia', minutes: 45 },
   { number: '4', title: 'Logo', minutes: 60 },
-  { number: '5', title: 'Sistema e imágenes', minutes: 70 },
+  { number: '5', title: 'Sistema e imágenes', minutes: 72 },
   { number: '6', title: 'Web y app', minutes: 60 },
   { number: '7', title: 'Campaña', minutes: 55 },
   { number: '8', title: 'Cobrar el nuevo flujo', minutes: 30 },
@@ -61,6 +62,7 @@ export const NOT_FOR_YOU = [
   'Trabajas en Windows.',
   'Prefieres ChatGPT (adaptarlo va por tu cuenta).',
   'Buscas clases en vivo.',
+  'Necesitas garantía de devolución.',
 ];
 
 /** What's included. `icon` is resolved in the component. Max six words per line. */
@@ -82,7 +84,40 @@ export const HOW = [
   { icon: 'whatsapp', label: 'Comunidad de WhatsApp' },
 ] as const;
 
+/**
+ * Preguntas frecuentes de la preventa de diciembre (2 dic 2026). Sin garantía de
+ * reembolso (decisión de Molly, 2 dic): se dice con tacto y con lo que sí hay
+ * (el Live gratis, el temario a la vista, preguntar antes de pagar).
+ */
 export const FAQ_ES: Faq[] = [
+  {
+    q: '¿Cuándo empiezo?',
+    a: 'El curso abre completo el martes 12 de enero, todo de una vez. Si compras en la preventa, mi idea es abrirte antes los módulos 0.5 a 2.5, el lunes 28 de diciembre. Eso depende de que termine de editarlos a tiempo: si no llego, te aviso por correo y entras el 12 con todo.',
+  },
+  {
+    q: '¿Y si no puedo ver el Live?',
+    a: 'Queda la repetición en mi Instagram, @holasoymolly. Y la preventa sigue abierta hasta el miércoles 23 de diciembre a las 8:00 p. m. (hora de RD), así que te da tiempo.',
+  },
+  {
+    q: '¿Cómo pago desde República Dominicana?',
+    a: 'Por transferencia al Banco Popular, en pesos, a la tasa de venta del Banco Central del día. Toca «Pagar desde RD», escríbeme por WhatsApp y te paso los datos y el monto. Me mandas el comprobante y te doy acceso. Si tienes tarjeta en dólares o PayPal, puedes pagar directo en Payhip.',
+  },
+  {
+    q: '¿Y desde fuera de RD?',
+    a: 'En Payhip, en dólares, con PayPal o tarjeta. El acceso te llega al correo enseguida.',
+  },
+  {
+    q: '¿Es solo para Mac?',
+    a: 'Sí. Todo está grabado y explicado en Mac. Si trabajas en Windows, por ahora este taller no es para ti.',
+  },
+  {
+    q: '¿Hay reembolso?',
+    a: 'No. Por eso te enseño casi todo antes de que pagues: el Live del jueves 17 es gratis, el temario completo está aquí arriba y, si te queda una duda, me escribes a hola@mollyyllom.com antes de comprar y te contesto. Prefiero que entres sabiendo lo que te llevas.',
+  },
+  {
+    q: '¿Se lo puedo regalar a alguien?',
+    a: 'Sí, y en diciembre cae bien. Escríbeme antes de pagar (por WhatsApp o a hola@mollyyllom.com) con el correo de la persona, y el acceso le llega a ella.',
+  },
   {
     q: '¿Tengo que instalar algo?',
     a: 'Sí: la app de Claude y Claude Code. El primer video (8 minutos) te lleva paso a paso.',
@@ -92,12 +127,8 @@ export const FAQ_ES: Faq[] = [
     a: 'Sí. La terminal tiene su propia lección, y hay un módulo entero para cuando algo sale mal.',
   },
   {
-    q: '¿Sirve en Windows?',
-    a: 'No. Todo está grabado y explicado en Mac.',
-  },
-  {
     q: '¿Qué plan de Claude necesito?',
-    a: 'El Pro como mínimo, USD 20 al mes. Si una herramienta de imagen cobra aparte, te lo digo en su módulo.',
+    a: 'El Pro como mínimo, USD 20 al mes. Si una herramienta de imagen cobra aparte, te lo digo en su módulo, con una opción gratis al lado.',
   },
   {
     q: '¿Y si uso ChatGPT?',
@@ -109,19 +140,11 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Hay clases en vivo?',
-    a: 'No. Todo es grabado. Las dudas me las escribes a hola@mollyyllom.com.',
+    a: 'El curso es grabado. Las dudas me las escribes a hola@mollyyllom.com, y en la comunidad de WhatsApp de alumnos compartes avances.',
   },
   {
-    q: '¿Cómo entro al curso?',
-    a: 'Compras en Payhip y entras con tu correo. Tienes el curso completo desde el primer día.',
-  },
-  {
-    q: '¿Y si no es para mí?',
-    a: 'Tienes 14 días. Me escribes y te devuelvo el dinero.',
-  },
-  {
-    q: '¿En qué moneda pago? ¿Me dan factura?',
-    a: 'En dólares, por PayPal; los pesos de esta página son aproximados. Payhip te manda el recibo. Si necesitas factura, escríbeme antes de comprar.',
+    q: '¿Me dan factura?',
+    a: 'Payhip te manda el recibo. Si necesitas factura, escríbeme antes de comprar.',
   },
 ];
 

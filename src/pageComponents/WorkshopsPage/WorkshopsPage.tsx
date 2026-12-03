@@ -14,7 +14,9 @@ import {
   COURSE_NAME,
   COURSE_SUBTITLE,
   COURSE_SUBTITLE_EN,
-  LAUNCH_PRICE_ENDS_AT,
+  COURSE_OPENS_AT,
+  formatDay,
+  phaseDeadline,
   PRICE_REGULAR_USD,
   SalePhase,
   formatDeadline,
@@ -63,9 +65,12 @@ const COPY = {
       line: 'Una marca completa, de la estrategia a la campaña, con un flujo de IA que puedes cobrar.',
       price: (phase: SalePhase | null) => {
         if (phase === 'regular') return `USD ${PRICE_REGULAR_USD}`;
-        const until = formatDeadline(LAUNCH_PRICE_ENDS_AT, 'es').split(' a las ')[0];
-        if (phase === 'list' || phase === 'launch') return `USD ${priceForPhase(phase)} hasta el ${until}`;
-        return `Abre el 2 de febrero · USD ${priceForPhase('before')}`;
+        if (phase === 'presale') {
+          const until = formatDeadline(phaseDeadline(phase), 'es').split(' a las ')[0];
+          return `Preventa · USD ${priceForPhase(phase)} hasta el ${until}`;
+        }
+        if (phase === 'launch') return `USD ${priceForPhase(phase)} · abre el ${formatDay(COURSE_OPENS_AT, 'es')}`;
+        return `Preventa desde el 17 de diciembre · USD ${priceForPhase('before')}`;
       },
       button: 'Ver el taller →',
     },
@@ -94,9 +99,12 @@ const COPY = {
       line: 'A full brand, from strategy to campaign, with an AI workflow you can charge for.',
       price: (phase: SalePhase | null) => {
         if (phase === 'regular') return `USD ${PRICE_REGULAR_USD}`;
-        const until = formatDeadline(LAUNCH_PRICE_ENDS_AT, 'en').split(' at ')[0];
-        if (phase === 'list' || phase === 'launch') return `USD ${priceForPhase(phase)} until ${until}`;
-        return `Opens February 2 · USD ${priceForPhase('before')}`;
+        if (phase === 'presale') {
+          const until = formatDeadline(phaseDeadline(phase), 'en').split(' at ')[0];
+          return `Presale · USD ${priceForPhase(phase)} until ${until}`;
+        }
+        if (phase === 'launch') return `USD ${priceForPhase(phase)} · opens ${formatDay(COURSE_OPENS_AT, 'en')}`;
+        return `Presale from December 17 · USD ${priceForPhase('before')}`;
       },
       button: 'See the workshop →',
     },
@@ -198,7 +206,7 @@ export const WorkshopsPage: FC = () => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Design workshop: on sale from 2 Feb 2027 */}
+            {/* Design workshop: presale from 17 Dec 2026, opens 12 Jan 2027 */}
             <motion.article className="bg-white rounded-3xl overflow-hidden flex flex-col" {...fadeUp(0.25)}>
               <TransitionLink href="/talleres/diseno-con-ia" className="block bg-indigo-950 px-6 pt-8 pb-0 md:px-8" aria-label={COURSE_NAME}>
                 <div className="grid grid-cols-3 gap-2 translate-y-6">

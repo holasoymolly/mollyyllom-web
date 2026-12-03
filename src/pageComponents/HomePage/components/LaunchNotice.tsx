@@ -6,14 +6,14 @@ import { COURSE_NAME, COURSE_SUBTITLE } from '@/pageComponents/CoursePage';
 
 /**
  * Slim strip above the home hero announcing the design workshop. Ships with
- * the sales page after the 12 Jan 2027 reveal. Remove it when the launch
+ * the sales page on the 15 Dec 2026 reveal. Remove it when the launch
  * stops being news; nothing else on the home page depends on it.
  */
 export const LaunchNotice = () => {
   const { lang } = useLanguage();
   const label =
     lang === 'es'
-      ? `${COURSE_NAME}, ${COURSE_SUBTITLE}`
+      ? `${COURSE_NAME} · ${COURSE_SUBTITLE}`
       : `${COURSE_NAME} (in Spanish)`;
 
   return (

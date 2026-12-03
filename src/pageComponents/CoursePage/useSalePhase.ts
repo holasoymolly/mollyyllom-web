@@ -3,13 +3,13 @@
 import { useEffect, useState } from 'react';
 import { SalePhase, salePhaseAt } from './pricing';
 
-const PHASES: SalePhase[] = ['before', 'list', 'launch', 'regular'];
+const PHASES: SalePhase[] = ['before', 'presale', 'launch', 'regular'];
 
 /**
  * The sale phase, computed in the visitor's browser so the static page flips
  * price at the exact minute without a redeploy. Null until mounted, so the
  * server render never bakes in a price. Outside production, `?fase=` forces a
- * phase (before | list | launch | regular) to preview each state.
+ * phase (before | presale | launch | regular) to preview each state.
  */
 export const useSalePhase = (): SalePhase | null => {
   const [phase, setPhase] = useState<SalePhase | null>(null);

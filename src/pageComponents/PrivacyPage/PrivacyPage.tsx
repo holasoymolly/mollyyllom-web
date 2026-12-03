@@ -20,7 +20,7 @@ const COPY: Record<'es' | 'en', Copy> = {
   es: {
     label: 'Privacidad',
     title: 'Qué hago con tus datos',
-    updated: 'Última actualización: 10 de noviembre de 2026',
+    updated: 'Última actualización: 15 de diciembre de 2026',
     intro:
       'Esta web es mía, Molly Yllom, y la manejo yo desde Santo Domingo, República Dominicana. Aquí te cuento qué datos recojo, para qué y con quién se comparten. Si tienes una pregunta, escríbeme a hola@mollyyllom.com.',
     sections: [
@@ -32,10 +32,11 @@ const COPY: Record<'es' | 'en', Copy> = {
         ],
       },
       {
-        title: 'Si agendas una llamada o una mentoría',
+        title: 'Si agendas una llamada, una mentoría o compras un taller',
         body: [
           'Las citas se agendan con Google Calendar. Ahí quedan tu nombre, tu correo y lo que me cuentes en el formulario, para poder preparar la sesión.',
-          'Las mentorías se pagan en Payhip, que cobra a través de PayPal. Yo no veo ni guardo los datos de tu tarjeta.',
+          'Las mentorías y los talleres se pagan en Payhip, que cobra a través de PayPal. Yo no veo ni guardo los datos de tu tarjeta.',
+          'Si pagas un taller desde República Dominicana por transferencia, me escribes por WhatsApp y me mandas el comprobante. Lo uso solo para confirmar el pago y darte acceso.',
         ],
       },
       {
@@ -65,7 +66,7 @@ const COPY: Record<'es' | 'en', Copy> = {
   en: {
     label: 'Privacy',
     title: 'What I do with your data',
-    updated: 'Last updated: November 10, 2026',
+    updated: 'Last updated: December 15, 2026',
     intro:
       "This is my website, Molly Yllom, and I run it myself from Santo Domingo, Dominican Republic. Here's what data I collect, why, and who it's shared with. If you have a question, email me at hola@mollyyllom.com.",
     sections: [
@@ -77,10 +78,11 @@ const COPY: Record<'es' | 'en', Copy> = {
         ],
       },
       {
-        title: 'If you book a call or a mentorship',
+        title: 'If you book a call or a mentorship, or buy a workshop',
         body: [
           'Bookings go through Google Calendar. Your name, your email and whatever you tell me in the form are kept there so I can prepare for the session.',
-          "Mentorships are paid on Payhip, which charges through PayPal. I never see or store your card details.",
+          "Mentorships and workshops are paid on Payhip, which charges through PayPal. I never see or store your card details.",
+          "If you pay for a workshop from the Dominican Republic by bank transfer, you message me on WhatsApp and send me the receipt. I only use it to confirm the payment and give you access.",
         ],
       },
       {

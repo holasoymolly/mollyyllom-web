@@ -5,7 +5,7 @@ import { languageAlternates } from "@/i18n/metadata";
 export const metadata: Metadata = {
   title: "AI workshops, in Spanish | MOLLY YLLOM",
   description:
-    "Recorded workshops, in Spanish, on directing AI. Diseño con IA for designers, and a workshop for people who don't design.",
+    "Recorded workshops, in Spanish, on directing AI. Que la IA sude for designers, and a workshop for people who don't design.",
   alternates: { canonical: "/en/talleres", languages: languageAlternates("/talleres") },
   openGraph: {
     title: "AI workshops, in Spanish | MOLLY YLLOM",
