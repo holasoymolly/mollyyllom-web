@@ -100,7 +100,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Cómo pago desde República Dominicana?',
-    a: 'Por transferencia al Banco Popular, en pesos, a la tasa de venta del Banco Central del día. Toca «Pagar desde RD», escríbeme por WhatsApp y te paso los datos y el monto. Me mandas el comprobante y te doy acceso. Si tienes tarjeta en dólares o PayPal, puedes pagar directo en Payhip.',
+    a: 'Por transferencia al Banco Popular, en pesos, a la tasa de venta del Banco Central del día. Toca «Pagar desde RD» o escríbeme a hola@mollyyllom.com, te paso los datos y el monto, me mandas el comprobante por correo y te doy acceso. Si tienes tarjeta en dólares o PayPal, puedes pagar directo en Payhip.',
   },
   {
     q: '¿Y desde fuera de RD?',
@@ -116,7 +116,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Se lo puedo regalar a alguien?',
-    a: 'Sí, y en diciembre cae bien. Escríbeme antes de pagar (por WhatsApp o a hola@mollyyllom.com) con el correo de la persona, y el acceso le llega a ella.',
+    a: 'Sí, y en diciembre cae bien. Escríbeme antes de pagar a hola@mollyyllom.com con el correo de la persona, y el acceso le llega a ella.',
   },
   {
     q: '¿Tengo que instalar algo?',

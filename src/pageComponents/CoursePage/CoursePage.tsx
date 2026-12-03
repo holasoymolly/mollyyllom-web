@@ -51,7 +51,7 @@ import {
   formatDay,
   formatDeadline,
   priceForPhase,
-  whatsappUrl,
+  rdMailtoUrl,
 } from "./pricing";
 import { useSalePhase } from "./useSalePhase";
 import { EN, FAQ_ES, FEED_GRID, FOR_YOU, HOW, INCLUDES, MODULES, NOT_FOR_YOU, PATH, SHOWCASE, ShowcaseItem, TOTAL_MINUTES } from "./copy";
@@ -150,12 +150,12 @@ type PriceCopy = {
   note: (phase: SalePhase, lang: Language) => string | null;
   buy: (price: number) => string;
   soon: string;
-  /** Pay from the Dominican Republic by bank transfer, through WhatsApp. Spanish page only. */
+  /** Pay from the Dominican Republic by bank transfer, by email (mailto). Spanish page only. */
   rd?: {
     button: string;
-    message: (price: number) => string;
+    subject: string;
+    body: (price: number) => string;
     note: string;
-    noWhatsapp: string;
   };
   gift: string;
   timezoneNote: string;
@@ -169,7 +169,7 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
   const selling = phase === 'presale' || phase === 'launch' || phase === 'regular';
   const windowLine = phase ? copy.window(p, lang) : null;
   const note = phase ? copy.note(p, lang) : null;
-  const rdUrl = copy.rd ? whatsappUrl(copy.rd.message(price)) : '';
+  const rdUrl = copy.rd ? rdMailtoUrl(copy.rd.subject, copy.rd.body(price)) : '';
 
   return (
     <div className="bg-indigo-950 text-stone-200 rounded-3xl p-8 md:p-12 max-w-3xl mx-auto text-left shadow-[0_30px_80px_-30px_rgba(30,27,75,0.6)]">
@@ -241,18 +241,16 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
             {copy.rd && rdUrl && (
               <a
                 href={rdUrl}
-                target="_blank"
-                rel="noreferrer noopener"
                 className="inline-flex items-center justify-center gap-2 border border-stone-200/30 text-stone-200 font-bold text-lg px-8 py-5 rounded-full transition-colors duration-300 hover:border-violet-400 hover:text-violet-400"
               >
-                <RiWhatsappLine size={22} aria-hidden />
+                <RiMailLine size={22} aria-hidden />
                 {copy.rd.button}
               </a>
             )}
           </div>
         )}
         {selling && copy.rd && (
-          <p className="text-slate-400 text-sm leading-relaxed max-w-xl">{rdUrl ? copy.rd.note : copy.rd.noWhatsapp}</p>
+          <p className="text-slate-400 text-sm leading-relaxed max-w-xl">{copy.rd.note}</p>
         )}
       </div>
 
@@ -307,10 +305,10 @@ const PRICE_ES: PriceCopy = {
   soon: 'Muy pronto',
   rd: {
     button: 'Pagar desde RD',
-    message: (price) =>
-      `Hola, Molly. Quiero el taller «${COURSE_NAME}» (${formatUsd(price)}) y voy a pagar desde RD por transferencia. ¿Me pasas los datos y el monto en pesos de hoy?`,
-    note: 'Desde RD pagas en pesos, por transferencia al Banco Popular, a la tasa de venta del Banco Central del día. Me escribes por WhatsApp, te paso los datos y el monto, me mandas el comprobante y te doy acceso.',
-    noWhatsapp: 'Desde RD pagas en pesos, por transferencia, a la tasa de venta del Banco Central del día. Escríbeme a hola@mollyyllom.com y te paso los datos y el monto.',
+    subject: `Pagar desde RD · ${COURSE_NAME}`,
+    body: (price) =>
+      `Hola, Molly. Quiero el taller «${COURSE_NAME}» (${formatUsd(price)}) y voy a pagar desde RD por transferencia.\n\nMi nombre: \nEs para mí o para regalar (si es regalo, el correo de la otra persona): \nCódigo, si tengo: \n\n¿Me pasas los datos y el monto en pesos de hoy?`,
+    note: 'Desde RD pagas en pesos, por transferencia al Banco Popular, a la tasa de venta del Banco Central del día. Me escribes a hola@mollyyllom.com, te paso los datos y el monto, me mandas el comprobante por correo y te doy acceso.',
   },
   gift: '¿Conoces a alguien que diseña? Regálaselo. Escríbeme antes de pagar y el acceso le llega a esa persona.',
   timezoneNote: 'Hora de Santo Domingo y Puerto Rico. Precio en USD; los pesos son aproximados.',

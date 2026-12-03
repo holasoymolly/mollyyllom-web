@@ -28,15 +28,13 @@ const PAYHIP_COURSE_URL_FALLBACK = '';
 export const PAYHIP_COURSE_URL: string = process.env.NEXT_PUBLIC_PAYHIP_COURSE_URL || PAYHIP_COURSE_URL_FALLBACK;
 
 /**
- * WhatsApp para pagar desde RD por transferencia (sin el +, solo dígitos). El
- * botón "Pagar desde RD" abre un chat con este número y un mensaje prellenado;
- * Molly contesta con los datos de la cuenta y el monto en pesos del día. Los
- * datos bancarios NUNCA van en la página.
- * TODO(Molly): confirmar que este es el WhatsApp donde quieres recibir los
- * comprobantes. Es el número que ya sale en tu CV público (src/cv/data/...).
- * Si lo dejas vacío, el botón no sale y la nota dice "escríbeme a hola@...".
+ * Correo para pagar desde RD por transferencia. El botón "Pagar desde RD" abre
+ * un correo nuevo a esta dirección con asunto y cuerpo prellenados; Molly
+ * contesta por correo con los datos de la cuenta y el monto en pesos del día, y
+ * el comprobante también llega por correo (decidido por Molly el 3 dic 2026).
+ * Los datos bancarios NUNCA van en la página.
  */
-export const WHATSAPP_NUMBER: string = '18094408161';
+export const RD_PAY_EMAIL = 'hola@mollyyllom.com';
 
 /**
  * Horario de la preventa de diciembre (plan aprobado por Molly el 2 dic 2026,
@@ -135,6 +133,6 @@ export const formatDay = (date: Date, lang: 'es' | 'en') =>
     month: 'long',
   }).format(date);
 
-/** Enlace de WhatsApp con el mensaje prellenado, o '' si no hay número. */
-export const whatsappUrl = (message: string) =>
-  WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : '';
+/** Enlace mailto a RD_PAY_EMAIL con asunto y cuerpo prellenados. */
+export const rdMailtoUrl = (subject: string, body: string) =>
+  `mailto:${RD_PAY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
