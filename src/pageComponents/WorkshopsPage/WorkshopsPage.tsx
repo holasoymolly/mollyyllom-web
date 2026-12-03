@@ -54,7 +54,8 @@ const DESIGN_COVERS = [
 
 const COPY = {
   es: {
-    label: 'Talleres',
+    label: 'Talleres de IA · con Molly Yllom',
+    labelRight: 'Grabados · en español',
     title: 'Aprende a dirigir',
     titleAccent: 'la IA.',
     line: 'Cursos grabados, en español, con lo que uso en mi trabajo.',
@@ -89,7 +90,8 @@ const COPY = {
     },
   },
   en: {
-    label: 'Workshops · In Spanish',
+    label: 'AI workshops · with Molly Yllom',
+    labelRight: 'Recorded · in Spanish',
     title: 'Learn to direct',
     titleAccent: 'AI.',
     line: 'Recorded courses, in Spanish, with what I use in my own work.',
@@ -181,20 +183,25 @@ export const WorkshopsPage: FC = () => {
     <div>
       <Header />
 
-      <section className={`bg-indigo-950 text-stone-200 ${PAD} pt-20 pb-16 md:pt-28 md:pb-20`}>
+      {/* Hero in the course's system (stone, ink, a mono bar), like /talleres/diseno-con-ia. No drops here: they are the course's own mark. */}
+      <section className={`bg-stone-200 text-indigo-950 ${PAD} pt-10 pb-4 md:pt-14 md:pb-6`}>
         <div className="max-w-6xl mx-auto">
-          <motion.p className="text-violet-400 text-xs font-bold tracking-[0.3em] uppercase mb-6" {...fadeUp(0)}>
-            {c.label}
-          </motion.p>
+          <motion.div
+            className="flex items-baseline justify-between gap-4 font-mono font-medium uppercase tracking-[0.06em] text-[10px] sm:text-[11px] md:text-[13px] leading-none pb-3 border-b border-indigo-950"
+            {...fadeUp(0)}
+          >
+            <span className="whitespace-nowrap">{c.label}</span>
+            <span className="text-right whitespace-nowrap text-violet-700 hidden sm:inline">{c.labelRight}</span>
+          </motion.div>
           <motion.h1
-            className="text-[clamp(2.75rem,13vw,3.75rem)] sm:text-7xl md:text-8xl font-black leading-[0.9] tracking-tight mb-8"
-            {...fadeUp(0.1)}
+            className="mt-12 md:mt-16 text-[15vw] md:text-[11vw] lg:text-[min(9vw,8.5rem)] font-black leading-[0.86] tracking-[-0.045em]"
+            {...fadeUp(0.08)}
           >
             {c.title}
             <br />
-            <span className="text-violet-400">{c.titleAccent}</span>
+            <span className="text-violet-500">{c.titleAccent}</span>
           </motion.h1>
-          <motion.p className="text-slate-300 text-xl md:text-2xl leading-snug max-w-2xl" {...fadeUp(0.2)}>
+          <motion.p className="mt-8 text-2xl sm:text-3xl font-medium leading-tight tracking-[-0.01em] max-w-4xl" {...fadeUp(0.15)}>
             {c.line}
           </motion.p>
         </div>
