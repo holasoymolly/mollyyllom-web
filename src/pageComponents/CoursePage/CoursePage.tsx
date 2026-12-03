@@ -7,30 +7,7 @@ import { TransitionLink } from "@/components/TransitionLink";
 import { FC, ReactNode, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import type { IconType } from "react-icons";
-import {
-  RiArrowDownSLine,
-  RiBookOpenLine,
-  RiCake3Line,
-  RiCheckLine,
-  RiCloseLine,
-  RiCodeSSlashLine,
-  RiCompass3Line,
-  RiFileTextLine,
-  RiFlagLine,
-  RiGiftLine,
-  RiGlobalLine,
-  RiImageLine,
-  RiInstagramLine,
-  RiMagicLine,
-  RiMailLine,
-  RiMegaphoneLine,
-  RiPenNibLine,
-  RiScales3Line,
-  RiTelegramLine,
-  RiTimeLine,
-  RiVideoLine,
-} from "react-icons/ri";
+import { RiArrowDownSLine, RiCheckLine, RiCloseLine, RiInstagramLine, RiMailLine } from "react-icons/ri";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Language } from "@/i18n/translations";
 import { trackCoursePurchaseClicked } from "@/lib/analytics";
@@ -55,41 +32,51 @@ import {
   rdMailtoUrl,
 } from "./pricing";
 import { useSalePhase } from "./useSalePhase";
-import { EN, FAQ_ES, FEED_GRID, FOR_YOU, HOW, INCLUDES, MODULE_COUNT, MODULES, NOT_FOR_YOU, PATH, SHOWCASE, ShowcaseItem, TOTAL_MINUTES } from "./copy";
+import { CourseWordmark, Gota, Gotas } from "./CourseWordmark";
+import {
+  EN,
+  FAQ_ES,
+  FEED_GRID,
+  FOR_YOU,
+  HOW,
+  INCLUDES,
+  MODULE_COUNT,
+  MODULES,
+  NOT_FOR_YOU,
+  PATH,
+  SHOWCASE,
+  ShowcaseItem,
+  TOTAL_MINUTES,
+  VIDEO_COUNT,
+} from "./copy";
+
+/*
+ * Visual system (3 Dec 2026), the same as the cover, the Live slides and the ads
+ * (talleres/lanzamiento/portada/generar.py): stone background, ink and violet,
+ * Roboto big + IBM Plex Mono in caps with a thin rule, square corners, thin lines,
+ * and the two sweat drops as the only ornament (H1, price, home notice).
+ * Ink is kept for two contrast blocks only: the syllabus and the price.
+ *
+ * Contrast (AA): small violet text on stone is violet-700 (5.7:1); on ink,
+ * violet-400 (5.9:1). violet-500 is used only for large display type and the
+ * drops. Violet buttons are violet-600 with white text (5.7:1).
+ */
 
 const COURSE_SLUG = 'diseno-con-ia';
 const INSTAGRAM_URL = 'https://www.instagram.com/holasoymolly';
 const HOURS = Math.round(TOTAL_MINUTES / 60);
-
-const ICONS: Record<string, IconType> = {
-  strategy: RiCompass3Line,
-  logo: RiPenNibLine,
-  web: RiGlobalLine,
-  campaign: RiMegaphoneLine,
-  templates: RiFileTextLine,
-  claude: RiCodeSSlashLine,
-  skills: RiMagicLine,
-  prompts: RiImageLine,
-  clauses: RiScales3Line,
-  glossary: RiBookOpenLine,
-  example: RiCake3Line,
-  final: RiFlagLine,
-  video: RiVideoLine,
-  pace: RiTimeLine,
-  mail: RiMailLine,
-  telegram: RiTelegramLine,
-};
+const SECTIONS = 8;
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease },
 });
 
 const fadeUpView = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.6, delay, ease },
@@ -103,37 +90,75 @@ const formatDop = (n: number) => `RD$ ${n.toLocaleString('en-US')}`;
 /* ------------------------------------------------------------------ */
 
 const PAD = 'px-6 md:px-16 lg:px-24';
+const MONO = 'font-mono font-medium uppercase tracking-[0.06em]';
 
-const Kicker: FC<{ children: ReactNode; dark?: boolean }> = ({ children, dark }) => (
-  <p className={`${dark ? 'text-violet-400' : 'text-violet-500'} text-xs font-bold tracking-[0.3em] uppercase mb-4`}>
-    {children}
-  </p>
+const BTN = 'inline-flex items-center justify-center gap-2 font-bold text-base md:text-lg px-7 py-4 transition-colors duration-300';
+const BTN_INK = `${BTN} bg-indigo-950 text-stone-100 hover:bg-violet-700`;
+const BTN_VIOLET = `${BTN} bg-violet-600 text-white hover:bg-violet-700`;
+const BTN_LINE = `${BTN} border border-indigo-950 text-indigo-950 hover:bg-indigo-950 hover:text-stone-100`;
+const BTN_LINE_DARK = `${BTN} border border-stone-200/60 text-stone-100 hover:border-violet-400 hover:text-violet-300`;
+
+/** The mono bar on top of every block, like the cover and the slides: label left, folio right, thin rule under. */
+const Bar: FC<{ left: ReactNode; right?: ReactNode; dark?: boolean }> = ({ left, right, dark }) => (
+  <div
+    className={`flex items-baseline justify-between gap-4 ${MONO} text-[10px] sm:text-[11px] md:text-[13px] leading-none pb-3 border-b ${
+      dark ? 'border-stone-200/50 text-stone-200' : 'border-indigo-950 text-indigo-950'
+    }`}
+  >
+    <span className="whitespace-nowrap">{left}</span>
+    {right && <span className="text-right whitespace-nowrap">{right}</span>}
+  </div>
 );
 
-const H2: FC<{ first: string; second: string; dark?: boolean; className?: string }> = ({ first, second, dark, className }) => (
-  <h2 className={`text-4xl sm:text-5xl font-black leading-tight ${dark ? 'text-stone-200' : 'text-indigo-950'} ${className ?? 'mb-12 md:mb-16'}`}>
+const Folio: FC<{ n: number; dark?: boolean }> = ({ n, dark }) => (
+  <span className={dark ? 'text-stone-400' : 'text-stone-600'}>
+    {String(n).padStart(2, '0')} / {String(SECTIONS).padStart(2, '0')}
+  </span>
+);
+
+const H2: FC<{ first: string; second?: string; dark?: boolean; className?: string }> = ({ first, second, dark, className }) => (
+  <h2
+    className={`text-[2.5rem] sm:text-5xl md:text-6xl font-black leading-[0.95] tracking-[-0.03em] ${
+      dark ? 'text-stone-100' : 'text-indigo-950'
+    } ${className ?? 'mb-10 md:mb-14'}`}
+  >
     {first}
-    <br />
-    <span className={dark ? 'text-violet-400' : 'text-violet-500'}>{second}</span>
+    {second && (
+      <>
+        {' '}
+        <br />
+        <span className={dark ? 'text-violet-400' : 'text-violet-500'}>{second}</span>
+      </>
+    )}
   </h2>
 );
 
-/** Big-number strip under the hero. Only figures that exist in the course docs. */
-const Stats: FC<{ items: { value: string; label: string }[] }> = ({ items }) => (
-  <section className={`bg-violet-500 ${PAD} py-12 md:py-14`}>
-    <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6">
-      {items.map((s, i) => (
-        <motion.div key={s.label} className="flex flex-col gap-1" {...fadeUpView(i * 0.06)}>
-          <span className="text-stone-200 text-5xl md:text-6xl font-black tracking-tight leading-none">{s.value}</span>
-          <span className="text-indigo-950 text-xs font-bold tracking-[0.2em] uppercase">{s.label}</span>
-        </motion.div>
-      ))}
-    </div>
-  </section>
+/**
+ * Cell rules for a grid that is 2 columns on phones and `cols` from md up:
+ * a hairline on the left of every cell but the first of its row, and a rule
+ * on top of the second row on phones.
+ */
+const cellRule = (i: number, dark?: boolean) => {
+  const line = dark ? 'border-stone-200/20' : 'border-indigo-950/20';
+  const phone = `${i % 2 === 1 ? `pl-4 border-l ${line}` : ''} ${i >= 2 ? `max-md:mt-5 max-md:pt-5 max-md:border-t ${line}` : ''}`;
+  const desk = i === 0 ? 'md:pl-0 md:border-l-0' : `md:pl-6 md:border-l ${line}`;
+  return `${phone} ${desk}`;
+};
+
+/** The cover's spec sheet: four cells under a rule, label in mono, value in bold. */
+const Ficha: FC<{ items: { k: string; v: string }[] }> = ({ items }) => (
+  <dl className="grid grid-cols-2 md:grid-cols-4 border-t border-indigo-950 pt-4">
+    {items.map((it, i) => (
+      <div key={it.k} className={`pr-3 ${cellRule(i)}`}>
+        <dt className={`${MONO} text-[11px] text-stone-600`}>{it.k}</dt>
+        <dd className="mt-2 font-bold text-lg md:text-xl leading-tight tracking-[-0.01em] text-indigo-950">{it.v}</dd>
+      </div>
+    ))}
+  </dl>
 );
 
 /* ------------------------------------------------------------------ */
-/* Price card                                                          */
+/* Price block                                                         */
 /* ------------------------------------------------------------------ */
 
 type PriceCopy = {
@@ -142,13 +167,14 @@ type PriceCopy = {
   openLabel: string;
   regularLabel: string;
   now: string;
+  includesLabel: string;
   bullets: string[];
   /** Line under the price: until when it lasts and what comes next. */
   window: (phase: SalePhase, lang: Language) => string | null;
   beforeTitle: string;
   beforeNote: string;
   liveButton: string;
-  /** Box under the buttons: opening date, plus the founder bonus while it applies. */
+  /** Note under the buttons: opening date, plus the founder bonus while it applies. */
   note: (phase: SalePhase, lang: Language) => string | null;
   buy: (price: number) => string;
   soon: string;
@@ -164,7 +190,7 @@ type PriceCopy = {
   approx?: (price: number) => string;
 };
 
-const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }> = ({ copy, phase, lang }) => {
+const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }> = ({ copy, phase, lang }) => {
   const ready = PAYHIP_COURSE_URL !== '';
   const p = phase ?? 'before';
   const price = priceForPhase(p);
@@ -172,101 +198,84 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
   const windowLine = phase ? copy.window(p, lang) : null;
   const note = phase ? copy.note(p, lang) : null;
   const rdUrl = copy.rd ? rdMailtoUrl(copy.rd.subject, copy.rd.body(price)) : '';
+  const label = phase === 'regular' ? copy.regularLabel : phase === 'open' ? copy.openLabel : phase === 'launch' ? copy.launchLabel : copy.label;
 
   return (
-    <div className="bg-indigo-950 text-stone-200 rounded-3xl p-8 md:p-12 max-w-3xl mx-auto text-left shadow-[0_30px_80px_-30px_rgba(30,27,75,0.6)]">
-      <div className="flex items-center justify-between gap-4 mb-4">
-        <span className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase">{phase === 'regular' ? copy.regularLabel : phase === 'open' ? copy.openLabel : phase === 'launch' ? copy.launchLabel : copy.label}</span>
-        {selling && (
-          <span className="text-[10px] font-bold tracking-[0.2em] uppercase bg-violet-500 text-stone-200 px-3 py-1 rounded-full">
-            {copy.now}
+    <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-14 lg:gap-20 text-stone-100">
+      <div className="min-w-0">
+        <div className={`flex items-center gap-3 ${MONO} text-[11px] md:text-xs`}>
+          <span className="text-violet-400">{label}</span>
+          {selling && <span className="border border-violet-400 text-violet-300 px-2 py-1 leading-none">{copy.now}</span>}
+        </div>
+
+        <p className="mt-6 text-[clamp(4.5rem,21vw,9.5rem)] font-black leading-[0.85] tracking-[-0.045em]">
+          USD{' '}
+          <span className="relative inline-block text-violet-400">
+            {price}
+            <Gotas className="text-violet-400" />
           </span>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
-        <span className="text-6xl md:text-7xl font-black tracking-tight leading-none">{formatUsd(price)}</span>
-        {copy.approx && <span className="font-mono text-xs text-slate-400">{copy.approx(price)}</span>}
-      </div>
-      {windowLine && <p className="text-slate-300 text-base">{windowLine}</p>}
-      <div className="mb-8" />
-
-      <ul className="flex flex-col gap-3 mb-10">
-        {copy.bullets.map((b) => (
-          <li key={b} className="flex items-center gap-3 text-stone-200 text-lg">
-            <RiCheckLine className="text-violet-400 shrink-0" size={22} aria-hidden />
-            {b}
-          </li>
-        ))}
-      </ul>
-
-      {/* Reserved height so nothing jumps when the phase resolves on mount. */}
-      <div className="min-h-[4rem] flex flex-col gap-4">
-        {phase === 'before' && (
-          <>
-            <div className="flex flex-col gap-1">
-              <p className="text-3xl md:text-4xl font-black tracking-tight">{copy.beforeTitle}</p>
-              <p className="text-slate-400 text-base">{copy.beforeNote}</p>
-            </div>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center justify-center gap-2 sm:self-start bg-violet-500 text-stone-200 font-bold text-lg px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-400"
-            >
-              <RiInstagramLine size={22} aria-hidden />
-              {copy.liveButton}
-            </a>
-          </>
-        )}
-        {selling && (
-          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-            {ready ? (
-              <a
-                href={PAYHIP_COURSE_URL}
-                target="_blank"
-                rel="noreferrer noopener"
-                onClick={() => trackCoursePurchaseClicked(COURSE_SLUG, price, lang)}
-                className="text-center bg-violet-500 text-stone-200 font-bold text-lg px-10 py-5 rounded-full transition-colors duration-300 hover:bg-violet-400"
-              >
-                {copy.buy(price)}
-              </a>
-            ) : (
-              <button
-                type="button"
-                disabled
-                className="bg-violet-500 text-stone-200 font-bold text-lg px-10 py-5 rounded-full opacity-60 cursor-not-allowed"
-              >
-                {copy.soon}
-              </button>
-            )}
-            {copy.rd && rdUrl && (
-              <a
-                href={rdUrl}
-                className="inline-flex items-center justify-center gap-2 border border-stone-200/30 text-stone-200 font-bold text-lg px-8 py-5 rounded-full transition-colors duration-300 hover:border-violet-400 hover:text-violet-400"
-              >
-                <RiMailLine size={22} aria-hidden />
-                {copy.rd.button}
-              </a>
-            )}
-          </div>
-        )}
-        {selling && copy.rd && (
-          <p className="text-slate-400 text-sm leading-relaxed max-w-xl">{copy.rd.note}</p>
-        )}
-      </div>
-
-      {note && (
-        <p className="mt-6 bg-violet-500/15 border border-violet-400/40 rounded-2xl px-5 py-4 text-stone-200 font-semibold leading-snug">
-          {note}
         </p>
-      )}
+        {copy.approx && <p className="mt-4 font-mono text-xs text-stone-400">{copy.approx(price)}</p>}
+        {windowLine && <p className="mt-3 text-lg text-stone-200">{windowLine}</p>}
 
-      <p className="mt-8 pt-6 border-t border-stone-200/10 flex items-center gap-3 text-slate-300">
-        <RiGiftLine className="text-violet-400 shrink-0" size={22} aria-hidden />
-        {copy.gift}
-      </p>
-      <p className="mt-3 font-mono text-[11px] text-slate-500">{copy.timezoneNote}</p>
+        {/* Reserved height so nothing jumps when the phase resolves on mount. */}
+        <div className="mt-10 min-h-[4rem] flex flex-col gap-4">
+          {phase === 'before' && (
+            <>
+              <div className="flex flex-col gap-2">
+                <p className="text-3xl md:text-4xl font-black leading-tight tracking-[-0.02em]">{copy.beforeTitle}</p>
+                <p className="text-stone-300 text-base max-w-lg">{copy.beforeNote}</p>
+              </div>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className={`${BTN_VIOLET} sm:self-start`}>
+                <RiInstagramLine size={22} aria-hidden />
+                {copy.liveButton}
+              </a>
+            </>
+          )}
+          {selling && (
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              {ready ? (
+                <a
+                  href={PAYHIP_COURSE_URL}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  onClick={() => trackCoursePurchaseClicked(COURSE_SLUG, price, lang)}
+                  className={`${BTN_VIOLET} px-9 py-5`}
+                >
+                  {copy.buy(price)}
+                </a>
+              ) : (
+                <button type="button" disabled className={`${BTN_VIOLET} px-9 py-5 opacity-60 cursor-not-allowed hover:bg-violet-600`}>
+                  {copy.soon}
+                </button>
+              )}
+              {copy.rd && rdUrl && (
+                <a href={rdUrl} className={`${BTN_LINE_DARK} py-5`}>
+                  <RiMailLine size={20} aria-hidden />
+                  {copy.rd.button}
+                </a>
+              )}
+            </div>
+          )}
+          {selling && copy.rd && <p className="text-stone-300 text-sm leading-relaxed max-w-xl">{copy.rd.note}</p>}
+        </div>
+
+        {note && <p className="mt-8 border-l-2 border-violet-400 pl-5 text-stone-100 font-medium leading-snug max-w-xl">{note}</p>}
+      </div>
+
+      <div className="min-w-0 lg:pt-1">
+        <p className={`${MONO} text-[11px] md:text-xs text-stone-300 pb-3 border-b border-stone-200/50`}>{copy.includesLabel}</p>
+        <ul>
+          {copy.bullets.map((b) => (
+            <li key={b} className="flex items-start gap-3 py-3.5 border-b border-stone-200/15 text-base md:text-lg leading-snug">
+              <RiCheckLine className="text-violet-400 shrink-0 mt-0.5" size={20} aria-hidden />
+              {b}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-stone-300 leading-relaxed">{copy.gift}</p>
+        <p className="mt-4 font-mono text-[11px] text-stone-400">{copy.timezoneNote}</p>
+      </div>
     </div>
   );
 };
@@ -281,8 +290,9 @@ const PRICE_ES: PriceCopy = {
   openLabel: 'Precio de apertura',
   regularLabel: 'Precio',
   now: 'Ahora',
+  includesLabel: 'Lo que te llevas',
   bullets: [
-    `Unas ${HOURS} horas de video, en ${MODULE_COUNT} módulos`,
+    `Unas ${HOURS} horas de video: ${VIDEO_COUNT} videos en ${MODULE_COUNT} módulos`,
     'Plantillas, skills y La Mecedora',
     'Comunidad de alumnos en Telegram',
     'Dudas por correo',
@@ -328,27 +338,26 @@ const isVideo = (src: string) => src.endsWith('.mp4');
  */
 const Reel: FC<{ item: ShowcaseItem; priority?: boolean; sizes: string }> = ({ item, priority, sizes }) => (
   <>
-    {item.poster && (
-      <ProtectedImage src={item.poster} alt="" fill sizes={sizes} className="object-cover" priority={priority} />
-    )}
+    {item.poster && <ProtectedImage src={item.poster} alt="" fill sizes={sizes} className="object-cover" priority={priority} />}
     <div className="absolute inset-0">
       <ProtectedImage src={item.src} alt={item.alt} fill className="object-cover" priority={priority} />
     </div>
   </>
 );
 
-/** The hero's phone: the MOLLIKEA reel in a frame, a feed cover tilted behind it. */
-const HeroPhone: FC = () => {
+/** Fig. 1 of the cover, made real: the MOLLIKEA reel in a hairline frame, with its manual-style caption. */
+const HeroFigure: FC<{ caption: string }> = ({ caption }) => {
   const reel = SHOWCASE.find((g) => g.items.some((i) => isVideo(i.src)))!.items[0];
   return (
-    <div className="relative mx-auto -translate-x-8 lg:translate-x-0 w-[200px] sm:w-[230px] lg:w-[250px] shrink-0">
-      <div className="absolute -right-[34%] top-[18%] w-[74%] aspect-[4/5] rotate-[9deg] rounded-xl overflow-hidden shadow-2xl ring-1 ring-stone-200/10">
-        <ProtectedImage src="/img/talleres/feed/pbuy-1.webp" alt="Tome su turno, Q1 2027" fill sizes="200px" className="object-cover" />
+    <figure className="w-[190px] sm:w-[220px] lg:w-[230px] shrink-0">
+      <div className="relative aspect-[9/16] border border-indigo-950 bg-indigo-950 overflow-hidden">
+        <Reel item={reel} priority sizes="240px" />
       </div>
-      <div className="relative aspect-[9/16] rounded-[2.2rem] border-[7px] border-stone-200/15 bg-black overflow-hidden shadow-[0_40px_90px_-30px_rgba(139,92,246,0.55)] rotate-[-3deg]">
-        <Reel item={reel} priority sizes="260px" />
-      </div>
-    </div>
+      <figcaption className={`mt-3 flex items-center gap-2.5 whitespace-nowrap ${MONO} text-[11px] text-indigo-950`}>
+        <span className="block w-5 h-px bg-indigo-950 shrink-0" aria-hidden />
+        {caption}
+      </figcaption>
+    </figure>
   );
 };
 
@@ -364,87 +373,120 @@ const PhaseChip: FC<{ phase: SalePhase | null }> = ({ phase }) => {
           : phase === 'open'
             ? `Ya abrió · ${formatUsd(priceForPhase('open'))} hasta el lunes 25 de enero, 8:00 p. m.`
             : null;
+  if (!text) return null;
   return (
-    <div className="min-h-[2.5rem] mb-8">
-      {text && (
-        <p className="inline-flex items-center gap-2 border border-violet-400/50 bg-violet-500/15 text-stone-200 font-semibold text-sm md:text-base px-4 py-2 rounded-full">
-          <span className="w-2 h-2 rounded-full bg-violet-400 shrink-0" aria-hidden />
-          {text}
-        </p>
-      )}
-    </div>
+    <p className="inline-flex items-center gap-3 border border-indigo-950 px-4 py-2.5 text-indigo-950 font-semibold text-sm md:text-base leading-snug">
+      <Gota className="w-2.5 h-auto text-violet-600 shrink-0" />
+      {text}
+    </p>
   );
 };
+
+const H1_SIZE = 'text-[19vw] md:text-[14vw] lg:text-[min(11vw,10.5rem)]';
+
+const Hero: FC<{
+  top: [string, string];
+  subtitle: string;
+  figure: string;
+  ficha: { k: string; v: string }[];
+  children: ReactNode;
+}> = ({ top, subtitle, figure, ficha, children }) => (
+  <section className={`bg-stone-200 text-indigo-950 ${PAD} pt-10 pb-14 md:pt-14 md:pb-20`}>
+    <div className="max-w-6xl mx-auto">
+      <motion.div {...fadeUp(0)}>
+        <Bar left={top[0]} right={<span className="text-violet-700">{top[1]}</span>} />
+      </motion.div>
+      <div className="mt-12 md:mt-16 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 lg:gap-16">
+        <div className="min-w-0">
+          <motion.h1 className={`${H1_SIZE} font-black leading-[0.86] tracking-[-0.045em]`} {...fadeUp(0.08)}>
+            <CourseWordmark />
+          </motion.h1>
+          <motion.p className="mt-8 text-2xl sm:text-3xl md:text-4xl font-medium leading-tight tracking-[-0.01em]" {...fadeUp(0.15)}>
+            {subtitle}
+          </motion.p>
+          <motion.div {...fadeUp(0.22)}>{children}</motion.div>
+        </div>
+        {/* Desktop only: on phones the feed right below already shows the work. */}
+        <motion.div className="hidden lg:block lg:mt-4" {...fadeUp(0.3)}>
+          <HeroFigure caption={figure} />
+        </motion.div>
+      </div>
+      <motion.div className="mt-14 md:mt-20" {...fadeUp(0.35)}>
+        <Ficha items={ficha} />
+      </motion.div>
+    </div>
+  </section>
+);
+
+const FICHA_ES = [
+  { k: 'Duración', v: `Unas ${HOURS} h grabadas` },
+  { k: 'Contenido', v: `${MODULE_COUNT} módulos, ${VIDEO_COUNT} videos` },
+  { k: 'Formato', v: 'A tu ritmo, en Mac' },
+  { k: 'Herramientas', v: 'Claude y Claude Code' },
+];
+
+const Section: FC<{ id?: string; dark?: boolean; n: number; label: string; className?: string; children: ReactNode }> = ({
+  id,
+  dark,
+  n,
+  label,
+  className,
+  children,
+}) => (
+  <section
+    id={id}
+    className={`${dark ? 'bg-indigo-950 text-stone-100' : 'bg-stone-200 text-indigo-950'} ${PAD} py-16 md:py-24 scroll-mt-20 ${className ?? ''}`}
+  >
+    <div className="max-w-6xl mx-auto">
+      <Bar dark={dark} left={`${String(n).padStart(2, '0')} · ${label}`} right={<Folio n={n} dark={dark} />} />
+      <div className="mt-10 md:mt-14">{children}</div>
+    </div>
+  </section>
+);
 
 const NO_SCROLLBAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
   <>
-    {/* Hero */}
-    <section className={`bg-indigo-950 text-stone-200 ${PAD} pt-20 pb-24 md:pt-28 md:pb-32`}>
-      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center gap-16 lg:gap-12">
-        <div className="flex-1 min-w-0">
-        <motion.p className="text-violet-400 text-xs font-bold tracking-[0.3em] uppercase mb-6" {...fadeUp(0)}>
-          Curso grabado · En español
-        </motion.p>
-        <motion.h1
-          className="text-[clamp(2.75rem,13vw,3.75rem)] sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl font-black leading-[0.9] tracking-tight mb-8"
-          {...fadeUp(0.1)}
-        >
-          {COURSE_NAME}
-        </motion.h1>
-        <motion.p className="text-violet-400 text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight mb-8" {...fadeUp(0.15)}>
-          {COURSE_SUBTITLE}
-        </motion.p>
-        <motion.p className="text-slate-300 text-xl md:text-2xl leading-snug max-w-2xl mb-8" {...fadeUp(0.2)}>
-          Una marca completa, de la estrategia a la campaña, con un flujo de IA que puedes cobrar.
-        </motion.p>
+    <Hero top={['Curso · con Molly Yllom', 'Tú diriges. La IA suda.']} subtitle={COURSE_SUBTITLE} figure="Fig. 1 · La IA, trabajando" ficha={FICHA_ES}>
+      <p className="mt-5 text-lg md:text-xl leading-snug text-indigo-950/80 max-w-xl">
+        Una marca completa, de la estrategia a la campaña, con un flujo de IA que puedes cobrar.
+      </p>
+      <div className="mt-8 flex flex-col items-start gap-4">
         <PhaseChip phase={phase} />
-        <motion.div {...fadeUp(0.3)}>
-          <a
-            href="#precio"
-            className="inline-block bg-violet-500 text-stone-200 font-bold px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-400"
-          >
-            Ver precio y fechas ↓
-          </a>
-        </motion.div>
-        </div>
-        <motion.div className="lg:pr-24" {...fadeUp(0.35)}>
-          <HeroPhone />
-        </motion.div>
+        <a href="#precio" className={BTN_INK}>
+          Ver precio y fechas ↓
+        </a>
       </div>
-    </section>
+    </Hero>
 
-    <Stats
-      items={[
-        { value: `${HOURS} h`, label: 'de video' },
-        { value: '27', label: 'posts en noviembre' },
-        { value: `${MODULE_COUNT}`, label: 'módulos' },
-        { value: 'Mac', label: 'solamente' },
-      ]}
-    />
-
-    {/* The proof: her own feed */}
-    <section className={`bg-stone-200 ${PAD} py-20 md:py-28`}>
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20 items-center">
+    {/* 01 · The proof: her own feed */}
+    <Section n={1} label="La prueba" className="pt-0 md:pt-0">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20 items-start">
         <motion.div {...fadeUpView(0)}>
-          <Kicker>La prueba</Kicker>
           <H2 first="Ya lo viste," second="aunque no lo sabías" className="mb-6" />
-          <p className="text-indigo-950/70 text-lg leading-relaxed max-w-md">
+          <p className="text-indigo-950/80 text-lg leading-relaxed max-w-md">
             Todo mi feed desde noviembre lo hice dirigiendo a la IA. Yo dirigí, la IA ejecutó.
           </p>
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-block mt-6 font-mono text-sm text-violet-500 hover:text-indigo-950"
-          >
+          <dl className="mt-10 grid grid-cols-2 border-t border-indigo-950 pt-4 max-w-md">
+            <div className="pr-3">
+              <dt className={`${MONO} text-[11px] text-stone-600`}>Piezas</dt>
+              <dd className="mt-1 text-5xl font-black tracking-[-0.03em] leading-none">27</dd>
+              <dd className="mt-2 text-sm text-indigo-950/80">en un mes</dd>
+            </div>
+            <div className="pl-5 border-l border-indigo-950/20">
+              <dt className={`${MONO} text-[11px] text-stone-600`}>Horas</dt>
+              <dd className="mt-1 text-5xl font-black tracking-[-0.03em] leading-none">45</dd>
+              <dd className="mt-2 text-sm text-indigo-950/80">unas, dirigiendo a la IA</dd>
+            </div>
+          </dl>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className={`inline-block mt-8 ${MONO} text-sm text-violet-700 hover:text-indigo-950`}>
             @holasoymolly →
           </a>
         </motion.div>
         <motion.div className="grid grid-cols-3 gap-1 md:gap-1.5" {...fadeUpView(0.1)} aria-label="Cuadrícula del feed de @holasoymolly">
           {FEED_GRID.map((piece) => (
-            <div key={piece.src} className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:rounded-md bg-white">
+            <div key={piece.src} className="relative aspect-[4/5] overflow-hidden bg-white">
               <ProtectedImage
                 src={piece.src}
                 alt={piece.alt}
@@ -456,253 +498,199 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
           ))}
         </motion.div>
       </div>
-    </section>
+    </Section>
 
-    {/* Course path */}
-    <section id="temario" className={`bg-indigo-950 text-stone-200 ${PAD} py-20 md:py-28 scroll-mt-20`}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div {...fadeUpView(0)}>
-          <Kicker dark>El camino</Kicker>
-          <H2 dark first="De la estrategia" second="a la campaña" className="mb-4" />
-          <p className="text-slate-400 text-lg mb-12 md:mb-16">Primero, los fundamentos y tu estudio con agents.</p>
-        </motion.div>
-        <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-          {PATH.map((step, i) => {
-            const Icon = ICONS[step.icon];
-            return (
-              <motion.li
-                key={step.title}
-                className="border border-stone-200/10 rounded-2xl p-4 md:p-8 flex flex-col gap-3 md:gap-4 hover:border-violet-500/40 transition-colors"
-                {...fadeUpView(i * 0.08)}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="w-11 h-11 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-violet-500 flex items-center justify-center">
-                    <Icon size={24} className="text-stone-200" aria-hidden />
-                  </span>
-                  <span className="text-stone-200/15 text-4xl md:text-5xl font-black leading-none">{i + 1}</span>
-                </div>
-                <h3 className="text-lg md:text-2xl font-black leading-tight">{step.title}</h3>
-                <p className="text-slate-400 text-sm md:text-base leading-snug">{step.line}</p>
-              </motion.li>
-            );
-          })}
+    {/* 02 · Course path (ink block 1 of 2) */}
+    <Section id="temario" dark n={2} label="El camino">
+      <motion.div {...fadeUpView(0)}>
+        <H2 dark first="De la estrategia" second="a la campaña" className="mb-4" />
+        <p className="text-stone-300 text-lg mb-12 md:mb-16">Primero, los fundamentos y tu estudio con agents.</p>
+      </motion.div>
+      <ol className="grid grid-cols-2 md:grid-cols-4 border-t border-stone-200/50 pt-5">
+        {PATH.map((step, i) => (
+          <motion.li key={step.title} className={`pr-3 flex flex-col gap-2 ${cellRule(i, true)}`} {...fadeUpView(i * 0.06)}>
+            <span className={`${MONO} text-[11px] text-violet-400`}>{String(i + 1).padStart(2, '0')}</span>
+            <h3 className="text-xl md:text-2xl font-black leading-tight tracking-[-0.01em]">{step.title}</h3>
+            <p className="text-stone-300 text-sm md:text-base leading-snug">{step.line}</p>
+          </motion.li>
+        ))}
+      </ol>
+
+      <details className="group mt-14">
+        <summary className={`${BTN_LINE_DARK} cursor-pointer list-none text-base md:text-base py-3 [&::-webkit-details-marker]:hidden`}>
+          Ver el temario completo
+          <RiArrowDownSLine size={20} className="transition-transform duration-300 group-open:rotate-180" aria-hidden />
+        </summary>
+        <p className={`${MONO} text-[11px] text-stone-400 mt-8 mb-2`}>
+          Todo se abre junto el 12 de enero · {VIDEO_COUNT} videos
+        </p>
+        <ol className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12">
+          {MODULES.map((m) => (
+            <li key={m.number} className="flex items-baseline gap-4 py-3 border-b border-stone-200/15">
+              <span className={`${MONO} text-xs text-violet-400 w-10 shrink-0`}>{m.number}</span>
+              <span className="flex-1 min-w-0 text-stone-100 font-medium leading-snug">{m.title}</span>
+              <span className="font-mono text-[11px] text-stone-400 shrink-0">{m.minutes} min</span>
+            </li>
+          ))}
         </ol>
+      </details>
+    </Section>
 
-        <details className="group mt-10">
-          <summary className="cursor-pointer list-none inline-flex items-center gap-2 border border-stone-200/20 text-slate-300 font-semibold px-6 py-3 rounded-full transition-colors hover:border-violet-400 hover:text-violet-400 [&::-webkit-details-marker]:hidden">
-            Ver el temario completo
-            <RiArrowDownSLine size={20} className="transition-transform duration-300 group-open:rotate-180" aria-hidden />
-          </summary>
-          <p className="font-mono text-xs text-slate-400 mt-6 mb-4">
-            Todo se abre junto el 12 de enero
-          </p>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {MODULES.map((m) => (
-              <li key={m.number} className="bg-stone-200/5 rounded-xl px-5 py-4 flex items-center gap-4">
-                <span className="text-violet-400 font-black text-3xl leading-none w-14 shrink-0">{m.number}</span>
-                <span className="flex flex-col gap-1 min-w-0">
-                  <span className="text-stone-200 font-bold leading-snug">{m.title}</span>
-                  <span className="font-mono text-[11px] text-slate-400">
-                    {m.minutes} min
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </details>
+    {/* 03 · What you'll be able to make: Molly's own pieces, by kind, no process. */}
+    <Section n={3} label="Lo que vas a poder hacer" className="overflow-hidden">
+      <motion.div {...fadeUpView(0)}>
+        <H2 first="Esto lo hice yo." second="Después, lo haces tú." />
+      </motion.div>
+      <div className="flex flex-col gap-10 md:flex-row md:flex-wrap md:gap-x-8 md:gap-y-12">
+        {SHOWCASE.map((group, g) => (
+          <motion.div key={group.label} className="flex flex-col gap-3 min-w-0" {...fadeUpView(Math.min(g * 0.05, 0.25))}>
+            <p className={`${MONO} text-[11px] text-indigo-950`}>{group.label}</p>
+            <div className={`flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 md:mx-0 md:px-0 md:scroll-px-0 md:overflow-visible ${NO_SCROLLBAR}`}>
+              {group.items.map((item) => (
+                <div
+                  key={item.src}
+                  className={`relative snap-start shrink-0 h-[300px] md:h-[210px] lg:h-[240px] overflow-hidden bg-white ring-1 ring-indigo-950/10 ${
+                    isVideo(item.src) ? 'aspect-[9/16]' : 'aspect-[4/5]'
+                  }`}
+                >
+                  {isVideo(item.src) ? (
+                    <Reel item={item} sizes="(min-width: 1024px) 135px, 170px" />
+                  ) : (
+                    <ProtectedImage src={item.src} alt={item.alt} fill sizes="(min-width: 1024px) 192px, 240px" className="object-cover" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        ))}
       </div>
-    </section>
+    </Section>
 
-    {/* What you'll be able to make: Molly's own pieces, by kind, no process. */}
-    <section className={`bg-stone-200 ${PAD} py-20 md:py-28 overflow-hidden`}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div {...fadeUpView(0)}>
-          <Kicker>Lo que vas a poder hacer</Kicker>
-          <H2 first="Esto lo hice yo." second="Después, lo haces tú." />
-        </motion.div>
-        <div className="flex flex-col gap-10 md:flex-row md:flex-wrap md:gap-x-8 md:gap-y-12">
-          {SHOWCASE.map((group, g) => (
-            <motion.div key={group.label} className="flex flex-col gap-3 min-w-0" {...fadeUpView(Math.min(g * 0.05, 0.25))}>
-              <p className="text-indigo-950 text-xs font-bold tracking-[0.2em] uppercase">{group.label}</p>
-              <div
-                className={`flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 md:mx-0 md:px-0 md:scroll-px-0 md:overflow-visible ${NO_SCROLLBAR}`}
-              >
-                {group.items.map((item) => (
-                  <div
-                    key={item.src}
-                    className={`relative snap-start shrink-0 h-[300px] md:h-[210px] lg:h-[240px] overflow-hidden rounded-lg bg-white shadow-[0_10px_30px_-15px_rgba(30,27,75,0.35)] ${
-                      isVideo(item.src) ? 'aspect-[9/16]' : 'aspect-[4/5]'
-                    }`}
-                  >
-                    {isVideo(item.src) ? (
-                      <Reel item={item} sizes="(min-width: 1024px) 135px, 170px" />
-                    ) : (
-                      <ProtectedImage
-                        src={item.src}
-                        alt={item.alt}
-                        fill
-                        sizes="(min-width: 1024px) 192px, 240px"
-                        className="object-cover"
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    {/* 04 · What's included */}
+    <Section n={4} label="Qué incluye" className="pt-0 md:pt-0">
+      <motion.div {...fadeUpView(0)}>
+        <H2 first="Los videos, y lo que" second="te llevas a tu estudio" />
+      </motion.div>
+      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
+        {INCLUDES.map((item, i) => (
+          <motion.li key={item.title} className="border-t border-indigo-950/25 pt-4 pb-8 flex gap-4" {...fadeUpView(Math.min(i * 0.04, 0.3))}>
+            <span className={`${MONO} text-[11px] text-violet-700 pt-1.5 w-6 shrink-0`}>{String(i + 1).padStart(2, '0')}</span>
+            <span className="flex flex-col gap-1">
+              <h3 className="font-bold text-lg leading-snug">{item.title}</h3>
+              <p className="text-indigo-950/75 leading-snug">{item.line}</p>
+            </span>
+          </motion.li>
+        ))}
+      </ol>
+      <ul className={`mt-4 flex flex-wrap gap-x-3 gap-y-2 border-y border-indigo-950 py-4 ${MONO} text-xs md:text-[13px]`}>
+        {HOW.map((label, i) => (
+          <li key={label} className="flex items-center gap-3">
+            {i > 0 && <span className="text-violet-700" aria-hidden>·</span>}
+            {label}
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    {/* 05 · Who it is for */}
+    <Section n={5} label="Para quién" className="pt-0 md:pt-0">
+      <motion.div {...fadeUpView(0)}>
+        <H2 first="¿Es para ti?" second="Mira la lista" />
+      </motion.div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
+        {[
+          { title: 'Sí, si…', items: FOR_YOU, Icon: RiCheckLine, iconClass: 'text-violet-700' },
+          { title: 'No, si…', items: NOT_FOR_YOU, Icon: RiCloseLine, iconClass: 'text-stone-600' },
+        ].map((col, c) => (
+          <motion.div key={col.title} {...fadeUpView(c * 0.08)}>
+            <p className={`${MONO} text-xs md:text-[13px] pb-3 border-b-2 border-indigo-950`}>{col.title}</p>
+            <ul>
+              {col.items.map((item) => (
+                <li key={item} className="flex items-start gap-3 py-3.5 border-b border-indigo-950/15 text-lg leading-snug">
+                  <col.Icon size={20} className={`shrink-0 mt-1 ${col.iconClass}`} aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
       </div>
-    </section>
+      <p className="text-indigo-950/75 text-base mt-6">Necesitas el plan Pro de Claude: USD 20 al mes.</p>
+    </Section>
 
-    {/* What's included */}
-    <section className={`bg-indigo-950 text-stone-200 ${PAD} py-20 md:py-28`}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div {...fadeUpView(0)}>
-          <Kicker dark>Qué incluye</Kicker>
-          <H2 dark first="Los videos, y lo que" second="te llevas a tu estudio" />
-        </motion.div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-          {INCLUDES.map((item, i) => {
-            const Icon = ICONS[item.icon];
-            return (
-              <motion.div
-                key={item.title}
-                className="border border-stone-200/10 rounded-2xl p-5 md:p-6 flex flex-col gap-3 hover:border-violet-500/40 transition-colors"
-                {...fadeUpView(Math.min(i * 0.05, 0.3))}
-              >
-                <Icon size={30} className="text-violet-400" aria-hidden />
-                <h3 className="text-stone-200 font-bold text-base md:text-lg leading-snug">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-snug">{item.line}</p>
-              </motion.div>
-            );
-          })}
-        </div>
-        {/* How it works: four icons, folded in here to keep the light/dark rhythm. */}
-        <div className="mt-14 pt-10 border-t border-stone-200/10 grid grid-cols-2 md:grid-cols-4 gap-8">
-          {HOW.map((item, i) => {
-            const Icon = ICONS[item.icon];
-            return (
-              <motion.div key={item.label} className="flex items-center gap-4" {...fadeUpView(i * 0.06)}>
-                <span className="w-14 h-14 rounded-full bg-violet-500 flex items-center justify-center shrink-0">
-                  <Icon size={26} className="text-stone-200" aria-hidden />
-                </span>
-                <span className="text-stone-200 font-bold text-base md:text-lg leading-snug">{item.label}</span>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    {/* Who it is for */}
-    <section className={`bg-stone-200 ${PAD} py-20 md:py-28`}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div {...fadeUpView(0)}>
-          <Kicker>Para quién</Kicker>
-          <H2 first="¿Es para ti?" second="Mira la lista" />
-        </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[
-            { title: 'Sí, si…', items: FOR_YOU, Icon: RiCheckLine, iconClass: 'bg-violet-500 text-stone-200' },
-            { title: 'No, si…', items: NOT_FOR_YOU, Icon: RiCloseLine, iconClass: 'bg-indigo-950/10 text-indigo-950' },
-          ].map((col, c) => (
-            <motion.div key={col.title} className="bg-white rounded-2xl p-6 md:p-8" {...fadeUpView(c * 0.1)}>
-              <p className="text-indigo-950 text-2xl font-black mb-6">{col.title}</p>
-              <ul className="flex flex-col gap-4">
-                {col.items.map((item) => (
-                  <li key={item} className="flex items-center gap-4 text-indigo-950/80 text-lg leading-snug">
-                    <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${col.iconClass}`}>
-                      <col.Icon size={18} aria-hidden />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-        <p className="text-indigo-950/60 text-base mt-6">Necesitas el plan Pro de Claude: USD 20 al mes.</p>
-      </div>
-    </section>
-
-
-    {/* About */}
-    <section className="flex flex-col md:flex-row bg-indigo-950 md:min-h-[460px]">
-      <figure className="w-full md:w-1/2 h-72 md:h-auto overflow-hidden shrink-0 relative">
-        <ProtectedImage
-          src="/img/molly/molly2.webp"
-          alt="Molly Yllom"
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          quality={90}
-          className="object-cover"
-          style={{ objectPosition: 'center 40%' }}
-        />
-      </figure>
-      <div className="w-full md:w-1/2 text-stone-200 flex flex-col justify-center px-6 py-16 md:px-14 lg:px-20">
-        <motion.div {...fadeUpView(0)}>
-          <Kicker dark>Quién soy</Kicker>
-          <h2 className="text-4xl sm:text-5xl font-black leading-tight mb-6">
-            Soy Molly<span className="text-violet-400">.</span>
-          </h2>
-          <p className="text-slate-300 text-lg leading-relaxed max-w-md">
+    {/* 06 · About */}
+    <Section n={6} label="Quién soy" className="pt-0 md:pt-0">
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-16 items-end">
+        <figure>
+          <div className="relative aspect-[4/3] md:aspect-[4/5] overflow-hidden bg-indigo-950">
+            <ProtectedImage
+              src="/img/molly/molly2.webp"
+              alt="Molly Yllom"
+              fill
+              sizes="(min-width: 768px) 40vw, 100vw"
+              quality={90}
+              className="object-cover"
+              style={{ objectPosition: 'center 40%' }}
+            />
+          </div>
+          <figcaption className={`mt-3 flex items-center gap-3 ${MONO} text-[11px]`}>
+            <span className="block w-8 h-px bg-indigo-950 shrink-0" aria-hidden />
+            Fig. 2 · La que dirige
+          </figcaption>
+        </figure>
+        <motion.div className="md:pb-10" {...fadeUpView(0)}>
+          <H2 first="Soy Molly." className="mb-6" />
+          <p className="text-indigo-950/80 text-lg md:text-xl leading-relaxed max-w-md">
             Más de 17 años en diseño y dirección de arte, desde Santo Domingo. Este es el método que uso con mis clientes.
           </p>
         </motion.div>
       </div>
-    </section>
+    </Section>
 
-    {/* Price */}
-    <section id="precio" className={`bg-stone-200 ${PAD} py-20 md:py-28 scroll-mt-20`}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div className="text-center" {...fadeUpView(0)}>
-          <Kicker>Precio</Kicker>
-          <H2 first="Lo que cuesta," second="y hasta cuándo" />
-        </motion.div>
-        <motion.div {...fadeUpView(0.1)}>
-          <PriceCard copy={PRICE_ES} phase={phase} lang="es" />
-        </motion.div>
-      </div>
-    </section>
+    {/* 07 · Price (ink block 2 of 2) */}
+    <Section id="precio" dark n={7} label="Precio">
+      <motion.div {...fadeUpView(0)}>
+        <H2 dark first="Lo que cuesta," second="y hasta cuándo" />
+      </motion.div>
+      <motion.div {...fadeUpView(0.08)}>
+        <PriceBlock copy={PRICE_ES} phase={phase} lang="es" />
+      </motion.div>
+    </Section>
 
     {/* Mentorship upsell */}
-    <section className={`bg-indigo-950 text-stone-200 ${PAD} py-12`}>
+    <section className={`bg-stone-200 ${PAD} pt-10 md:pt-12`}>
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <p className="text-lg text-slate-300">
-          <span className="text-stone-200 font-bold">¿Quieres que revise tu proyecto?</span> Mentoría 1 a 1: USD{' '}
+        <p className="text-lg text-indigo-950/80">
+          <span className="text-indigo-950 font-bold">¿Quieres que revise tu proyecto?</span> Mentoría 1 a 1: USD{' '}
           {MENTORSHIP_STUDENT_PRICE_USD} para alumnos (en vez de {MENTORSHIP_PRICE_USD}).
         </p>
-        <TransitionLink
-          href="/contacto"
-          className="self-start md:self-auto shrink-0 border border-stone-200/20 text-slate-300 font-semibold px-6 py-3 rounded-full transition-colors duration-300 hover:border-violet-400 hover:text-violet-400 whitespace-nowrap"
-        >
+        <TransitionLink href="/contacto" className={`${BTN_LINE} self-start md:self-auto shrink-0 py-3 text-base md:text-base whitespace-nowrap`}>
           Ver la mentoría →
         </TransitionLink>
       </div>
     </section>
 
-    {/* FAQ */}
-    <section className={`bg-stone-200 ${PAD} py-20 md:py-28`}>
-      <div className="max-w-4xl mx-auto">
+    {/* 08 · FAQ */}
+    <Section n={8} label="Preguntas" className="pt-14 md:pt-16">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 lg:gap-16">
         <motion.div {...fadeUpView(0)}>
-          <Kicker>Preguntas</Kicker>
-          <H2 first="Lo que me" second="suelen preguntar" />
+          <H2 first="Lo que me" second="suelen preguntar" className="mb-4 lg:text-5xl" />
         </motion.div>
-        <div className="flex flex-col gap-3">
+        <div>
           {FAQ_ES.map((item) => (
-            <details key={item.q} className="group bg-white rounded-2xl px-6 py-5 md:px-8">
-              <summary className="cursor-pointer list-none flex items-start justify-between gap-6 text-indigo-950 font-bold text-lg leading-snug [&::-webkit-details-marker]:hidden">
+            <details key={item.q} className="group border-b border-indigo-950/20 first:border-t first:border-indigo-950">
+              <summary className="cursor-pointer list-none flex items-start justify-between gap-6 py-5 text-indigo-950 font-bold text-lg leading-snug [&::-webkit-details-marker]:hidden">
                 {item.q}
-                <span className="text-violet-500 text-2xl leading-none transition-transform duration-300 group-open:rotate-45" aria-hidden>
+                <span className="font-mono font-normal text-violet-700 text-2xl leading-none transition-transform duration-300 group-open:rotate-45" aria-hidden>
                   +
                 </span>
               </summary>
-              <p className="text-indigo-950/70 text-base leading-relaxed mt-3">{item.a}</p>
+              <p className="text-indigo-950/80 text-base leading-relaxed pb-6 max-w-2xl">{item.a}</p>
             </details>
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   </>
 );
 
@@ -716,7 +704,13 @@ const PRICE_EN: PriceCopy = {
   openLabel: 'Opening price',
   regularLabel: 'Price',
   now: 'Now',
-  bullets: [`About ${HOURS} hours of video, in ${MODULE_COUNT} modules`, 'Templates, skills and a sample brand', 'Student community on Telegram', 'Email support'],
+  includesLabel: 'What you get',
+  bullets: [
+    `About ${HOURS} hours of video: ${VIDEO_COUNT} videos in ${MODULE_COUNT} modules`,
+    'Templates, skills and a sample brand',
+    'Student community on Telegram',
+    'Email support',
+  ],
   window: (phase, lang) => {
     if (phase === 'before') return `From December 17 until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;
     if (phase === 'presale') return `Until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;
@@ -740,6 +734,13 @@ const PRICE_EN: PriceCopy = {
   timezoneNote: 'Santo Domingo and Puerto Rico time (AST, UTC-4).',
 };
 
+const FICHA_EN = [
+  { k: 'Length', v: `About ${HOURS} h recorded` },
+  { k: 'Content', v: `${MODULE_COUNT} modules, ${VIDEO_COUNT} videos` },
+  { k: 'Format', v: 'At your pace, on a Mac' },
+  { k: 'Tools', v: 'Claude and Claude Code' },
+];
+
 const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
   const router = useRouter();
   // Pinned to Spanish on purpose: TransitionLink would keep the reader under /en.
@@ -747,56 +748,25 @@ const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
 
   return (
     <>
-      <section className={`bg-indigo-950 text-stone-200 ${PAD} pt-20 pb-24 md:pt-28 md:pb-32`}>
-        <div className="max-w-6xl mx-auto">
-          <motion.p className="text-violet-400 text-xs font-bold tracking-[0.3em] uppercase mb-6" {...fadeUp(0)}>
-            {EN.label}
-          </motion.p>
-          <motion.h1
-            className="text-[clamp(2.75rem,13vw,3.75rem)] sm:text-7xl md:text-8xl font-black leading-[0.9] tracking-tight mb-8"
-            {...fadeUp(0.1)}
-          >
-            {COURSE_NAME}
-          </motion.h1>
-          <motion.p className="text-violet-400 text-2xl sm:text-3xl md:text-4xl font-black leading-tight tracking-tight mb-8" {...fadeUp(0.15)}>
-            {COURSE_SUBTITLE_EN}
-          </motion.p>
-          <motion.p className="text-slate-300 text-xl md:text-2xl leading-snug max-w-2xl mb-4" {...fadeUp(0.2)}>
-            {EN.line}
-          </motion.p>
-          <motion.p className="text-stone-200 font-semibold max-w-2xl mb-10" {...fadeUp(0.25)}>
-            {EN.spanishNote}
-          </motion.p>
-          <motion.div {...fadeUp(0.3)}>
-            <button
-              type="button"
-              onClick={goToSpanish}
-              className="border border-stone-200/20 text-slate-300 font-semibold px-8 py-4 rounded-full transition-colors duration-300 hover:border-violet-400 hover:text-violet-400 cursor-pointer"
-            >
-              {EN.readSpanish}
-            </button>
-          </motion.div>
+      <Hero top={[EN.label, 'You direct. AI sweats.']} subtitle={COURSE_SUBTITLE_EN} figure="Fig. 1 · AI, at work" ficha={FICHA_EN}>
+        <p className="mt-5 text-lg md:text-xl leading-snug text-indigo-950/80 max-w-xl">{EN.line}</p>
+        <p className="mt-4 font-semibold max-w-xl">{EN.spanishNote}</p>
+        <div className="mt-8">
+          <button type="button" onClick={goToSpanish} className={`${BTN_LINE} cursor-pointer`}>
+            {EN.readSpanish}
+          </button>
         </div>
-      </section>
+      </Hero>
 
-      <Stats
-        items={[
-          { value: `${HOURS} h`, label: 'of video' },
-          { value: '27', label: 'posts in November' },
-          { value: `${MODULE_COUNT}`, label: 'modules' },
-          { value: 'Mac', label: 'only' },
-        ]}
-      />
-
-      <section id="precio" className={`bg-stone-200 ${PAD} py-20 md:py-28`}>
+      <section id="precio" className={`bg-indigo-950 text-stone-100 ${PAD} py-16 md:py-24`}>
         <div className="max-w-6xl mx-auto">
-          <motion.div className="text-center" {...fadeUpView(0)}>
-            <Kicker>Price</Kicker>
-            <H2 first="What it costs," second="and until when" />
-          </motion.div>
-          <motion.div {...fadeUpView(0.1)}>
-            <PriceCard copy={PRICE_EN} phase={phase} lang="en" />
-          </motion.div>
+          <Bar dark left="Price" />
+          <div className="mt-10 md:mt-14">
+            <motion.div {...fadeUpView(0)}>
+              <H2 dark first="What it costs," second="and until when" />
+            </motion.div>
+            <PriceBlock copy={PRICE_EN} phase={phase} lang="en" />
+          </div>
         </div>
       </section>
     </>

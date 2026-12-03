@@ -12,6 +12,7 @@ import { trackWaitlistSignupSubmitted } from "@/lib/analytics";
 import { KIT_GENERAL_WAITLIST_FORM_ID, kitFormAction } from "@/lib/kit";
 import {
   COURSE_NAME,
+  CourseWordmark,
   COURSE_SUBTITLE,
   COURSE_SUBTITLE_EN,
   COURSE_OPENS_AT,
@@ -149,12 +150,12 @@ const GeneralForm: FC<{ lang: Language }> = ({ lang }) => {
         autoComplete="email"
         placeholder={g.emailPlaceholder}
         disabled={!ready}
-        className="flex-1 min-w-0 bg-stone-200 border border-indigo-950/10 rounded-full px-5 py-3.5 text-indigo-950 placeholder:text-indigo-950/40 focus:outline-none focus:border-violet-500 disabled:opacity-60"
+        className="flex-1 min-w-0 bg-stone-200 border border-indigo-950/30 px-5 py-3.5 text-indigo-950 placeholder:text-indigo-950/40 focus:outline-none focus:border-violet-500 disabled:opacity-60"
       />
       <button
         type="submit"
         disabled={!ready}
-        className="bg-indigo-950 text-stone-200 font-bold px-6 py-3.5 rounded-full transition-colors duration-300 hover:bg-violet-500 disabled:opacity-60 disabled:hover:bg-indigo-950 whitespace-nowrap"
+        className="bg-indigo-950 text-stone-100 font-bold px-6 py-3.5 transition-colors duration-300 hover:bg-violet-700 disabled:opacity-60 disabled:hover:bg-indigo-950 whitespace-nowrap"
       >
         {ready ? g.button : g.soon}
       </button>
@@ -202,20 +203,20 @@ export const WorkshopsPage: FC = () => {
       <section className={`bg-stone-200 ${PAD} py-16 md:py-24`}>
         <div className="max-w-6xl mx-auto">
           {status !== 'none' && (
-            <p className="mb-8 bg-violet-500 text-stone-200 font-semibold rounded-2xl px-6 py-4">
+            <p className="mb-8 bg-indigo-950 text-stone-100 font-semibold border-l-4 border-violet-500 px-6 py-4">
               {status === 'confirmed' ? c.confirmed : c.joined}
             </p>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Design course: presale from 17 Dec 2026, opens 12 Jan 2027 */}
-            <motion.article className="bg-white rounded-3xl overflow-hidden flex flex-col" {...fadeUp(0.25)}>
+            <motion.article className="bg-white border border-indigo-950 overflow-hidden flex flex-col" {...fadeUp(0.25)}>
               <TransitionLink href="/talleres/diseno-con-ia" className="block bg-indigo-950 px-6 pt-8 pb-0 md:px-8" aria-label={COURSE_NAME}>
                 <div className="grid grid-cols-3 gap-2 translate-y-6">
                   {DESIGN_COVERS.map((cover, i) => (
                     <div
                       key={cover.src}
-                      className={`relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl ${i === 1 ? '-translate-y-4' : ''}`}
+                      className={`relative aspect-[4/5] overflow-hidden ring-1 ring-stone-200/20 ${i === 1 ? '-translate-y-4' : ''}`}
                     >
                       <ProtectedImage src={cover.src} alt={cover.alt} fill sizes="(min-width: 768px) 180px, 30vw" className="object-cover" />
                     </div>
@@ -223,18 +224,17 @@ export const WorkshopsPage: FC = () => {
                 </div>
               </TransitionLink>
               <div className="p-6 md:p-8 pt-12 md:pt-14 flex flex-col gap-4 flex-1">
-                <p className="text-violet-500 text-xs font-bold tracking-[0.25em] uppercase">{c.design.kicker}</p>
-                <h2 className="text-indigo-950 text-3xl md:text-4xl font-black leading-[1.05] tracking-tight">
-                  {COURSE_NAME}
-                  <br />
-                  <span className="text-violet-500">{c.design.subtitle}</span>
+                <p className="font-mono font-medium text-[11px] tracking-[0.06em] uppercase text-violet-700 pb-3 border-b border-indigo-950">{c.design.kicker}</p>
+                <h2 className="text-indigo-950 text-5xl md:text-6xl font-black leading-[0.86] tracking-[-0.045em] mt-2">
+                  <CourseWordmark />
                 </h2>
+                <p className="text-indigo-950 text-xl md:text-2xl font-medium leading-tight tracking-[-0.01em]">{c.design.subtitle}</p>
                 <p className="text-indigo-950/70 text-lg leading-snug">{c.design.line}</p>
                 <p className="font-mono text-sm text-indigo-950 min-h-[1.25rem]">{phase ? c.design.price(phase) : ''}</p>
                 <div className="mt-auto pt-2">
                   <TransitionLink
                     href="/talleres/diseno-con-ia"
-                    className="inline-block bg-violet-500 text-stone-200 font-bold px-8 py-4 rounded-full transition-colors duration-300 hover:bg-violet-400"
+                    className="inline-block bg-indigo-950 text-stone-100 font-bold px-8 py-4 transition-colors duration-300 hover:bg-violet-700"
                   >
                     {c.design.button}
                   </TransitionLink>
@@ -243,12 +243,12 @@ export const WorkshopsPage: FC = () => {
             </motion.article>
 
             {/* General workshop: waitlist until March 2027 */}
-            <motion.article className="bg-white rounded-3xl overflow-hidden flex flex-col" {...fadeUp(0.35)}>
+            <motion.article className="bg-white border border-indigo-950 overflow-hidden flex flex-col" {...fadeUp(0.35)}>
               <div className="bg-violet-500 px-6 md:px-8 flex items-end min-h-[220px] md:min-h-[260px] pb-6">
                 <p className="text-indigo-950 text-5xl md:text-6xl font-black leading-[0.95] tracking-tight">{c.general.tile}</p>
               </div>
               <div className="p-6 md:p-8 flex flex-col gap-4 flex-1">
-                <p className="text-violet-500 text-xs font-bold tracking-[0.25em] uppercase">{c.general.kicker}</p>
+                <p className="font-mono font-medium text-[11px] tracking-[0.06em] uppercase text-violet-700 pb-3 border-b border-indigo-950">{c.general.kicker}</p>
                 <h2 className="text-indigo-950 text-3xl md:text-4xl font-black leading-[1.05] tracking-tight">{GENERAL_COURSE_NAME}</h2>
                 <p className="text-indigo-950/70 text-lg leading-snug">{c.general.line}</p>
                 <p className="font-mono text-sm text-indigo-950">{c.general.price}</p>

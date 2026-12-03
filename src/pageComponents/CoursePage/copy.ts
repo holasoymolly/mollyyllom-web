@@ -46,12 +46,19 @@ export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
 /** «12 módulos», como en la portada: el video de instalación (A) va aparte. */
 export const MODULE_COUNT = MODULES.filter((m) => m.number !== 'A').length;
 
-/** The four big steps of the course path. `icon` is resolved in the component. */
+/**
+ * Videos del curso, contados en los guiones completos el 3 dic 2026: 72 (incluye
+ * el de instalación, 0.0, 0.0b, 0.7 y el cierre). No son 83: once de los títulos
+ * `##` son la «Tarea» de cada módulo, que va al final de la última lección.
+ */
+export const VIDEO_COUNT = 72;
+
+/** The four big steps of the course path. */
 export const PATH = [
-  { icon: 'strategy', title: 'Estrategia', line: 'Workshop, informe y perfil estético.' },
-  { icon: 'logo', title: 'Logo y sistema', line: 'El logo lo haces tú. Nunca lo genera la IA.' },
-  { icon: 'web', title: 'Web', line: 'Publicada, sin saber programar.' },
-  { icon: 'campaign', title: 'Campaña', line: 'Calendario, textos y video corto.' },
+  { title: 'Estrategia', line: 'Workshop, informe y perfil estético.' },
+  { title: 'Logo y sistema', line: 'El logo lo haces tú. Nunca lo genera la IA.' },
+  { title: 'Web', line: 'Publicada, sin saber programar.' },
+  { title: 'Campaña', line: 'Calendario, textos y video corto.' },
 ] as const;
 
 export const FOR_YOU = [
@@ -65,28 +72,27 @@ export const NOT_FOR_YOU = [
   'Quieres que la IA te haga el logo.',
   'Trabajas en Windows.',
   'Prefieres ChatGPT (adaptarlo va por tu cuenta).',
-  'Buscas clases en vivo.',
-  'Necesitas garantía de devolución.',
+  'Buscas un curso con clases en vivo.',
 ];
 
-/** What's included. `icon` is resolved in the component. Max six words per line. */
+/**
+ * What's included. Max six words per line. Nine items so the 3×3 grid closes.
+ * The monthly free Live (from March 2027) is the one promised in slide 13 of
+ * the 17 Dec class.
+ */
 export const INCLUDES = [
-  { icon: 'templates', title: 'Plantillas de mi método', line: 'Workshop, informe, brief y razonamiento.' },
-  { icon: 'claude', title: 'Un CLAUDE.md base', line: 'Para la carpeta de cada proyecto.' },
-  { icon: 'skills', title: 'Tres skills', line: 'Marca, rondas de logo y voz.' },
-  { icon: 'prompts', title: 'Prompts listos', line: 'De imagen y de cada video.' },
-  { icon: 'clauses', title: 'Cláusulas para tu contrato', line: 'En lenguaje sencillo.' },
-  { icon: 'glossary', title: 'Glosario', line: 'Los términos en inglés, explicados.' },
-  { icon: 'example', title: 'La Mecedora', line: 'Panadería inventada de Villa Consuelo.' },
-  { icon: 'final', title: 'Proyecto final', line: 'Una marca completa en dos semanas.' },
+  { title: 'Plantillas de mi método', line: 'Workshop, informe, brief y razonamiento.' },
+  { title: 'Un CLAUDE.md base', line: 'Para la carpeta de cada proyecto.' },
+  { title: 'Tres skills', line: 'Marca, rondas de logo y voz.' },
+  { title: 'Prompts listos', line: 'De imagen y de cada video.' },
+  { title: 'Cláusulas para tu contrato', line: 'En lenguaje sencillo.' },
+  { title: 'Glosario', line: 'Los términos en inglés, explicados.' },
+  { title: 'La Mecedora', line: 'Panadería inventada de Villa Consuelo.' },
+  { title: 'Proyecto final', line: 'Una marca completa en dos semanas.' },
+  { title: 'Un en vivo gratis al mes', line: 'Por Instagram, desde marzo.' },
 ] as const;
 
-export const HOW = [
-  { icon: 'video', label: 'Grabado' },
-  { icon: 'pace', label: 'A tu ritmo' },
-  { icon: 'mail', label: 'Dudas por correo' },
-  { icon: 'telegram', label: 'Comunidad en Telegram' },
-] as const;
+export const HOW = ['Grabado', 'A tu ritmo', 'Dudas por correo', 'Comunidad en Telegram'] as const;
 
 /**
  * Preguntas frecuentes de la preventa de diciembre (2 dic 2026). Sin garantía de
@@ -140,11 +146,11 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Cuánto tiempo me toma?',
-    a: 'Unas 9 horas de video y dos semanas para el proyecto final. A tu ritmo.',
+    a: 'Unas 9 horas de video, en 72 videos cortos, y dos semanas para el proyecto final. A tu ritmo.',
   },
   {
     q: '¿Hay clases en vivo?',
-    a: 'El curso es grabado. Las dudas me las escribes a hola@mollyyllom.com, y en la comunidad de alumnos en Telegram compartes avances.',
+    a: 'El curso es grabado. Una vez al mes, desde marzo, hago un en vivo gratis en Instagram. Las dudas me las escribes a hola@mollyyllom.com, y en la comunidad de alumnos en Telegram compartes avances.',
   },
   {
     q: '¿Me dan factura?',

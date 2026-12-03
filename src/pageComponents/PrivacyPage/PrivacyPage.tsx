@@ -37,6 +37,7 @@ const COPY: Record<'es' | 'en', Copy> = {
           'Las citas se agendan con Google Calendar. Ahí quedan tu nombre, tu correo y lo que me cuentes en el formulario, para poder preparar la sesión.',
           'Las mentorías y los cursos se pagan en Payhip, que cobra a través de PayPal. Yo no veo ni guardo los datos de tu tarjeta.',
           'Si pagas un curso desde República Dominicana por transferencia, me escribes a hola@mollyyllom.com y me mandas el comprobante por correo. Lo uso solo para confirmar el pago y darte acceso.',
+          'La comunidad de alumnos está en Telegram. Si entras, yo y los demás alumnos vemos tu nombre, tu usuario y tu foto de perfil. Tu número de teléfono queda oculto si lo configuras así en la privacidad de Telegram. No guardo nada de eso fuera del grupo.',
         ],
       },
       {
@@ -83,6 +84,7 @@ const COPY: Record<'es' | 'en', Copy> = {
           'Bookings go through Google Calendar. Your name, your email and whatever you tell me in the form are kept there so I can prepare for the session.',
           "Mentorships and courses are paid on Payhip, which charges through PayPal. I never see or store your card details.",
           "If you pay for a course from the Dominican Republic by bank transfer, you email me at hola@mollyyllom.com and send me the receipt by email. I only use it to confirm the payment and give you access.",
+          "The student community is on Telegram. If you join, I and the other students can see your name, your username and your profile photo. Your phone number stays hidden if you set it that way in Telegram's privacy settings. I don't keep any of that outside the group.",
         ],
       },
       {
