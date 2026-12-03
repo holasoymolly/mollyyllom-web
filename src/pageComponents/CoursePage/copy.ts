@@ -10,7 +10,8 @@
  * párrafos de más de dos líneas en escritorio.
  *
  * El temario sale de talleres/docs/estructura-del-curso.md (12 nov 2026; el 2
- * dic, módulo 2 = 65 min y módulo 5 = 72 min). Los minutos son los de cada
+ * dic, módulo 2 = 65 min y módulo 5 = 72 min; el 3 dic, módulo 0 = 35 y módulo 8 = 32,
+ * según los guiones completos). Los minutos son los de cada
  * guion. Todos los módulos se abren juntos el 12 ene 2027 (preventa de
  * diciembre, plan del 2 dic), así que el temario no lleva fechas.
  * Si cambia un guion, se regenera esa tabla y
@@ -26,7 +27,7 @@ export type Faq = { q: string; a: string };
 
 export const MODULES: Module[] = [
   { number: 'A', title: 'Instalar Claude y Claude Code en tu Mac', minutes: 8 },
-  { number: '0', title: 'Lo que viste este mes', minutes: 30 },
+  { number: '0', title: 'Lo que viste este mes', minutes: 35 },
   { number: '0.5', title: 'Fundamentos: entender la IA antes de dirigirla', minutes: 50 },
   { number: '1', title: 'Mentalidad', minutes: 20 },
   { number: '1.5', title: 'Del chat al Project: contexto y Connectors', minutes: 30 },
@@ -37,10 +38,13 @@ export const MODULES: Module[] = [
   { number: '5', title: 'Sistema e imágenes', minutes: 72 },
   { number: '6', title: 'Web y app', minutes: 60 },
   { number: '7', title: 'Campaña', minutes: 55 },
-  { number: '8', title: 'Cobrar el nuevo flujo', minutes: 30 },
+  { number: '8', title: 'Cobrar el nuevo flujo', minutes: 32 },
 ];
 
 export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
+
+/** «12 módulos», como en la portada: el video de instalación (A) va aparte. */
+export const MODULE_COUNT = MODULES.filter((m) => m.number !== 'A').length;
 
 /** The four big steps of the course path. `icon` is resolved in the component. */
 export const PATH = [
@@ -51,7 +55,7 @@ export const PATH = [
 ] as const;
 
 export const FOR_YOU = [
-  'Diseñas o diriges arte.',
+  'Diseñas, diriges arte o llevas un estudio o una agencia.',
   'Quieres llevar una marca de principio a fin.',
   'Usas Claude, o lo vas a usar.',
   'Trabajas en una Mac.',

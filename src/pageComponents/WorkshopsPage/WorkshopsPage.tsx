@@ -31,7 +31,7 @@ import {
 } from "./general";
 
 /**
- * /talleres from the 12 Jan 2027 reveal: the design course and the general workshop side by side.
+ * /talleres from the 15 Dec 2026 reveal: the design course and the general workshop side by side.
  * Replaced the design course's waitlist (which could not mention AI).
  * Copy is written by hand in each language, as on PrivacyPage.
  */
@@ -56,7 +56,7 @@ const COPY = {
     label: 'Talleres',
     title: 'Aprende a dirigir',
     titleAccent: 'la IA.',
-    line: 'Talleres grabados, en español, con lo que uso en mi trabajo.',
+    line: 'Cursos grabados, en español, con lo que uso en mi trabajo.',
     joined: 'Listo, estás en la lista. Revisa tu correo y confirma tu suscripción 💜',
     confirmed: 'Confirmado. Cuando salga, te escribo primero a ti 💜',
     design: {
@@ -70,6 +70,7 @@ const COPY = {
           return `Preventa · USD ${priceForPhase(phase)} hasta el ${until}`;
         }
         if (phase === 'launch') return `USD ${priceForPhase(phase)} · abre el ${formatDay(COURSE_OPENS_AT, 'es')}`;
+        if (phase === 'open') return `Ya abrió · USD ${priceForPhase(phase)} hasta el ${formatDay(phaseDeadline(phase), 'es')}`;
         return `Preventa desde el 17 de diciembre · USD ${priceForPhase('before')}`;
       },
       button: 'Ver el curso →',
@@ -90,7 +91,7 @@ const COPY = {
     label: 'Workshops · In Spanish',
     title: 'Learn to direct',
     titleAccent: 'AI.',
-    line: 'Recorded workshops, in Spanish, with what I use in my own work.',
+    line: 'Recorded courses, in Spanish, with what I use in my own work.',
     joined: "Done, you're on the list. Check your inbox and confirm your subscription 💜",
     confirmed: "Confirmed. When it's out, you'll hear it from me first 💜",
     design: {
@@ -104,6 +105,7 @@ const COPY = {
           return `Presale · USD ${priceForPhase(phase)} until ${until}`;
         }
         if (phase === 'launch') return `USD ${priceForPhase(phase)} · opens ${formatDay(COURSE_OPENS_AT, 'en')}`;
+        if (phase === 'open') return `Now open · USD ${priceForPhase(phase)} until ${formatDay(phaseDeadline(phase), 'en')}`;
         return `Presale from December 17 · USD ${priceForPhase('before')}`;
       },
       button: 'See the course →',

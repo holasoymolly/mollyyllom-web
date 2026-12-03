@@ -53,8 +53,10 @@ export const RD_PAY_EMAIL = 'hola@mollyyllom.com';
  * - PRESALE_ENDS_AT: miércoles 23 dic, 8:00 p. m. Cierra la preventa de
  *   fundador (USD 97). La fecha no se mueve.
  * - COURSE_OPENS_AT: martes 12 ene 2027 (00:00). Abre el curso completo.
- *   Entre el cierre de la preventa y la apertura: USD 147.
- * - Desde la apertura: USD 297, siempre abierto.
+ *   Entre el cierre de la preventa y REGULAR_PRICE_AT: USD 147 (fase
+ *   "launch" antes de abrir, "open" con el curso ya abierto).
+ * - REGULAR_PRICE_AT: lunes 25 ene 2027, 8:00 p. m. (decidido por Molly el
+ *   3 dic). Desde ahí, USD 297, siempre abierto.
  * - FOUNDER_BONUS_AT: lunes 28 dic. Bono de fundador: acceso anticipado a los
  *   módulos 0.5 a 2.5, SOLO si la edición llega. La página lo dice con ese
  *   "si"; si no llega, no se promete nada más.
@@ -63,6 +65,7 @@ export const LIVE_AT = new Date('2026-12-17T20:00:00-04:00');
 export const PRESALE_OPENS_AT = new Date('2026-12-17T20:30:00-04:00');
 export const PRESALE_ENDS_AT = new Date('2026-12-23T20:00:00-04:00');
 export const COURSE_OPENS_AT = new Date('2027-01-12T00:00:00-04:00');
+export const REGULAR_PRICE_AT = new Date('2027-01-25T20:00:00-04:00');
 export const FOUNDER_BONUS_AT = new Date('2026-12-28T00:00:00-04:00');
 
 export const PRICE_PRESALE_USD = 97;
@@ -90,21 +93,23 @@ export const TIMEZONE = 'America/Puerto_Rico';
  * - before: aún no abre la preventa; la página invita al Live del 17 dic.
  * - presale: preventa de fundador a USD 97, hasta el 23 dic a las 8:00 p. m.
  * - launch: USD 147, ya cerró la preventa y el curso aún no abre (12 ene).
- * - regular: USD 297, el curso ya está abierto.
+ * - open: USD 147, el curso ya abrió; dura hasta el lun 25 ene, 8:00 p. m.
+ * - regular: USD 297, siempre abierto.
  */
-export type SalePhase = 'before' | 'presale' | 'launch' | 'regular';
+export type SalePhase = 'before' | 'presale' | 'launch' | 'open' | 'regular';
 
 export const salePhaseAt = (now: Date): SalePhase => {
   if (now < PRESALE_OPENS_AT) return 'before';
   if (now < PRESALE_ENDS_AT) return 'presale';
   if (now < COURSE_OPENS_AT) return 'launch';
+  if (now < REGULAR_PRICE_AT) return 'open';
   return 'regular';
 };
 
 export const priceForPhase = (phase: SalePhase): number => {
   // Before opening, the page announces the presale price.
   if (phase === 'before' || phase === 'presale') return PRICE_PRESALE_USD;
-  if (phase === 'launch') return PRICE_LAUNCH_USD;
+  if (phase === 'launch' || phase === 'open') return PRICE_LAUNCH_USD;
   return PRICE_REGULAR_USD;
 };
 
@@ -114,7 +119,7 @@ export const nextPriceAfter = (phase: SalePhase): number =>
 
 /** Hasta cuándo dura el precio de la fase actual. */
 export const phaseDeadline = (phase: SalePhase): Date =>
-  phase === 'before' || phase === 'presale' ? PRESALE_ENDS_AT : COURSE_OPENS_AT;
+  phase === 'before' || phase === 'presale' ? PRESALE_ENDS_AT : REGULAR_PRICE_AT;
 
 /** "23 de diciembre, 8:00 p. m." / "December 23, 8:00 PM", siempre en hora de AST. */
 export const formatDeadline = (date: Date, lang: 'es' | 'en') =>

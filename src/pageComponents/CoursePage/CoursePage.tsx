@@ -46,6 +46,7 @@ import {
   PRESALE_ENDS_AT,
   PRICE_LAUNCH_USD,
   PRICE_REGULAR_USD,
+  REGULAR_PRICE_AT,
   SalePhase,
   approxDop,
   formatDay,
@@ -54,7 +55,7 @@ import {
   rdMailtoUrl,
 } from "./pricing";
 import { useSalePhase } from "./useSalePhase";
-import { EN, FAQ_ES, FEED_GRID, FOR_YOU, HOW, INCLUDES, MODULES, NOT_FOR_YOU, PATH, SHOWCASE, ShowcaseItem, TOTAL_MINUTES } from "./copy";
+import { EN, FAQ_ES, FEED_GRID, FOR_YOU, HOW, INCLUDES, MODULE_COUNT, MODULES, NOT_FOR_YOU, PATH, SHOWCASE, ShowcaseItem, TOTAL_MINUTES } from "./copy";
 
 const COURSE_SLUG = 'diseno-con-ia';
 const INSTAGRAM_URL = 'https://www.instagram.com/holasoymolly';
@@ -138,6 +139,7 @@ const Stats: FC<{ items: { value: string; label: string }[] }> = ({ items }) => 
 type PriceCopy = {
   label: string;
   launchLabel: string;
+  openLabel: string;
   regularLabel: string;
   now: string;
   bullets: string[];
@@ -166,7 +168,7 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
   const ready = PAYHIP_COURSE_URL !== '';
   const p = phase ?? 'before';
   const price = priceForPhase(p);
-  const selling = phase === 'presale' || phase === 'launch' || phase === 'regular';
+  const selling = phase === 'presale' || phase === 'launch' || phase === 'open' || phase === 'regular';
   const windowLine = phase ? copy.window(p, lang) : null;
   const note = phase ? copy.note(p, lang) : null;
   const rdUrl = copy.rd ? rdMailtoUrl(copy.rd.subject, copy.rd.body(price)) : '';
@@ -174,7 +176,7 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
   return (
     <div className="bg-indigo-950 text-stone-200 rounded-3xl p-8 md:p-12 max-w-3xl mx-auto text-left shadow-[0_30px_80px_-30px_rgba(30,27,75,0.6)]">
       <div className="flex items-center justify-between gap-4 mb-4">
-        <span className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase">{phase === 'regular' ? copy.regularLabel : phase === 'launch' ? copy.launchLabel : copy.label}</span>
+        <span className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase">{phase === 'regular' ? copy.regularLabel : phase === 'open' ? copy.openLabel : phase === 'launch' ? copy.launchLabel : copy.label}</span>
         {selling && (
           <span className="text-[10px] font-bold tracking-[0.2em] uppercase bg-violet-500 text-stone-200 px-3 py-1 rounded-full">
             {copy.now}
@@ -276,10 +278,11 @@ const PriceCard: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }
 const PRICE_ES: PriceCopy = {
   label: 'Preventa de fundador',
   launchLabel: 'Antes de abrir',
+  openLabel: 'Precio de apertura',
   regularLabel: 'Precio',
   now: 'Ahora',
   bullets: [
-    `Unas ${HOURS} horas de video, en ${MODULES.length} bloques`,
+    `Unas ${HOURS} horas de video, en ${MODULE_COUNT} módulos`,
     'Plantillas, skills y La Mecedora',
     'Comunidad de alumnos en Telegram',
     'Dudas por correo',
@@ -288,7 +291,7 @@ const PRICE_ES: PriceCopy = {
   window: (phase, lang) => {
     if (phase === 'before') return `Del 17 al ${formatDeadline(PRESALE_ENDS_AT, lang)}; después, ${formatUsd(PRICE_LAUNCH_USD)}.`;
     if (phase === 'presale') return `Hasta el ${formatDeadline(PRESALE_ENDS_AT, lang)}; después, ${formatUsd(PRICE_LAUNCH_USD)}.`;
-    if (phase === 'launch') return `Hasta que abra el curso, el ${formatDay(COURSE_OPENS_AT, lang)}; después, ${formatUsd(PRICE_REGULAR_USD)}.`;
+    if (phase === 'launch' || phase === 'open') return `Hasta el ${formatDeadline(REGULAR_PRICE_AT, lang)}; después, ${formatUsd(PRICE_REGULAR_USD)}.`;
     return null;
   },
   beforeTitle: 'La preventa abre el jueves 17 en el Live.',
@@ -299,6 +302,7 @@ const PRICE_ES: PriceCopy = {
     if (phase === 'before' || phase === 'presale')
       return `El curso abre completo el martes ${opens}. Bono de fundador: si compras en la preventa, mi idea es abrirte antes los módulos 0.5 a 2.5, el lunes ${formatDay(FOUNDER_BONUS_AT, lang)}, si termino de editarlos a tiempo. Si no llego, te aviso.`;
     if (phase === 'launch') return `El curso abre completo el martes ${opens}. Si compras ahora, ese día entras con todo.`;
+    if (phase === 'open') return 'El curso ya está abierto: entras a todo en cuanto compras.';
     return null;
   },
   buy: (price) => `Comprar en Payhip · ${formatUsd(price)} →`,
@@ -357,7 +361,9 @@ const PhaseChip: FC<{ phase: SalePhase | null }> = ({ phase }) => {
         ? `Preventa abierta · ${formatUsd(priceForPhase('presale'))} hasta el miércoles 23, 8:00 p. m.`
         : phase === 'launch'
           ? `El curso abre el martes ${formatDay(COURSE_OPENS_AT, 'es')}`
-          : null;
+          : phase === 'open'
+            ? `Ya abrió · ${formatUsd(priceForPhase('open'))} hasta el lunes 25 de enero, 8:00 p. m.`
+            : null;
   return (
     <div className="min-h-[2.5rem] mb-8">
       {text && (
@@ -413,7 +419,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
       items={[
         { value: `${HOURS} h`, label: 'de video' },
         { value: '27', label: 'posts en noviembre' },
-        { value: `${MODULES.length}`, label: 'bloques' },
+        { value: `${MODULE_COUNT}`, label: 'módulos' },
         { value: 'Mac', label: 'solamente' },
       ]}
     />
@@ -484,7 +490,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
 
         <details className="group mt-10">
           <summary className="cursor-pointer list-none inline-flex items-center gap-2 border border-stone-200/20 text-slate-300 font-semibold px-6 py-3 rounded-full transition-colors hover:border-violet-400 hover:text-violet-400 [&::-webkit-details-marker]:hidden">
-            Ver los {MODULES.length} bloques
+            Ver el temario completo
             <RiArrowDownSLine size={20} className="transition-transform duration-300 group-open:rotate-180" aria-hidden />
           </summary>
           <p className="font-mono text-xs text-slate-400 mt-6 mb-4">
@@ -707,13 +713,14 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
 const PRICE_EN: PriceCopy = {
   label: 'Founders presale',
   launchLabel: 'Before it opens',
+  openLabel: 'Opening price',
   regularLabel: 'Price',
   now: 'Now',
-  bullets: [`About ${HOURS} hours of video, in ${MODULES.length} blocks`, 'Templates, skills and a sample brand', 'Student community on Telegram', 'Email support'],
+  bullets: [`About ${HOURS} hours of video, in ${MODULE_COUNT} modules`, 'Templates, skills and a sample brand', 'Student community on Telegram', 'Email support'],
   window: (phase, lang) => {
     if (phase === 'before') return `From December 17 until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;
     if (phase === 'presale') return `Until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;
-    if (phase === 'launch') return `Until the course opens on ${formatDay(COURSE_OPENS_AT, lang)}; then ${formatUsd(PRICE_REGULAR_USD)}.`;
+    if (phase === 'launch' || phase === 'open') return `Until ${formatDeadline(REGULAR_PRICE_AT, lang)}; then ${formatUsd(PRICE_REGULAR_USD)}.`;
     return null;
   },
   beforeTitle: 'Presale opens on Thursday, December 17, in the Live.',
@@ -724,6 +731,7 @@ const PRICE_EN: PriceCopy = {
     if (phase === 'before' || phase === 'presale')
       return `The full course opens on Tuesday, ${opens}. Founders bonus: if you buy in the presale, I plan to open modules 0.5 to 2.5 early, on Monday, ${formatDay(FOUNDER_BONUS_AT, lang)}, if the editing is done in time. If it isn't, I'll let you know.`;
     if (phase === 'launch') return `The full course opens on Tuesday, ${opens}. Buy now and you get everything that day.`;
+    if (phase === 'open') return 'The course is open: you get everything as soon as you buy.';
     return null;
   },
   buy: (price) => `Buy on Payhip · ${formatUsd(price)} →`,
@@ -775,7 +783,7 @@ const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
         items={[
           { value: `${HOURS} h`, label: 'of video' },
           { value: '27', label: 'posts in November' },
-          { value: `${MODULES.length}`, label: 'blocks' },
+          { value: `${MODULE_COUNT}`, label: 'modules' },
           { value: 'Mac', label: 'only' },
         ]}
       />
