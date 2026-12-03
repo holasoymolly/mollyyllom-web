@@ -27,9 +27,9 @@ import {
   RiMegaphoneLine,
   RiPenNibLine,
   RiScales3Line,
+  RiTelegramLine,
   RiTimeLine,
   RiVideoLine,
-  RiWhatsappLine,
 } from "react-icons/ri";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Language } from "@/i18n/translations";
@@ -76,7 +76,7 @@ const ICONS: Record<string, IconType> = {
   video: RiVideoLine,
   pace: RiTimeLine,
   mail: RiMailLine,
-  whatsapp: RiWhatsappLine,
+  telegram: RiTelegramLine,
 };
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
@@ -281,7 +281,7 @@ const PRICE_ES: PriceCopy = {
   bullets: [
     `Unas ${HOURS} horas de video, en ${MODULES.length} bloques`,
     'Plantillas, skills y La Mecedora',
-    'Comunidad de WhatsApp de alumnos',
+    'Comunidad de alumnos en Telegram',
     'Dudas por correo',
     `Mentoría 1 a 1 a ${formatUsd(MENTORSHIP_STUDENT_PRICE_USD)} (en vez de ${MENTORSHIP_PRICE_USD})`,
   ],
@@ -709,7 +709,7 @@ const PRICE_EN: PriceCopy = {
   launchLabel: 'Before it opens',
   regularLabel: 'Price',
   now: 'Now',
-  bullets: [`About ${HOURS} hours of video, in ${MODULES.length} blocks`, 'Templates, skills and a sample brand', 'Student WhatsApp community', 'Email support'],
+  bullets: [`About ${HOURS} hours of video, in ${MODULES.length} blocks`, 'Templates, skills and a sample brand', 'Student community on Telegram', 'Email support'],
   window: (phase, lang) => {
     if (phase === 'before') return `From December 17 until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;
     if (phase === 'presale') return `Until ${formatDeadline(PRESALE_ENDS_AT, lang)}; then ${formatUsd(PRICE_LAUNCH_USD)}.`;

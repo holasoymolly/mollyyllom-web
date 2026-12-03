@@ -81,7 +81,7 @@ export const HOW = [
   { icon: 'video', label: 'Grabado' },
   { icon: 'pace', label: 'A tu ritmo' },
   { icon: 'mail', label: 'Dudas por correo' },
-  { icon: 'whatsapp', label: 'Comunidad de WhatsApp' },
+  { icon: 'telegram', label: 'Comunidad en Telegram' },
 ] as const;
 
 /**
@@ -140,7 +140,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Hay clases en vivo?',
-    a: 'El curso es grabado. Las dudas me las escribes a hola@mollyyllom.com, y en la comunidad de WhatsApp de alumnos compartes avances.',
+    a: 'El curso es grabado. Las dudas me las escribes a hola@mollyyllom.com, y en la comunidad de alumnos en Telegram compartes avances.',
   },
   {
     q: '¿Me dan factura?',
