@@ -305,7 +305,7 @@ const PRICE_ES: PriceCopy = {
     return null;
   },
   beforeTitle: 'La preventa abre el jueves 17 en el Live.',
-  beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD): «Dirige, no pidas: cómo hice 27 piezas en un mes con IA sin que se notara». Al final abro la preventa.',
+  beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD): «¿Por qué todo lo hecho con IA se ve igual? (y cómo evitarlo)». Al final abro la preventa.',
   liveButton: 'Activa el recordatorio en Instagram →',
   note: (phase, lang) => {
     const opens = formatDay(COURSE_OPENS_AT, lang);
@@ -365,7 +365,7 @@ const HeroFigure: FC<{ caption: string }> = ({ caption }) => {
 const PhaseChip: FC<{ phase: SalePhase | null }> = ({ phase }) => {
   const text =
     phase === 'before'
-      ? 'Clase gratis «Dirige, no pidas» · Instagram Live, jueves 17 de diciembre, 8:00 p. m.'
+      ? 'Clase gratis «¿Por qué todo lo hecho con IA se ve igual?» · Instagram Live, jueves 17 de diciembre, 8:00 p. m.'
       : phase === 'presale'
         ? `Preventa abierta · ${formatUsd(priceForPhase('presale'))} hasta el miércoles 23, 8:00 p. m.`
         : phase === 'launch'
@@ -718,7 +718,7 @@ const PRICE_EN: PriceCopy = {
     return null;
   },
   beforeTitle: 'Presale opens on Thursday, December 17, in the Live.',
-  beforeNote: 'Free class on Instagram Live, 8:00 PM Santo Domingo time (in Spanish): “Direct, don’t ask: how I made 27 pieces in a month with AI without anyone noticing.” The presale opens at the end.',
+  beforeNote: 'Free class on Instagram Live, 8:00 PM Santo Domingo time (in Spanish): “Why does everything made with AI look the same? (and how to avoid it).” The presale opens at the end.',
   liveButton: 'Set a reminder on Instagram →',
   note: (phase, lang) => {
     const opens = formatDay(COURSE_OPENS_AT, lang);
