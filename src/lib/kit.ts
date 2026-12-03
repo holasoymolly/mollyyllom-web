@@ -15,7 +15,7 @@
  */
 
 /**
- * "Lista de espera · Talleres (web)": the design workshop's waitlist from
+ * "Lista de espera · Talleres (web)": the design course's waitlist from
  * 15 Dec 2026 to the reveal. No longer rendered once /talleres became the
  * workshops page; the list itself stays in Kit (it receives the USD 97 code).
  */

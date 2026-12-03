@@ -117,7 +117,7 @@ const H2: FC<{ first: string; second: string; dark?: boolean; className?: string
   </h2>
 );
 
-/** Big-number strip under the hero. Only figures that exist in the workshop docs. */
+/** Big-number strip under the hero. Only figures that exist in the course docs. */
 const Stats: FC<{ items: { value: string; label: string }[] }> = ({ items }) => (
   <section className={`bg-violet-500 ${PAD} py-12 md:py-14`}>
     <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6">
@@ -307,7 +307,7 @@ const PRICE_ES: PriceCopy = {
     button: 'Pagar desde RD',
     subject: `Pagar desde RD · ${COURSE_NAME}`,
     body: (price) =>
-      `Hola, Molly. Quiero el taller «${COURSE_NAME}» (${formatUsd(price)}) y voy a pagar desde RD por transferencia.\n\nMi nombre: \nEs para mí o para regalar (si es regalo, el correo de la otra persona): \nCódigo, si tengo: \n\n¿Me pasas los datos y el monto en pesos de hoy?`,
+      `Hola, Molly. Quiero el curso «${COURSE_NAME}» (${formatUsd(price)}) y voy a pagar desde RD por transferencia.\n\nMi nombre: \nEs para mí o para regalar (si es regalo, el correo de la otra persona): \nCódigo, si tengo: \n\n¿Me pasas los datos y el monto en pesos de hoy?`,
     note: 'Desde RD pagas en pesos, por transferencia al Banco Popular, a la tasa de venta del Banco Central del día. Me escribes a hola@mollyyllom.com, te paso los datos y el monto, me mandas el comprobante por correo y te doy acceso.',
   },
   gift: '¿Conoces a alguien que diseña? Regálaselo. Escríbeme antes de pagar y el acceso le llega a esa persona.',
@@ -379,7 +379,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center gap-16 lg:gap-12">
         <div className="flex-1 min-w-0">
         <motion.p className="text-violet-400 text-xs font-bold tracking-[0.3em] uppercase mb-6" {...fadeUp(0)}>
-          Taller grabado · En español
+          Curso grabado · En español
         </motion.p>
         <motion.h1
           className="text-[clamp(2.75rem,13vw,3.75rem)] sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl font-black leading-[0.9] tracking-tight mb-8"
@@ -701,7 +701,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
 );
 
 /* ------------------------------------------------------------------ */
-/* English: short version, the workshop itself is in Spanish           */
+/* English: short version, the course itself is in Spanish             */
 /* ------------------------------------------------------------------ */
 
 const PRICE_EN: PriceCopy = {

@@ -5,7 +5,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { COURSE_NAME, COURSE_SUBTITLE } from '@/pageComponents/CoursePage';
 
 /**
- * Slim strip above the home hero announcing the design workshop. Ships with
+ * Slim strip above the home hero announcing the design course. Ships with
  * the sales page on the 15 Dec 2026 reveal. Remove it when the launch
  * stops being news; nothing else on the home page depends on it.
  */

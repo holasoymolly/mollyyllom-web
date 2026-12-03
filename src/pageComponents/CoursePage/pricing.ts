@@ -1,5 +1,5 @@
 /**
- * Venta del taller de diseño: nombre, enlace de compra y precios con fecha.
+ * Venta del curso de diseño: nombre, enlace de compra y precios con fecha.
  *
  * Todo lo que Molly puede cambiar antes del lanzamiento vive aquí arriba, y la
  * página lo lee de aquí. Nada de esto se deduce de la hora del servidor: el
@@ -8,17 +8,18 @@
  */
 
 /**
- * Nombre del taller, decidido por Molly el 2 dic 2026: «Que la IA sude», con
- * «Diseño con IA, de logo a campaña» de subtítulo. Reemplaza a «Diseño con IA»
+ * Nombre del curso, decidido por Molly el 2 dic 2026: «Que la IA sude». El 3 dic
+ * pasó a llamarse curso, no taller: subtítulo «Curso de diseño con IA, de logo
+ * a campaña» (la sección de la web sigue siendo /talleres). Reemplaza a «Diseño con IA»
  * y a «Nadie se dio cuenta». Si cambia, se cambia aquí y en la metadata de las
  * dos rutas (src/app/talleres/diseno-con-ia y su /en). La URL no cambia.
  */
 export const COURSE_NAME = 'Que la IA sude';
-export const COURSE_SUBTITLE = 'Diseño con IA, de logo a campaña';
-export const COURSE_SUBTITLE_EN = 'Design with AI, from logo to campaign';
+export const COURSE_SUBTITLE = 'Curso de diseño con IA, de logo a campaña';
+export const COURSE_SUBTITLE_EN = 'A course on design with AI, from logo to campaign';
 
 /**
- * Enlace al producto del taller en Payhip (tienda "Molly Yllom"). Se lee de
+ * Enlace al producto del curso en Payhip (tienda "Molly Yllom"). Se lee de
  * NEXT_PUBLIC_PAYHIP_COURSE_URL (Vercel o .env.local) y, si no está, de la
  * constante de abajo. Mientras los dos estén vacíos, el botón sale
  * deshabilitado con "Muy pronto".
@@ -68,7 +69,7 @@ export const PRICE_PRESALE_USD = 97;
 export const PRICE_LAUNCH_USD = 147;
 export const PRICE_REGULAR_USD = 297;
 
-/** Mentoría 1 a 1 de 1 h: USD 100, USD 75 para quien compra el taller (cupón en Payhip). */
+/** Mentoría 1 a 1 de 1 h: USD 100, USD 75 para quien compra el curso (cupón en Payhip). */
 export const MENTORSHIP_PRICE_USD = 100;
 export const MENTORSHIP_STUDENT_PRICE_USD = 75;
 

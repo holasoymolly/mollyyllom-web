@@ -1,8 +1,8 @@
 /**
- * Copia de la página de venta del taller de diseño.
+ * Copia de la página de venta del curso de diseño.
  *
  * Escrita a mano en cada idioma, como PrivacyPage: el español es la página de
- * venta completa; el inglés es una versión corta que avisa que el taller es en
+ * venta completa; el inglés es una versión corta que avisa que el curso es en
  * español (igual que /en/talleres). Si cambia un dato (precio, fecha, módulo),
  * cámbialo en las dos versiones en el mismo commit.
  *
@@ -14,7 +14,7 @@
  * guion. Todos los módulos se abren juntos el 12 ene 2027 (preventa de
  * diciembre, plan del 2 dic), así que el temario no lleva fechas.
  * Si cambia un guion, se regenera esa tabla y
- * se actualiza esta. Las cifras de la franja salen de los docs del taller:
+ * se actualiza esta. Las cifras de la franja salen de los docs del curso:
  * 27 posts en noviembre (registro, en docs/pendientes-de-molly.md).
  *
  * Precios y planes de Claude: verificados el 12 nov 2026; reconfirmar antes de
@@ -108,7 +108,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Es solo para Mac?',
-    a: 'Sí. Todo está grabado y explicado en Mac. Si trabajas en Windows, por ahora este taller no es para ti.',
+    a: 'Sí. Todo está grabado y explicado en Mac. Si trabajas en Windows, por ahora este curso no es para ti.',
   },
   {
     q: '¿Hay reembolso?',
@@ -132,7 +132,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Y si uso ChatGPT?',
-    a: 'El taller es para Claude. Si lo adaptas, va por tu cuenta, y las dudas que respondo son sobre Claude.',
+    a: 'El curso es para Claude. Si lo adaptas, va por tu cuenta, y las dudas que respondo son sobre Claude.',
   },
   {
     q: '¿Cuánto tiempo me toma?',
@@ -149,7 +149,7 @@ export const FAQ_ES: Faq[] = [
 ];
 
 export const EN = {
-  label: 'Recorded workshop · In Spanish',
+  label: 'Recorded course · In Spanish',
   line: 'Everything on my feed since November, I made by directing AI. This is how.',
   spanishNote: 'Heads up: the videos, the templates and the support are in Spanish.',
   readSpanish: 'Read the full page in Spanish →',

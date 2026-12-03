@@ -52,7 +52,7 @@ export const trackNewsletterSignupSubmitted = (location: Surface, lang: Language
 
 /**
  * Submitted a workshops waitlist form on /talleres (sent to Kit). `list` tells
- * the waitlists apart: 'diseno' was the design workshop's (until the 12 Jan
+ * the waitlists apart: 'diseno' was the design course's (until the 12 Jan
  * 2027 reveal; older events carry no `list`), 'general' the general workshop's.
  */
 export const trackWaitlistSignupSubmitted = (

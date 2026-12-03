@@ -32,11 +32,11 @@ const COPY: Record<'es' | 'en', Copy> = {
         ],
       },
       {
-        title: 'Si agendas una llamada, una mentoría o compras un taller',
+        title: 'Si agendas una llamada, una mentoría o compras un curso',
         body: [
           'Las citas se agendan con Google Calendar. Ahí quedan tu nombre, tu correo y lo que me cuentes en el formulario, para poder preparar la sesión.',
-          'Las mentorías y los talleres se pagan en Payhip, que cobra a través de PayPal. Yo no veo ni guardo los datos de tu tarjeta.',
-          'Si pagas un taller desde República Dominicana por transferencia, me escribes a hola@mollyyllom.com y me mandas el comprobante por correo. Lo uso solo para confirmar el pago y darte acceso.',
+          'Las mentorías y los cursos se pagan en Payhip, que cobra a través de PayPal. Yo no veo ni guardo los datos de tu tarjeta.',
+          'Si pagas un curso desde República Dominicana por transferencia, me escribes a hola@mollyyllom.com y me mandas el comprobante por correo. Lo uso solo para confirmar el pago y darte acceso.',
         ],
       },
       {
@@ -78,11 +78,11 @@ const COPY: Record<'es' | 'en', Copy> = {
         ],
       },
       {
-        title: 'If you book a call or a mentorship, or buy a workshop',
+        title: 'If you book a call or a mentorship, or buy a course',
         body: [
           'Bookings go through Google Calendar. Your name, your email and whatever you tell me in the form are kept there so I can prepare for the session.',
-          "Mentorships and workshops are paid on Payhip, which charges through PayPal. I never see or store your card details.",
-          "If you pay for a workshop from the Dominican Republic by bank transfer, you email me at hola@mollyyllom.com and send me the receipt by email. I only use it to confirm the payment and give you access.",
+          "Mentorships and courses are paid on Payhip, which charges through PayPal. I never see or store your card details.",
+          "If you pay for a course from the Dominican Republic by bank transfer, you email me at hola@mollyyllom.com and send me the receipt by email. I only use it to confirm the payment and give you access.",
         ],
       },
       {

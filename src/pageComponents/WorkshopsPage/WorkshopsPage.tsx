@@ -31,8 +31,8 @@ import {
 } from "./general";
 
 /**
- * /talleres from the 12 Jan 2027 reveal: the two workshops side by side.
- * Replaced the design workshop's waitlist (which could not mention AI).
+ * /talleres from the 12 Jan 2027 reveal: the design course and the general workshop side by side.
+ * Replaced the design course's waitlist (which could not mention AI).
  * Copy is written by hand in each language, as on PrivacyPage.
  */
 
@@ -72,7 +72,7 @@ const COPY = {
         if (phase === 'launch') return `USD ${priceForPhase(phase)} · abre el ${formatDay(COURSE_OPENS_AT, 'es')}`;
         return `Preventa desde el 17 de diciembre · USD ${priceForPhase('before')}`;
       },
-      button: 'Ver el taller →',
+      button: 'Ver el curso →',
     },
     general: {
       kicker: 'Para quien no diseña',
@@ -106,7 +106,7 @@ const COPY = {
         if (phase === 'launch') return `USD ${priceForPhase(phase)} · opens ${formatDay(COURSE_OPENS_AT, 'en')}`;
         return `Presale from December 17 · USD ${priceForPhase('before')}`;
       },
-      button: 'See the workshop →',
+      button: 'See the course →',
     },
     general: {
       kicker: "For people who don't design",
@@ -206,7 +206,7 @@ export const WorkshopsPage: FC = () => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Design workshop: presale from 17 Dec 2026, opens 12 Jan 2027 */}
+            {/* Design course: presale from 17 Dec 2026, opens 12 Jan 2027 */}
             <motion.article className="bg-white rounded-3xl overflow-hidden flex flex-col" {...fadeUp(0.25)}>
               <TransitionLink href="/talleres/diseno-con-ia" className="block bg-indigo-950 px-6 pt-8 pb-0 md:px-8" aria-label={COURSE_NAME}>
                 <div className="grid grid-cols-3 gap-2 translate-y-6">
