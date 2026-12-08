@@ -4,13 +4,14 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProtectedImage } from "@/components/ProtectedImage";
 import { TransitionLink } from "@/components/TransitionLink";
-import { FC, ReactNode, startTransition } from "react";
+import { FC, ReactNode, startTransition, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { RiArrowDownSLine, RiCheckLine, RiCloseLine, RiInstagramLine, RiMailLine } from "react-icons/ri";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Language } from "@/i18n/translations";
-import { trackCoursePurchaseClicked } from "@/lib/analytics";
+import { trackClassSignupSubmitted, trackCoursePurchaseClicked } from "@/lib/analytics";
+import { KIT_CLASS_FORM_ID, kitFormAction } from "@/lib/kit";
 import {
   COURSE_NAME,
   COURSE_SUBTITLE,
@@ -158,6 +159,100 @@ const Ficha: FC<{ items: { k: string; v: string }[] }> = ({ items }) => (
 );
 
 /* ------------------------------------------------------------------ */
+/* Free class signup (Kit form "Clase gratis 17 dic (web)")            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Kit sends signups back with ?clase=ok (check your email) and
+ * ?clase=confirmada (confirmed). Read on the client so the page stays static.
+ */
+type ClassStatus = 'none' | 'joined' | 'confirmed';
+
+const useClassStatus = (): ClassStatus => {
+  const [status, setStatus] = useState<ClassStatus>('none');
+  useEffect(() => {
+    const clase = new URLSearchParams(window.location.search).get('clase');
+    if (clase === 'ok') setStatus('joined');
+    if (clase === 'confirmada') setStatus('confirmed');
+  }, []);
+  return status;
+};
+
+const CLASS_DATE = '2026-12-17';
+
+const CLASS_ES = {
+  nameLabel: 'Tu nombre',
+  emailLabel: 'Tu correo',
+  emailPlaceholder: 'tu@correo.com',
+  button: 'Me apunto →',
+  fineprint: 'Te escribo la víspera y una hora antes, con el enlace al Live. Nada más, y te sales cuando quieras.',
+  privacy: 'Privacidad',
+  joined: 'Casi listo. Revisa tu correo y confirma que es tuyo (si no lo ves, busca en promociones o en spam).',
+  confirmed: 'Listo, te espero el jueves 17 a las 8:00 p. m. en mi Instagram. Un rato antes te escribo con el enlace 🤍',
+};
+
+/** Shown instead of the form once Kit redirects back. */
+const ClassNotice: FC<{ status: Exclude<ClassStatus, 'none'>; dark?: boolean }> = ({ status, dark }) => (
+  <p
+    role="status"
+    className={`border-l-4 border-violet-500 px-5 py-4 font-semibold leading-snug max-w-xl ${
+      dark ? 'bg-stone-100 text-indigo-950' : 'bg-indigo-950 text-stone-100'
+    }`}
+  >
+    {status === 'confirmed' ? CLASS_ES.confirmed : CLASS_ES.joined}
+  </p>
+);
+
+const ClassSignup: FC<{ id: string; status: ClassStatus; dark?: boolean }> = ({ id, status, dark }) => {
+  if (status !== 'none') return <ClassNotice status={status} dark={dark} />;
+  const field = `min-w-0 px-4 py-3.5 focus:outline-none focus:border-violet-500 ${
+    dark
+      ? 'bg-indigo-950 border border-stone-200/50 text-stone-100 placeholder:text-stone-400'
+      : 'bg-stone-100 border border-indigo-950/40 text-indigo-950 placeholder:text-indigo-950/40'
+  }`;
+  return (
+    <form
+      action={kitFormAction(KIT_CLASS_FORM_ID)}
+      method="post"
+      onSubmit={() => trackClassSignupSubmitted('curso', 'es', CLASS_DATE)}
+      className="w-full max-w-2xl"
+    >
+      <div className="flex flex-col sm:flex-row gap-2">
+        <label htmlFor={`${id}-name`} className="sr-only">{CLASS_ES.nameLabel}</label>
+        <input
+          id={`${id}-name`}
+          type="text"
+          name="fields[first_name]"
+          required
+          autoComplete="given-name"
+          placeholder={CLASS_ES.nameLabel}
+          className={`${field} sm:w-40 lg:w-44`}
+        />
+        <label htmlFor={`${id}-email`} className="sr-only">{CLASS_ES.emailLabel}</label>
+        <input
+          id={`${id}-email`}
+          type="email"
+          name="email_address"
+          required
+          autoComplete="email"
+          placeholder={CLASS_ES.emailPlaceholder}
+          className={`${field} flex-1`}
+        />
+        <button type="submit" className={`${BTN_VIOLET} py-3.5 whitespace-nowrap`}>
+          {CLASS_ES.button}
+        </button>
+      </div>
+      <p className={`mt-3 text-sm leading-snug ${dark ? 'text-stone-300' : 'text-indigo-950/70'}`}>
+        {CLASS_ES.fineprint}{' '}
+        <TransitionLink href="/privacidad" className={`underline underline-offset-2 ${dark ? 'hover:text-violet-300' : 'hover:text-violet-700'}`}>
+          {CLASS_ES.privacy}
+        </TransitionLink>
+      </p>
+    </form>
+  );
+};
+
+/* ------------------------------------------------------------------ */
 /* Price block                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -190,7 +285,8 @@ type PriceCopy = {
   approx?: (price: number) => string;
 };
 
-const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language }> = ({ copy, phase, lang }) => {
+/** `signup`: the free class form, shown in the `before` phase in place of the Instagram button (Spanish page). */
+const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language; signup?: ReactNode }> = ({ copy, phase, lang, signup }) => {
   const ready = PAYHIP_COURSE_URL !== '';
   const p = phase ?? 'before';
   const price = priceForPhase(p);
@@ -226,10 +322,20 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language 
                 <p className="text-3xl md:text-4xl font-black leading-tight tracking-[-0.02em]">{copy.beforeTitle}</p>
                 <p className="text-stone-300 text-base max-w-lg">{copy.beforeNote}</p>
               </div>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className={`${BTN_VIOLET} sm:self-start`}>
-                <RiInstagramLine size={22} aria-hidden />
-                {copy.liveButton}
-              </a>
+              {signup ? (
+                <>
+                  {signup}
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className={`inline-flex items-center gap-2 self-start ${MONO} text-[11px] md:text-xs text-violet-300 hover:text-stone-100`}>
+                    <RiInstagramLine size={16} aria-hidden />
+                    {copy.liveButton}
+                  </a>
+                </>
+              ) : (
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className={`${BTN_VIOLET} sm:self-start`}>
+                  <RiInstagramLine size={22} aria-hidden />
+                  {copy.liveButton}
+                </a>
+              )}
             </>
           )}
           {selling && (
@@ -306,7 +412,7 @@ const PRICE_ES: PriceCopy = {
   },
   beforeTitle: 'La preventa abre el jueves 17 en el Live.',
   beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD): «¿Por qué todo lo hecho con IA se ve igual? (y cómo evitarlo)». Al final abro la preventa.',
-  liveButton: 'Activa el recordatorio en Instagram →',
+  liveButton: 'O activa el recordatorio en Instagram →',
   note: (phase, lang) => {
     const opens = formatDay(COURSE_OPENS_AT, lang);
     if (phase === 'before' || phase === 'presale')
@@ -446,7 +552,7 @@ const Section: FC<{ id?: string; dark?: boolean; n: number; label: string; class
 
 const NO_SCROLLBAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
-const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
+const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = ({ phase, classStatus }) => (
   <>
     <Hero top={['Curso · con Molly Yllom', 'Tú diriges. La IA suda.']} subtitle={COURSE_SUBTITLE} figure="Fig. 1 · La IA, trabajando" ficha={FICHA_ES}>
       <p className="mt-5 text-lg md:text-xl leading-snug text-indigo-950/80 max-w-xl">
@@ -454,9 +560,18 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
       </p>
       <div className="mt-8 flex flex-col items-start gap-4">
         <PhaseChip phase={phase} />
-        <a href="#precio" className={BTN_INK}>
-          Ver precio y fechas ↓
-        </a>
+        {phase === 'before' ? (
+          <>
+            <ClassSignup id="clase-hero" status={classStatus} />
+            <a href="#precio" className={`${MONO} text-xs md:text-[13px] text-violet-700 hover:text-indigo-950`}>
+              Ver precio y fechas ↓
+            </a>
+          </>
+        ) : (
+          <a href="#precio" className={BTN_INK}>
+            Ver precio y fechas ↓
+          </a>
+        )}
       </div>
     </Hero>
 
@@ -653,7 +768,7 @@ const SpanishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => (
         <H2 dark first="Lo que cuesta," second="y hasta cuándo" />
       </motion.div>
       <motion.div {...fadeUpView(0.08)}>
-        <PriceBlock copy={PRICE_ES} phase={phase} lang="es" />
+        <PriceBlock copy={PRICE_ES} phase={phase} lang="es" signup={<ClassSignup id="clase-precio" status={classStatus} dark />} />
       </motion.div>
     </Section>
 
@@ -776,11 +891,12 @@ const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
 export const CoursePage: FC = () => {
   const { lang } = useLanguage();
   const phase = useSalePhase();
+  const classStatus = useClassStatus();
 
   return (
     <div>
       <Header />
-      {lang === 'es' ? <SpanishPage phase={phase} /> : <EnglishPage phase={phase} />}
+      {lang === 'es' ? <SpanishPage phase={phase} classStatus={classStatus} /> : <EnglishPage phase={phase} />}
       <Footer />
     </div>
   );

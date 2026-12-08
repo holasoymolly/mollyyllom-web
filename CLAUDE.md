@@ -143,6 +143,7 @@ Until September 2026 the hero and closing CTAs went straight to the Google quote
 Email signups go to Kit (kit.com, account hola@mollyyllom.com, free plan). Form ids live in `src/lib/kit.ts`; they are public (Kit prints them in its own embed), so they are not env vars. Each form is a plain HTML `<form>` that posts `email_address` to `https://app.kit.com/forms/<id>/subscriptions`, styled with the site's own classes; there is no Kit script on the site.
 
 - The workshops' waitlist forms let Kit redirect back to `/talleres?lista=…`.
+- The free class form ("Clase gratis 17 dic (web)", `KIT_CLASS_FORM_ID`, name + email) sits on `/talleres/diseno-con-ia` while the phase is `before`; Kit redirects back with `?clase=ok` / `?clase=confirmada`, which swap the form for a notice. Spanish page only (the class is in Spanish). The first name posts as `fields[first_name]`, which `/privacidad` mentions.
 - The footer newsletter posts into a hidden iframe (`kit-newsletter-frame`) and shows its thank-you text in place, so the reader never leaves the page.
 - Both forms use double opt-in; the confirmation emails were written in Spanish in Kit.
 - The free plan has no automated sequences: launch emails are sent as broadcasts.
@@ -193,6 +194,7 @@ Autocapture records every click as a generic `[Amplitude] Element Clicked` ident
 | `Quote CTA Clicked` | The project quote form is opened, the design-client counterpart to a booking | `location`, `lang` | `ContactPage` |
 | `Newsletter Signup Submitted` | The footer newsletter form is submitted to Kit (form `10170155`). Replaced `Newsletter CTA Clicked` in Nov 2026, when the footer stopped linking to a Google Form | `location`, `lang` | `Footer` |
 | `Waitlist Signup Submitted` | A workshops waitlist form on /talleres is submitted to Kit. Until the 12 Jan 2027 reveal it was the design workshop's (events carry no `list`); since then, the general workshop's (`list: 'general'`) | `location`, `lang`, `list` | `WorkshopsPage` (before: `WaitlistPage`) |
+| `Class Signup Submitted` | The free class signup form on the course sales page is submitted to Kit (form `10301702`, `KIT_CLASS_FORM_ID`; added Dec 2026). Shown in the hero and the price block while the phase is `before` | `location` (`curso`), `lang`, `classDate` | `CoursePage` |
 | `Course Purchase Clicked` | The buy button on a course sales page opens the Payhip checkout (added Nov 2026). `priceUsd` is the public price shown; a waitlist coupon is applied later in Payhip | `location`, `courseSlug`, `priceUsd`, `lang` | `CoursePage` |
 | `Asset Downloaded` | A downloadable asset is opened, on `/descargas`, from the home availability block or from the closing of `/conoceme` (the CV) | `assetTitle`, `assetUrl`, `lang` | `DownloadsPage`, `HomePage/components/Availability`, `ConocemePage` |
 | `Project Viewed` | A case study page mounts (once per slug; the language toggle does not re-fire it) | `projectSlug`, `projectTitle`, `lang` | `ProjectPage` |

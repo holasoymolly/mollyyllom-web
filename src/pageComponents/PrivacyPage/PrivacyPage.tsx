@@ -27,7 +27,7 @@ const COPY: Record<'es' | 'en', Copy> = {
       {
         title: 'Tu correo',
         body: [
-          'Si te apuntas al newsletter o a la lista de espera, guardo tu correo en Kit, la herramienta que uso para mandar correos. Antes de añadirte te pido que confirmes que el correo es tuyo.',
+          'Si te apuntas al newsletter, a la lista de espera o a una clase gratis, guardo tu correo en Kit, la herramienta que uso para mandar correos (y tu nombre, si te apuntas a una clase). Antes de añadirte te pido que confirmes que el correo es tuyo.',
           'Solo lo uso para escribirte sobre lo que te apuntaste. No lo vendo ni se lo paso a nadie. Todos los correos traen un enlace para salirte, y te sales cuando quieras.',
         ],
       },
@@ -74,7 +74,7 @@ const COPY: Record<'es' | 'en', Copy> = {
       {
         title: 'Your email',
         body: [
-          'If you join the newsletter or the waitlist, your email is stored in Kit, the tool I use to send emails. Before adding you, I ask you to confirm the address is yours.',
+          'If you join the newsletter, the waitlist or a free class, your email is stored in Kit, the tool I use to send emails (plus your first name, for a class). Before adding you, I ask you to confirm the address is yours.',
           "I only use it to write to you about what you signed up for. I don't sell it or hand it to anyone. Every email has a link to unsubscribe, and you can leave whenever you want.",
         ],
       },

@@ -28,6 +28,7 @@ type Surface =
   | 'proyecto'
   | 'blog'
   | 'talleres'
+  | 'curso'
   | 'footer';
 
 /** Clicked through to the Google Calendar booking page for the free 30-min call (Calendly until Nov 2026). */
@@ -60,6 +61,13 @@ export const trackWaitlistSignupSubmitted = (
   lang: Language,
   list?: 'diseno' | 'general',
 ) => track('Waitlist Signup Submitted', list ? { location, lang, list } : { location, lang });
+
+/**
+ * Submitted the signup form for a free live class to Kit (form "Clase gratis
+ * 17 dic (web)", added Dec 2026). `classDate` tells future monthly classes apart.
+ */
+export const trackClassSignupSubmitted = (location: Surface, lang: Language, classDate: string) =>
+  track('Class Signup Submitted', { location, lang, classDate });
 
 /**
  * Clicked the buy button on a workshop sales page (/talleres/<slug>), which
