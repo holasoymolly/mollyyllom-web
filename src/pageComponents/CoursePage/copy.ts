@@ -22,36 +22,40 @@
  * lanzar (el plan Pro, USD 20 al mes, es el mínimo para usar Claude Code).
  */
 
-export type Module = { number: string; title: string; minutes: number };
+export type Module = { number: string; title: string; videos: number };
 export type Faq = { q: string; a: string };
 
 export const MODULES: Module[] = [
-  { number: 'A', title: 'Instalar Claude y Claude Code en tu Mac', minutes: 8 },
-  { number: '0', title: 'Lo que viste este mes', minutes: 35 },
-  { number: '0.5', title: 'Fundamentos: entender la IA antes de dirigirla', minutes: 50 },
-  { number: '1', title: 'Mentalidad', minutes: 20 },
-  { number: '1.5', title: 'Del chat al Project: contexto y Connectors', minutes: 30 },
-  { number: '2', title: 'Tu estudio con agents', minutes: 65 },
-  { number: '2.5', title: 'Cuando algo sale mal', minutes: 20 },
-  { number: '3', title: 'Estrategia', minutes: 45 },
-  { number: '4', title: 'Logo', minutes: 60 },
-  { number: '5', title: 'Sistema e imágenes', minutes: 72 },
-  { number: '6', title: 'Web y app', minutes: 60 },
-  { number: '7', title: 'Campaña', minutes: 55 },
-  { number: '8', title: 'Cobrar el nuevo flujo', minutes: 32 },
+  { number: 'A', title: 'Instalar Claude y Claude Code en tu Mac', videos: 1 },
+  { number: '0', title: 'Lo que viste este mes', videos: 9 },
+  { number: '0.5', title: 'Fundamentos: entender la IA antes de dirigirla', videos: 6 },
+  { number: '1', title: 'Mentalidad', videos: 4 },
+  { number: '1.5', title: 'Del chat al Project: contexto y Connectors', videos: 6 },
+  { number: '2', title: 'Tu estudio con agents', videos: 7 },
+  { number: '2.5', title: 'Cuando algo sale mal', videos: 5 },
+  { number: '3', title: 'Estrategia', videos: 5 },
+  { number: '4', title: 'Logo', videos: 6 },
+  { number: '5', title: 'Sistema e imágenes', videos: 7 },
+  { number: '6', title: 'Web y app', videos: 6 },
+  { number: '7', title: 'Campaña', videos: 7 },
+  { number: '8', title: 'Cobrar el nuevo flujo', videos: 6 },
 ];
 
-export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
+/**
+ * Duración total: 3 h 43 min sumando `talleres/grabacion/lecciones/LISTA.md` el 8 dic
+ * 2026. Frase canónica: “75 lecciones cortas en 12 módulos, casi cuatro horas de video”
+ * (Payhip ya dice “casi cuatro horas”).
+ */
+export const DURATION = { short: '4 h' };
 
 /** “12 módulos”, como en la portada: el video de instalación (A) va aparte. */
 export const MODULE_COUNT = MODULES.filter((m) => m.number !== 'A').length;
 
 /**
- * Videos del curso, contados en los guiones completos el 3 dic 2026: 72 (incluye
- * el de instalación, 0.0, 0.0b, 0.7 y el cierre). No son 83: once de los títulos
- * `##` son la “Tarea” de cada módulo, que va al final de la última lección.
+ * Lecciones (un video cada una): 75, contadas en `talleres/grabacion/lecciones/LISTA.md`
+ * el 8 dic 2026. Cada módulo lleva las suyas en `videos`.
  */
-export const VIDEO_COUNT = 72;
+export const VIDEO_COUNT = MODULES.reduce((sum, m) => sum + m.videos, 0);
 
 /** The four big steps of the course path. */
 export const PATH = [
@@ -130,7 +134,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Tengo que instalar algo?',
-    a: 'Sí: la app de Claude y Claude Code. El primer video (8 minutos) te lleva paso a paso.',
+    a: 'Sí: la app de Claude y Claude Code. El primer video te lleva paso a paso.',
   },
   {
     q: 'No soy técnica ni técnico. ¿Lo voy a poder seguir?',
@@ -146,7 +150,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Cuánto tiempo me toma?',
-    a: 'Unas 9 horas de video, en 72 videos cortos, y dos semanas para el proyecto final. A tu ritmo.',
+    a: 'Casi cuatro horas de video, en 75 lecciones cortas, y dos semanas para el proyecto final. A tu ritmo.',
   },
   {
     q: '¿Hay clases en vivo?',

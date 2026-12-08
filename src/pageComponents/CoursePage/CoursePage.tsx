@@ -67,7 +67,7 @@ import {
   PATH,
   SHOWCASE,
   ShowcaseItem,
-  TOTAL_MINUTES,
+  DURATION,
   VIDEO_COUNT,
 } from "./copy";
 
@@ -85,7 +85,6 @@ import {
 
 const COURSE_SLUG = 'diseno-con-ia';
 const INSTAGRAM_URL = 'https://www.instagram.com/holasoymolly';
-const HOURS = Math.round(TOTAL_MINUTES / 60);
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -450,7 +449,7 @@ const PRICE_ES: PriceCopy = {
   now: 'Ahora',
   includesLabel: 'Lo que te llevas',
   bullets: [
-    `Unas ${HOURS} horas de video: ${VIDEO_COUNT} videos en ${MODULE_COUNT} módulos`,
+    `${VIDEO_COUNT} lecciones cortas en ${MODULE_COUNT} módulos, casi cuatro horas de video`,
     'Plantillas, skills y La Mecedora',
     'Comunidad de alumnos en Telegram',
     'Dudas por correo',
@@ -577,8 +576,8 @@ const Hero: FC<{
 );
 
 const FICHA_ES = [
-  { k: 'De video, a tu ritmo', v: `${HOURS} h` },
-  { k: 'Videos', v: `${VIDEO_COUNT}` },
+  { k: 'De video (casi)', v: DURATION.short },
+  { k: 'Lecciones cortas', v: `${VIDEO_COUNT}` },
   { k: 'Módulos', v: `${MODULE_COUNT}` },
   { k: 'Con Claude Code', v: 'Mac' },
 ];
@@ -720,14 +719,14 @@ const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = (
           <RiArrowDownSLine size={20} className="transition-transform duration-300 group-open:rotate-180" aria-hidden />
         </summary>
         <p className={`${MONO} text-[11px] text-stone-400 mt-8 mb-2`}>
-          Todo se abre junto el 12 de enero · {VIDEO_COUNT} videos
+          Todo se abre junto el 12 de enero · {VIDEO_COUNT} lecciones
         </p>
         <ol className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12">
           {MODULES.map((m) => (
             <li key={m.number} className="flex items-baseline gap-4 py-3 border-b border-stone-200/15">
               <span className={`${MONO} text-xs text-violet-400 w-10 shrink-0`}>{m.number}</span>
               <span className="flex-1 min-w-0 text-stone-100 font-medium leading-snug">{m.title}</span>
-              <span className="font-mono text-[11px] text-stone-400 shrink-0">{m.minutes} min</span>
+              <span className="font-mono text-[11px] text-stone-400 shrink-0">{m.videos} {m.videos === 1 ? 'lección' : 'lecciones'}</span>
             </li>
           ))}
         </ol>
@@ -908,7 +907,7 @@ const PRICE_EN: PriceCopy = {
   now: 'Now',
   includesLabel: 'What you get',
   bullets: [
-    `About ${HOURS} hours of video: ${VIDEO_COUNT} videos in ${MODULE_COUNT} modules`,
+    `${VIDEO_COUNT} short lessons in ${MODULE_COUNT} modules, almost four hours of video`,
     'Templates, skills and a sample brand',
     'Student community on Telegram',
     'Email support',
@@ -937,8 +936,8 @@ const PRICE_EN: PriceCopy = {
 };
 
 const FICHA_EN = [
-  { k: 'Of video, at your pace', v: `${HOURS} h` },
-  { k: 'Videos', v: `${VIDEO_COUNT}` },
+  { k: 'Of video (almost)', v: DURATION.short },
+  { k: 'Short lessons', v: `${VIDEO_COUNT}` },
   { k: 'Modules', v: `${MODULE_COUNT}` },
   { k: 'With Claude Code', v: 'Mac' },
 ];
