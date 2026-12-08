@@ -282,7 +282,7 @@ const laColmenaStory: CaseStory = {
       label: { es: "Por dentro", en: "Inside" },
       heading: { es: "Lo que promete la portada sigue adentro.", en: "What the cover promises carries on inside." },
       text: {
-        es: "La historia de portada repite adentro el mismo juego: el nombre gigante de Gladeline, «Maestros» cortado por tres retratos, Arturo del Villar escrito a mano, Francina Hungría en línea detrás de ella.",
+        es: "La historia de portada repite adentro el mismo juego: el nombre gigante de Gladeline, “Maestros” cortado por tres retratos, Arturo del Villar escrito a mano, Francina Hungría en línea detrás de ella.",
         en: "The cover story plays the same game inside: Gladeline's name set huge, “Maestros” cut by three portraits, Arturo del Villar written by hand, Francina Hungría in outline behind her.",
       },
       blocks: [
@@ -343,9 +343,9 @@ const laColmenaStory: CaseStory = {
     {
       id: "una-portada",
       label: { es: "Una portada", en: "One cover" },
-      heading: { es: "De «Preguntar» a «Cuestionar».", en: "From “Preguntar” to “Cuestionar”." },
+      heading: { es: "De “Preguntar” a “Cuestionar”.", en: "From “Preguntar” to “Cuestionar”." },
       text: {
-        es: "Cada número arranca con un moodboard y las fotos que manda INTEC. Para la 47 llevé tres caminos con las fotos de Ana Veras, en blanco y negro, a color y a página completa, y escogieron el primero. El lettering pasó de «Preguntar» a «Cuestionar» para abrir el lema del número.",
+        es: "Cada número arranca con un moodboard y las fotos que manda INTEC. Para la 47 llevé tres caminos con las fotos de Ana Veras, en blanco y negro, a color y a página completa, y escogieron el primero. El lettering pasó de “Preguntar” a “Cuestionar” para abrir el lema del número.",
         en: "Every issue starts with a moodboard and the photos INTEC sends over. For 47 I brought three directions with Ana Veras's photos, black and white, full colour and full bleed, and they picked the first. The lettering went from “Preguntar” to “Cuestionar” to open the issue's motto.",
       },
       blocks: [
@@ -354,8 +354,8 @@ const laColmenaStory: CaseStory = {
           // Molly's .ai files at 2700 × 1350): only the word changes.
           kind: "compare",
           width: "wide",
-          before: { src: `${COLP}/colmena-compara-preguntar.webp`, title: { es: "Propuesta", en: "Proposal" }, detail: { es: "«Preguntar, investigar, transformar»", en: "“Preguntar, investigar, transformar”" } },
-          after: { src: `${COLP}/colmena-compara-cuestionar.webp`, title: { es: "Final", en: "Final" }, detail: { es: "«Cuestionar, investigar, transformar»", en: "“Cuestionar, investigar, transformar”" } },
+          before: { src: `${COLP}/colmena-compara-preguntar.webp`, title: { es: "Propuesta", en: "Proposal" }, detail: { es: "“Preguntar, investigar, transformar”", en: "“Preguntar, investigar, transformar”" } },
+          after: { src: `${COLP}/colmena-compara-cuestionar.webp`, title: { es: "Final", en: "Final" }, detail: { es: "“Cuestionar, investigar, transformar”", en: "“Cuestionar, investigar, transformar”" } },
           hint: { es: "Arrastra la línea o usa las flechas.", en: "Drag the line or use the arrows." },
         },
         {
@@ -426,7 +426,7 @@ const laColmenaProject: Project = {
   paragraphs: [
     "El logo del hexágono funcionaba y se quedó. Todo lo demás lo volví a pensar. La portada ahora se arma alrededor de una persona: su nombre va enorme detrás, o escrito a mano, y unas flechas te llevan a las páginas donde está su historia. Con eso la revista dejó de verse como un boletín y empezó a verse como algo que uno quiere agarrar de la mesa.",
     "Por dentro armé un sistema con espacio para jugar. Todo el texto va en Akzidenz Grotesk, cada sección tiene su color y los garabatos e íconos se dibujan con el mismo trazo redondo, así que hasta una página de datos tiene algo de mano. El hexágono del logo también se volvió recurso: un panal para ordenar fotos, cifras o bases de datos.",
-    "Cada número arranca con un moodboard y las fotos que manda INTEC. Para la 47 llevé tres caminos con las fotos de Ana Veras, en blanco y negro, a color y a página completa, y escogieron el primero. El lettering pasó de «Preguntar» a «Cuestionar» para abrir el lema del número.",
+    "Cada número arranca con un moodboard y las fotos que manda INTEC. Para la 47 llevé tres caminos con las fotos de Ana Veras, en blanco y negro, a color y a página completa, y escogieron el primero. El lettering pasó de “Preguntar” a “Cuestionar” para abrir el lema del número.",
     "Del 43 al 47 van cinco números de 28 páginas. El sistema aguanta temas muy distintos, de medicina a inteligencia artificial, y cada número se reconoce de lejos. Cada uno pasa por varias rondas con las editoras hasta que todo cuadra, y la 47 llegó a ocho versiones del interior antes de irse a imprenta.",
   ],
   paragraphsEn: [
@@ -703,7 +703,7 @@ const burnThatShtStory: CaseStory = {
             btsScene("Phone", "Phone", `${BTSP}/escena-phone-4x5.webp`),
           ],
         },
-        { kind: "image", size: "wide", image: { src: `${BTS}/bts-celular-mockup.webp`, title: { es: "burnandclaim.com en el celular", en: "burnandclaim.com on a phone" }, detail: { es: "La sección «What you get», en vivo", en: "The “What you get” section, live" } } },
+        { kind: "image", size: "wide", image: { src: `${BTS}/bts-celular-mockup.webp`, title: { es: "burnandclaim.com en el celular", en: "burnandclaim.com on a phone" }, detail: { es: "La sección “What you get”, en vivo", en: "The “What you get” section, live" } } },
       ],
     },
     {
@@ -782,8 +782,8 @@ const burnThatShtStory: CaseStory = {
             btsSystem("sello-rojo-456", "Sello rojo", "Red stamp"),
             btsSystem("sello-hands", "Sello blanco", "White stamp"),
             btsSystem("sello-ring", "Sello con la llama", "Stamp with the flame"),
-            btsSystem("tag-clean-it", "Tag «Clean it. Claim it.»", "“Clean it. Claim it.” tag"),
-            btsSystem("tag-way-faster", "Tag «Way faster.»", "“Way faster.” tag"),
+            btsSystem("tag-clean-it", "Tag “Clean it. Claim it.”", "“Clean it. Claim it.” tag"),
+            btsSystem("tag-way-faster", "Tag “Way faster.”", "“Way faster.” tag"),
             btsSystem("cta", "Cierre con el CTA", "Closing CTA"),
           ],
         },
@@ -794,7 +794,7 @@ const burnThatShtStory: CaseStory = {
       label: { es: "La expectativa", en: "The teasers" },
       heading: { es: "Dos posts chiquitos antes del día.", en: "Two tiny posts before the day." },
       text: {
-        es: "Antes del día del lanzamiento salieron dos posts chiquitos: la llama apagada, «Something's coming», y al otro día la llama prendida, «Same burn. New look.». Ese era todo el mensaje.",
+        es: "Antes del día del lanzamiento salieron dos posts chiquitos: la llama apagada, “Something's coming”, y al otro día la llama prendida, “Same burn. New look.”. Ese era todo el mensaje.",
         en: "Before launch day we put out two tiny posts: the flame unlit, “Something's coming”, and the next day the flame lit, “Same burn. New look.”. That was the whole message.",
       },
       blocks: [
@@ -832,7 +832,7 @@ const burnThatShtProject: Project = {
   brief: "Burn & Claim estrenaba su app nueva y su look nuevo en noviembre de 2026, y había que contarlo en X sin que pareciera otro producto. Era la misma herramienta para limpiar la wallet y recuperar SOL, solo que más rápida y mucho más linda. La campaña tenía que sonar como siempre ha sonado Burn & Claim, irreverente y directa, y verse más grande que nunca. Y la hice yo sola, con herramientas de IA, así que también tocaba demostrar que una campaña con fotos generadas puede verse de verdad.",
   briefEn: "Burn & Claim was launching its new app and its new look in November 2026, and it had to land on X without looking like a different product. Same tool for cleaning your wallet and getting your SOL back, just faster and a lot better looking. The campaign had to sound the way Burn & Claim always has, cheeky and straight to the point, and look bigger than it ever had. I made it on my own with AI tools, so it also had to prove that a campaign built on generated photos can look real.",
   shipped: [
-    "El concepto, con la línea de siempre al frente: «Burn that sh*t!».",
+    "El concepto, con la línea de siempre al frente: “Burn that sh*t!”.",
     "Seis escenas con la app real en un Seeker, en tres formatos (18 piezas). Fotos generadas con IA y dirigidas por mí.",
     "El sistema: titulares en Rubik 820, negro, rojo y blanco, sellos, tags y un cierre fijo con el CTA.",
     "Dos posts de expectativa (la llama apagada y, al día siguiente, encendida) y todo en PSD editable.",
@@ -856,7 +856,7 @@ const burnThatShtProject: Project = {
   paragraphs: [
     "La app nueva era lo que vendíamos, así que tenía que salir en todas las piezas. Las armé alrededor de un Seeker en la mano de alguien: uno agachado que te lo pone en la cara, otra que se tira hacia ti, una mano con un anillo dorado que lo levanta como si fuera un trofeo. Siempre con la pantalla real de la app, justificada arriba para que el logo se vea completo, y montos de ejemplo marcados como ejemplo.",
     "Las fotos las hice con IA, y la primera lección fue que una foto generada no se arregla, se escoge. Pasé varias rondas retocando la misma toma, un dedo por aquí, una uña por allá, y cada arreglo rompía otra cosa. Así que cambié el método. Armé cada escena con un bloque gris donde iba el teléfono y pedí tandas de tomas con el Seeker ya en la mano, usando fotos reales de cómo se agarra un teléfono como referencia. De cada tanda me quedé con una y no la volví a pedir. Después, una sola pasada de realismo: probé una versión más creativa que se veía más pulida, pero me cambiaba la uña, el marco y la zapatilla, y me quedé con la fiel. Lo que vende nunca lo generó la IA: la pantalla es la app real, puesta en perspectiva, y el logo, los titulares y el sello van encima, en capas que se actualizan solas cuando cambia la app.",
-    "Después vino el orden. Titular grande en Rubik, blanco y rojo sobre casi negro, porque Burn & Claim siempre ha sido eso. El sello y los tags se fueron al cierre, al lado del CTA y lejos del teléfono, porque al principio competían con la app y la app gana. Antes del día del lanzamiento salieron dos posts chiquitos: la llama apagada, «Something's coming», y al otro día la llama prendida, «Same burn. New look.». Ese era todo el mensaje.",
+    "Después vino el orden. Titular grande en Rubik, blanco y rojo sobre casi negro, porque Burn & Claim siempre ha sido eso. El sello y los tags se fueron al cierre, al lado del CTA y lejos del teléfono, porque al principio competían con la app y la app gana. Antes del día del lanzamiento salieron dos posts chiquitos: la llama apagada, “Something's coming”, y al otro día la llama prendida, “Same burn. New look.”. Ese era todo el mensaje.",
   ],
   paragraphsEn: [
     "The new app was the thing we were selling, so it had to be in every single piece. I built them around a Seeker in someone's hand: a guy crouching and pushing it right at you, a woman lunging toward the camera, a hand with a chunky gold ring holding it up like a trophy. Always with the real app screen, top-aligned so the logo shows in full, and example amounts marked as examples.",
@@ -1008,7 +1008,7 @@ const burnClaimStory: CaseStory = {
       label: { es: "En la mano", en: "In people's hands" },
       heading: { es: "La app, en las manos de la gente.", en: "The app, in people's hands." },
       text: {
-        es: "Para el relanzamiento, la app salió en las manos de la gente, en la campaña «Burn That Sh*t».",
+        es: "Para el relanzamiento, la app salió en las manos de la gente, en la campaña “Burn That Sh*t”.",
         en: "For the relaunch, the app went out in people's hands, in the “Burn That Sh*t” campaign.",
       },
       blocks: [
@@ -1072,7 +1072,7 @@ const burnClaimProject: Project = {
   paragraphs: [
     "Burn & Claim es una app de Solana que convierte la basura de tu wallet en SOL de vuelta. Tokens muertos, NFTs olvidados y cuentas vacías que llevan años ocupando espacio se queman en un solo flujo, y el rent regresa a tu bolsillo.",
     "La marca parte de una llama con forma de gota, un guiño directo a quemar y a recuperar valor al mismo tiempo. De ahí salió un personaje con lentes de sol que le baja la solemnidad a algo que en el fondo es una operación irreversible en cadena. Rojo intenso sobre morado profundo, tipografía condensada y muy gruesa, y un sistema que se sostiene igual en el isotipo suelto, en el logo completo y en blanco y negro.",
-    "El rediseño de la app llevó ese tono al producto, y la v3 lo terminó de aterrizar. Abres y ves de una vez cuánto SOL tienes por recuperar. Antes de firmar ves exactamente lo que vuelve, y una sola aprobación en Phantom cubre todo lo que escogiste. Flame Guy, el personaje, te acompaña en cada paso: se pone las gafas cuando hay algo que quemar y celebra cuando el SOL ya está de vuelta en tu wallet. La idea siempre fue que quemar se sintiera claro, controlado y hasta divertido. Para el relanzamiento, la app salió en las manos de la gente, en la campaña «Burn That Sh*t».",
+    "El rediseño de la app llevó ese tono al producto, y la v3 lo terminó de aterrizar. Abres y ves de una vez cuánto SOL tienes por recuperar. Antes de firmar ves exactamente lo que vuelve, y una sola aprobación en Phantom cubre todo lo que escogiste. Flame Guy, el personaje, te acompaña en cada paso: se pone las gafas cuando hay algo que quemar y celebra cuando el SOL ya está de vuelta en tu wallet. La idea siempre fue que quemar se sintiera claro, controlado y hasta divertido. Para el relanzamiento, la app salió en las manos de la gente, en la campaña “Burn That Sh*t”.",
   ],
   paragraphsEn: [
     "Burn & Claim is a Solana app that turns the junk in your wallet back into SOL. Dead tokens, forgotten NFTs and empty accounts that have been sitting there for years get burned in a single flow, and the rent goes back into your pocket.",
@@ -1440,7 +1440,7 @@ const aerosolRefinamientoProject: Project = {
     "El logo refinado: la misma gota en la O, sin lentes ni sonrisa.",
     "El sistema de logo (horizontal, apilado y la gota sola) y la paleta de morado y coral.",
     "Rubik como tipografía display, con cuatro roles fijos.",
-    "La campaña «New look. Same Aerosol.» en X e Instagram, y el perfil nuevo de @aerosolbuild.",
+    "La campaña “New look. Same Aerosol.” en X e Instagram, y el perfil nuevo de @aerosolbuild.",
   ],
   shippedEn: [
     "The refined logo: the same drip in the O, with no sunglasses and no smile.",
@@ -3964,7 +3964,7 @@ const famaStory: CaseStory = {
       label: { es: "El logo", en: "The logo" },
       heading: { es: "Una F que cambia de color.", en: "An F that changes color." },
       text: {
-        es: "Primero le hice a la disquera su propio logo, partiendo del wordmark FAMA del estudio y sumándole «collective» debajo, espaciado y finito, y una F partida que funciona sola como ícono y cambia de color según la ocasión.",
+        es: "Primero le hice a la disquera su propio logo, partiendo del wordmark FAMA del estudio y sumándole “collective” debajo, espaciado y finito, y una F partida que funciona sola como ícono y cambia de color según la ocasión.",
         en: "First I gave the label a logo of its own, starting from the studio's FAMA wordmark and setting “collective” underneath, thin and widely spaced, plus a split F that works on its own as an icon and changes color depending on the occasion.",
       },
       blocks: [
@@ -4174,8 +4174,8 @@ const famaProject: Project = {
   portfolioImage: "/img/projects/fama-collective/fama-cortes.mp4",
   heroImage: "/img/projects/fama-collective/fama-x-MY-01.webp",
   paragraphs: [
-    "Primero le hice a la disquera su propio logo, partiendo del wordmark FAMA del estudio y sumándole «collective» debajo, espaciado y finito, y una F partida que funciona sola como ícono y cambia de color según la ocasión. Después, la idea fue limpiar. Negro y blanco casi siempre, mucho aire, y que el color lo pusiera la música: cada artista, cada portada, cada foto. Para que la marca no se quedara fría le metí textura, unos mármoles líquidos que se mueven como se mueve un sonido, y una letra monoespaciada, de las de código, que acompaña al logo sin pelearse con él.",
-    "La web salió de ahí mismo: fondo negro, titulares grandes calados y las fotos de los artistas a todo lo que da. Después vino el lanzamiento, con videos cortos como «Si da buena música, da FAMA». En 2023 entré al equipo como directora de arte, y una de las primeras cosas fue Live From Studio A, de Tango Whisky Man: una portada para el EP y una por canción, cada una con su color y su ícono.",
+    "Primero le hice a la disquera su propio logo, partiendo del wordmark FAMA del estudio y sumándole “collective” debajo, espaciado y finito, y una F partida que funciona sola como ícono y cambia de color según la ocasión. Después, la idea fue limpiar. Negro y blanco casi siempre, mucho aire, y que el color lo pusiera la música: cada artista, cada portada, cada foto. Para que la marca no se quedara fría le metí textura, unos mármoles líquidos que se mueven como se mueve un sonido, y una letra monoespaciada, de las de código, que acompaña al logo sin pelearse con él.",
+    "La web salió de ahí mismo: fondo negro, titulares grandes calados y las fotos de los artistas a todo lo que da. Después vino el lanzamiento, con videos cortos como “Si da buena música, da FAMA”. En 2023 entré al equipo como directora de arte, y una de las primeras cosas fue Live From Studio A, de Tango Whisky Man: una portada para el EP y una por canción, cada una con su color y su ícono.",
   ],
   paragraphsEn: [
     "First I gave the label a logo of its own, starting from the studio's FAMA wordmark and setting “collective” underneath, thin and widely spaced, plus a split F that works on its own as an icon and changes color depending on the occasion. After that, the idea was to clean things up. Black and white almost always, lots of room, and let the music bring the color: each artist, each cover, each photo. So the brand wouldn't go cold, I gave it texture, liquid marbles that move the way sound moves, and a monospaced, code-style face that sits next to the logo without fighting it.",
@@ -4312,8 +4312,8 @@ const jubelStory: CaseStory = {
       label: { es: "La línea gráfica", en: "The visual line" },
       heading: { es: "La misma línea, ahora alrededor de la gente.", en: "The same line, now around people." },
       text: {
-        es: "Para redes, la línea de la jota se suelta del logo y se curva alrededor de las fotos, sobre degradados y círculos, con frases cortas como «Llegó» o «Llévate». El territorio de la marca es «Encajamos cada detalle de tu vida», y cada pieza lo dice a su manera.",
-        en: "On social, the line of the j breaks free from the logo and curves around the photos, over gradients and circles, with short phrases like «Llegó» (“It's here”) or «Llévate» (“Take it with you”). The brand's territory is «Encajamos cada detalle de tu vida» (“We fit every detail of your life”), and each piece says it in its own way.",
+        es: "Para redes, la línea de la jota se suelta del logo y se curva alrededor de las fotos, sobre degradados y círculos, con frases cortas como “Llegó” o “Llévate”. El territorio de la marca es “Encajamos cada detalle de tu vida”, y cada pieza lo dice a su manera.",
+        en: "On social, the line of the j breaks free from the logo and curves around the photos, over gradients and circles, with short phrases like “Llegó” (“It's here”) or “Llévate” (“Take it with you”). The brand's territory is “Encajamos cada detalle de tu vida” (“We fit every detail of your life”), and each piece says it in its own way.",
       },
       blocks: [
         {
@@ -4381,11 +4381,11 @@ const jubelProject: Project = {
   heroMedia: { src: "/img/projects/jubel/jubel-logo-animado-hero.mp4", ground: "#FAF6F0" },
   paragraphs: [
     "El logo vino primero, en 2020: una jota minúscula que forma dentro de sí una sonrisa, la de quien abre la puerta y le llegó su paquete. Jubel no te vende cosas, te las trae, y eso tenía que notarse. Al año siguiente hicimos el workshop estratégico con el equipo de Jubel, porque antes de armar el manual quería saber bien a quién le estábamos hablando, y de ahí salió todo lo demás.",
-    "Lo que más disfruté fueron las cajas. Una caja de envío es lo primero que uno toca de una tienda en línea, así que la traté como si fuera el producto. La llevamos por tres rondas: ilustrada, en degradados y, al final, kraft con la línea de la jota corriendo por los lados y una cinta naranja que se ve desde la acera. En redes la misma línea se curva alrededor de las fotos, con frases cortas como «Llegó» o «Encajamos en tu vida».",
+    "Lo que más disfruté fueron las cajas. Una caja de envío es lo primero que uno toca de una tienda en línea, así que la traté como si fuera el producto. La llevamos por tres rondas: ilustrada, en degradados y, al final, kraft con la línea de la jota corriendo por los lados y una cinta naranja que se ve desde la acera. En redes la misma línea se curva alrededor de las fotos, con frases cortas como “Llegó” o “Encajamos en tu vida”.",
   ],
   paragraphsEn: [
     "The logo came first, in 2020: a lowercase j that holds a smile inside it, the one you make when you open the door and your package is there. Jubel doesn't sell you things, it brings them to you, and that had to show. The next year we ran a strategy workshop with the Jubel team, because before putting the guidelines together I wanted to know exactly who we were talking to, and everything else came out of that.",
-    "The boxes were my favorite part. A shipping box is the first thing you actually touch from an online store, so I treated it like the product. We took it through three rounds: illustrated, then gradients, and finally kraft with the line of the j running down the sides and an orange tape you can spot from the sidewalk. On social the same line curves around the photos, with short phrases like «Llegó» or «Encajamos en tu vida».",
+    "The boxes were my favorite part. A shipping box is the first thing you actually touch from an online store, so I treated it like the product. We took it through three rounds: illustrated, then gradients, and finally kraft with the line of the j running down the sides and an orange tape you can spot from the sidewalk. On social the same line curves around the photos, with short phrases like “Llegó” or “Encajamos en tu vida”.",
   ],
   story: jubelStory,
   images: [
@@ -5303,7 +5303,7 @@ const rodaiStory: CaseStory = {
       label: { es: "El logo", en: "The logo" },
       heading: { es: "El ROD con su nombre.", en: "The ROD and his name." },
       text: {
-        es: "El logo va en horizontal y apilado, y el «RODAI» mide lo mismo en los dos. Sobre oscuro el ROD va siempre en su placa coral, porque su pelo morado se pierde en el fondo. Esa placa es también su ícono y su avatar, y se sigue leyendo a 16 px.",
+        es: "El logo va en horizontal y apilado, y el “RODAI” mide lo mismo en los dos. Sobre oscuro el ROD va siempre en su placa coral, porque su pelo morado se pierde en el fondo. Esa placa es también su ícono y su avatar, y se sigue leyendo a 16 px.",
         en: "The logo comes horizontal and stacked, with “RODAI” the same size in both. On dark, the ROD always sits on his coral plate, because his purple hair gets lost in the background. That plate is also his icon and his avatar, and it still reads at 16 px.",
       },
       blocks: [
@@ -5377,7 +5377,7 @@ const rodaiStory: CaseStory = {
       label: { es: "Color y letra", en: "Color and type" },
       heading: { es: "El cian es del ROD.", en: "The cyan belongs to the ROD." },
       text: {
-        es: "Con la hoja lista, las tarjetas se ordenaron casi solas. Cada serie tiene su fondo, las letras van en Rubik y en los colores de Aerosol, y el cian se queda en el ROD, que es de él. A los banners les quité lo de «token oficial de Aerosol» y le di una frase suya, «Bullish on Solana since 2024». Ahora RODAI se presenta solito.",
+        es: "Con la hoja lista, las tarjetas se ordenaron casi solas. Cada serie tiene su fondo, las letras van en Rubik y en los colores de Aerosol, y el cian se queda en el ROD, que es de él. A los banners les quité lo de “token oficial de Aerosol” y le di una frase suya, “Bullish on Solana since 2024”. Ahora RODAI se presenta solito.",
         en: "Once the sheet was done, the cards pretty much sorted themselves out. Each series gets its own ground, the words go in Rubik and in Aerosol's colors, and the cyan stays on the ROD, because it's his. I took “official meme token of Aerosol” off the banners and gave him a line of his own, “Bullish on Solana since 2024”. RODAI introduces itself now.",
       },
       blocks: [
@@ -5450,7 +5450,7 @@ const rodaiProject: Project = {
   shipped: [
     "El logo, en horizontal y apilado, y el ROD en su placa coral como ícono y avatar.",
     "La hoja del personaje: cinco vistas, ocho expresiones y sus reglas.",
-    "Las reglas de las tarjetas de X y los banners con su frase nueva, «Bullish on Solana since 2024».",
+    "Las reglas de las tarjetas de X y los banners con su frase nueva, “Bullish on Solana since 2024”.",
     "El diseño de la web nueva de RODAI, todavía en desarrollo.",
   ],
   shippedEn: [
@@ -5474,7 +5474,7 @@ const rodaiProject: Project = {
   heroMedia: { src: "/img/projects/rodai/rodai-logo-animado-hero.mp4", ground: "#fb7b57" },
   paragraphs: [
     "Al ROD le sobraba personalidad. Lo que le faltaba era salir igualito cada vez. Por eso le armé una hoja como la de un personaje de animación: de frente, de lado y de espalda, y ocho caras para cualquier noticia que toque contar. Las gafas no se las quita nunca, así que todo lo dice con la boca y con la inclinación de los lentes. Y no tiene piernas: brinca, se desliza o se recuesta.",
-    "Con la hoja lista, las tarjetas se ordenaron casi solas. Cada serie tiene su fondo, las letras van en Rubik y en los colores de Aerosol, y el cian se queda en el ROD, que es de él. A los banners les quité lo de «token oficial de Aerosol» y le di una frase suya, «Bullish on Solana since 2024». Ahora RODAI se presenta solito. Y todo eso se está volviendo web: la nueva de RODAI está en desarrollo, con el ROD de la hoja haciendo de anfitrión en cada pantalla.",
+    "Con la hoja lista, las tarjetas se ordenaron casi solas. Cada serie tiene su fondo, las letras van en Rubik y en los colores de Aerosol, y el cian se queda en el ROD, que es de él. A los banners les quité lo de “token oficial de Aerosol” y le di una frase suya, “Bullish on Solana since 2024”. Ahora RODAI se presenta solito. Y todo eso se está volviendo web: la nueva de RODAI está en desarrollo, con el ROD de la hoja haciendo de anfitrión en cada pantalla.",
   ],
   paragraphsEn: [
     "The ROD had personality to spare. What he was missing was looking like himself every time. So I put together a sheet for him the way you would for an animated character: front, side and back, plus eight faces for whatever the news of the day is. He never takes the shades off, so everything he says comes from his mouth and the tilt of his glasses. And he has no legs. He hops, slides or leans.",
@@ -5664,7 +5664,7 @@ const aerosolificationStory: CaseStory = {
             { src: `${AFP}/sofia-4-final.webp`, title: { es: "4 · Aprobado", en: "4 · Approved" } },
           ],
         },
-        { kind: "image", size: "wide", image: { src: `${AF}/aero-laptop-mockup.webp`, title: { es: "El tablero «Aerosolified»", en: "The “Aerosolified” board" }, detail: { es: "El manual del skill", en: "The skill's manual" } } },
+        { kind: "image", size: "wide", image: { src: `${AF}/aero-laptop-mockup.webp`, title: { es: "El tablero “Aerosolified”", en: "The “Aerosolified” board" }, detail: { es: "El manual del skill", en: "The skill's manual" } } },
       ],
     },
   ],
@@ -6207,7 +6207,7 @@ const spotlightStory: CaseStory = {
       label: { es: "Banners, web y dashboard", en: "Banners, website and dashboard" },
       heading: { es: "Un solo oro sobre negro.", en: "One gold on black." },
       text: {
-        es: "En octubre rehice los banners en Rubik, con una sola idea: el faro grande, cortado por el borde, y «Ads for Solana projects.» al lado. Ese mismo idioma de un solo oro sobre negro, con el punto amarillo al final de cada título, es el que diseñé para la web y para el dashboard donde los anunciantes van a ver sus campañas.",
+        es: "En octubre rehice los banners en Rubik, con una sola idea: el faro grande, cortado por el borde, y “Ads for Solana projects.” al lado. Ese mismo idioma de un solo oro sobre negro, con el punto amarillo al final de cada título, es el que diseñé para la web y para el dashboard donde los anunciantes van a ver sus campañas.",
         en: "In October I redid the banners in Rubik around one idea: the headlight big and cropped by the edge, with “Ads for Solana projects.” next to it. That same language, one gold on black with the yellow dot closing every title, is what I designed the website and the dashboard in, where advertisers will watch their campaigns.",
       },
       blocks: [
@@ -6285,7 +6285,7 @@ const spotlightProject: Project = {
   heroMedia: { src: "/img/projects/spotlight/spotlight-logo-animado-hero.mp4", ground: "#ffffff" },
   paragraphs: [
     "Me gustaba el faro con gafas, no te voy a mentir. Pero en Aerosol ya teníamos claro que la personalidad vive en los personajes, y que cada producto lleva una marca que aguante una reunión seria. Spotlight es justo el que más lo necesitaba, porque es el que le cobra a otros. Así que le quité las gafas y la sonrisa, y me quedé con lo que de verdad decía algo: un círculo de luz, tres anillos de oro, el foco puesto encima de alguien.",
-    "El wordmark se quedó igual, porque funcionaba. Lo que cambió fue todo lo de alrededor: el faro se lee a 16 px como favicon y también llena un ícono de app, y el punto amarillo pasó a ser la firma de la marca. En octubre rehice los banners en Rubik, con una sola idea: el faro grande, cortado por el borde, y «Ads for Solana projects.» al lado. Ese mismo idioma de un solo oro sobre negro, con el punto amarillo al final de cada título, es el que diseñé para la web y para el dashboard donde los anunciantes van a ver sus campañas.",
+    "El wordmark se quedó igual, porque funcionaba. Lo que cambió fue todo lo de alrededor: el faro se lee a 16 px como favicon y también llena un ícono de app, y el punto amarillo pasó a ser la firma de la marca. En octubre rehice los banners en Rubik, con una sola idea: el faro grande, cortado por el borde, y “Ads for Solana projects.” al lado. Ese mismo idioma de un solo oro sobre negro, con el punto amarillo al final de cada título, es el que diseñé para la web y para el dashboard donde los anunciantes van a ver sus campañas.",
   ],
   paragraphsEn: [
     "I liked the headlight with shades, I'll admit it. But at Aerosol we'd already agreed that personality lives in the characters, and every product gets a mark that can sit through a serious meeting. Spotlight needed that more than any of them, because it's the one asking other people for money. So the shades and the grin came off, and I kept what was actually saying something: a circle of light, three rings of gold, the spot on someone.",
@@ -6898,7 +6898,7 @@ const synqStory: CaseStory = {
           image: {
             src: `${SQ}/synq-marcas-mockup.webp`,
             title: { es: "Una app, tres marcas", en: "One app, three brands" },
-            detail: { es: "Synq Demo, Voltmoth Arcade y «Your dApp»", en: "Synq Demo, Voltmoth Arcade and “Your dApp”" },
+            detail: { es: "Synq Demo, Voltmoth Arcade y “Your dApp”", en: "Synq Demo, Voltmoth Arcade and “Your dApp”" },
           },
         },
         {
@@ -7058,7 +7058,7 @@ const inetxusStory: CaseStory = {
       // Títulos de capítulo: borrador para Molly
       heading: { es: "Modernizarlo sin perder su esencia.", en: "Modern, without losing what it was." },
       text: {
-        es: "INETXUS trabaja donde se cruzan la tecnología, las redes y la comunicación. Ya tenía un logo, y el pedido era modernizarlo sin perder su esencia: una identidad a la altura de lo que la empresa es hoy, en un mercado lleno de marcas técnicas y frías. El cliente resumió su forma de trabajar en una frase: «Ponemos el cliente en el centro, somos un aliado».",
+        es: "INETXUS trabaja donde se cruzan la tecnología, las redes y la comunicación. Ya tenía un logo, y el pedido era modernizarlo sin perder su esencia: una identidad a la altura de lo que la empresa es hoy, en un mercado lleno de marcas técnicas y frías. El cliente resumió su forma de trabajar en una frase: “Ponemos el cliente en el centro, somos un aliado”.",
         en: "INETXUS works where technology, networks and communication meet. It already had a logo, and the ask was to modernize it without losing its essence: an identity that matched who the company is today, in a market full of cold, technical brands. The client summed up how they work in one line: “We put the client at the center. We are an ally.”",
       },
       blocks: [
@@ -7170,7 +7170,7 @@ const inetxusProject: Project = {
   scopeEn: ["Aesthetic Profile", "Five logo routes", "Logo redesign", "Color and type", "Applications"],
   gridLabel: "Rediseño de logotipo · Aplicaciones",
   gridLabelEn: "Logo redesign · Applications",
-  brief: "INETXUS trabaja donde se cruzan la tecnología, las redes y la comunicación. Ya tenía un logo, y el pedido era modernizarlo sin perder su esencia: una identidad a la altura de lo que la empresa es hoy, en un mercado lleno de marcas técnicas y frías. El cliente resumió su forma de trabajar en una frase: «Ponemos el cliente en el centro, somos un aliado».",
+  brief: "INETXUS trabaja donde se cruzan la tecnología, las redes y la comunicación. Ya tenía un logo, y el pedido era modernizarlo sin perder su esencia: una identidad a la altura de lo que la empresa es hoy, en un mercado lleno de marcas técnicas y frías. El cliente resumió su forma de trabajar en una frase: “Ponemos el cliente en el centro, somos un aliado”.",
   briefEn: "INETXUS works where technology, networks and communication meet. It already had a logo, and the ask was to modernize it without losing its essence: an identity that matched who the company is today, in a market full of cold, technical brands. The client summed up how they work in one line: \u201cWe put the client at the center. We are an ally.\u201d",
   shipped: [
     "El Perfil Estético del cliente y una brújula de diez palabras para medir cada propuesta.",
@@ -7532,13 +7532,13 @@ const allianceProject: Project = {
   briefEn: "A New York law firm that needed to not look like every other law firm. The whole category looks the same: navy, gold and the scales of justice. The brief was to convey balance and trust without landing on any of those clichés.",
   shipped: [
     "Un isotipo de piedras en equilibrio sobre un fulcro: la idea de balance, sin la balanza literal.",
-    "Un logotipo en serif clásica, con «Legal Group PLLC» en sans espaciada debajo.",
+    "Un logotipo en serif clásica, con “Legal Group PLLC” en sans espaciada debajo.",
     "Una paleta cálida de topo y melocotón, en vez del azul marino y dorado de la categoría.",
     "Aplicaciones en relieve: papel negro, relieve dorado y sello de madera.",
   ],
   shippedEn: [
     "A symbol of stones balanced on a fulcrum: the idea of equilibrium, without the literal scales.",
-    "A classical serif wordmark, with «Legal Group PLLC» set in spaced sans beneath it.",
+    "A classical serif wordmark, with “Legal Group PLLC” set in spaced sans beneath it.",
     "A warm taupe and peach palette instead of the category's navy and gold.",
     "Embossed applications: black paper, gold emboss and a wooden stamp.",
   ],
@@ -8269,8 +8269,8 @@ const dinerologyStory: CaseStory = {
       label: { es: "El encargo", en: "The brief" },
       heading: { es: "Educación financiera, en YouTube.", en: "Financial education, on YouTube." },
       text: {
-        es: "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de YouTube «Dinerology», un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
-        en: "Looking back at when I worked to create the logo and graphic guidelines for the YouTube channel «Dinerology», a JMMB initiative. I drew inspiration from JMMB's essence and values, creating a design that reflects innovation, professionalism, and a passion for financial education.",
+        es: "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de YouTube “Dinerology”, un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
+        en: "Looking back at when I worked to create the logo and graphic guidelines for the YouTube channel “Dinerology”, a JMMB initiative. I drew inspiration from JMMB's essence and values, creating a design that reflects innovation, professionalism, and a passion for financial education.",
       },
       blocks: [
         { kind: "image", size: "bleed", image: { src: `${DINP}/logo-color.webp`, title: { es: "Logotipo", en: "Wordmark" }, detail: { es: "A todo color", en: "Full color" } } },
@@ -8354,11 +8354,11 @@ const dinerologyProject: Project = {
   portfolioImage: "/img/projects/dinerology/logo-6-remix-portada.mp4",
   heroImage: "/img/projects/dinerology/dinerology-japan-exterior-advertising-mockup.webp",
   paragraphs: [
-    "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de YouTube «Dinerology», un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
+    "Recordando cuando trabajé para crear el logo y la línea gráfica del canal de YouTube “Dinerology”, un esfuerzo de JMMB. Me inspiré en la esencia y valores de JMMB, creando un diseño que refleja la innovación, la profesionalidad y la pasión por la educación financiera.",
     "El encargo tenía un límite claro: trabajar dentro de los lineamientos gráficos de JMMB, usando su paleta, sin inventar una marca nueva. La identidad del canal tenía que sentirse propia y seguir leyéndose como banco."
   ],
   paragraphsEn: [
-    "Looking back at when I worked to create the logo and graphic guidelines for the YouTube channel «Dinerology», a JMMB initiative. I drew inspiration from JMMB's essence and values, creating a design that reflects innovation, professionalism, and a passion for financial education.",
+    "Looking back at when I worked to create the logo and graphic guidelines for the YouTube channel “Dinerology”, a JMMB initiative. I drew inspiration from JMMB's essence and values, creating a design that reflects innovation, professionalism, and a passion for financial education.",
     "The job came with a hard limit: work inside JMMB's existing graphic guidelines, using their palette, without inventing a new brand. The channel had to feel like its own thing and still read as the bank.",
   ],
   images: [
@@ -9034,7 +9034,7 @@ const ditoDicoStory: CaseStory = {
       label: { es: "Aplicaciones", en: "Applications" },
       heading: { es: "Un disco en el centro de todo.", en: "A record at the center of it all." },
       text: {
-        es: "El elemento central, un «disco», captura la esencia de su música y personalidad. Desde el logo hasta la implementación en diversos materiales, este proyecto refleja la pasión y la creatividad de Dito Dico en cada detalle.",
+        es: "El elemento central, un “disco”, captura la esencia de su música y personalidad. Desde el logo hasta la implementación en diversos materiales, este proyecto refleja la pasión y la creatividad de Dito Dico en cada detalle.",
         en: "The central element, a 'disc', captures the essence of his music and personality. From the logo to its implementation across various materials, this project reflects Dito Dico's passion and creativity in every detail.",
       },
       blocks: [
@@ -9097,7 +9097,7 @@ const ditoDicoProject: Project = {
   paragraphs: [
     "Este es el proyecto de diseño de logo e identidad visual que trabajé para Dito Dico, un talentoso DJ dominicano que fusiona el sonido tropical con el funky y lo electrónico.",
     "Me inspiré en su estilo único y enérgico, creamos un personaje mascota caricaturesco de los años 30's que representa al artista a través de su marca.",
-    "El elemento central, un «disco», captura la esencia de su música y personalidad. Desde el logo hasta la implementación en diversos materiales, este proyecto refleja la pasión y la creatividad de Dito Dico en cada detalle."
+    "El elemento central, un “disco”, captura la esencia de su música y personalidad. Desde el logo hasta la implementación en diversos materiales, este proyecto refleja la pasión y la creatividad de Dito Dico en cada detalle."
   ],
   paragraphsEn: [
     "This is the logo and visual identity design project I created for Dito Dico, a talented Dominican DJ who fuses tropical sound with funky and electronic music.",
@@ -9342,8 +9342,8 @@ const mariaLunaresStory: CaseStory = {
       },
       blocks: [
         { kind: "image", size: "bleed", image: { src: `${ML}/piezas/web-dispositivos.webp`, title: { es: "Inicio y Música", en: "Home and Music" }, detail: { es: "Montaje con capturas del sitio en vivo", en: "Mockup with screenshots of the live site" } } },
-        { kind: "image", size: "wide", image: { src: `${ML}/piezas/web-raices.webp`, title: { es: "La página de «Raíces»", en: "The «Raíces» page" }, detail: { es: "Captura del sitio en vivo", en: "Screenshot of the live site" } } },
-        { kind: "image", size: "solo", image: { src: `${ML}/piezas/raices-fotograma.webp`, title: { es: "«Raíces»", en: "«Raíces»" }, detail: { es: "Video oficial: ilustración de Lorena La Chill, animación mía", en: "Official video: illustration by Lorena La Chill, animation by me" } } },
+        { kind: "image", size: "wide", image: { src: `${ML}/piezas/web-raices.webp`, title: { es: "La página de “Raíces”", en: "The “Raíces” page" }, detail: { es: "Captura del sitio en vivo", en: "Screenshot of the live site" } } },
+        { kind: "image", size: "solo", image: { src: `${ML}/piezas/raices-fotograma.webp`, title: { es: "“Raíces”", en: "“Raíces”" }, detail: { es: "Video oficial: ilustración de Lorena La Chill, animación mía", en: "Official video: illustration by Lorena La Chill, animation by me" } } },
       ],
     },
     {
@@ -9383,25 +9383,25 @@ const mlLogoProject: Project = {
     "El concepto y la identidad visual, a partir del significado del nombre.",
     "La dirección de arte del universo visual del proyecto.",
     "marialunares.com, diseñado y programado por mí en Next.js.",
-    "La animación del video oficial de «Raíces».",
+    "La animación del video oficial de “Raíces”.",
   ],
   shippedEn: [
     "Concept and visual identity built out of the meaning of the name.",
     "Art direction for the visual universe of the project.",
     "marialunares.com, designed and coded by me in Next.js.",
-    "Animation for the official «Raíces» music video.",
+    "Animation for the official “Raíces” music video.",
   ],
   outcome: ["El sitio sigue en línea en marialunares.com."],
   outcomeEn: ["The site is still live at marialunares.com."],
   credits: [
     "Dirección creativa, identidad y desarrollo: Molly Yllom",
-    "Ilustración del video «Raíces»: Lorena La Chill",
-    "Animación del video «Raíces»: Molly Yllom",
+    "Ilustración del video “Raíces”: Lorena La Chill",
+    "Animación del video “Raíces”: Molly Yllom",
   ],
   creditsEn: [
     "Creative direction, identity and development: Molly Yllom",
-    "Illustration for the «Raíces» video: Lorena La Chill",
-    "Animation for the «Raíces» video: Molly Yllom",
+    "Illustration for the “Raíces” video: Lorena La Chill",
+    "Animation for the “Raíces” video: Molly Yllom",
   ],
   portfolioImage: "/img/projects/maria-lunares/ml-logo-animado-1x1-1-portada.mp4",
   heroImage: "/img/projects/maria-lunares/ml-logo-x-my-01.webp",
@@ -9859,7 +9859,7 @@ const bSafeVistasStory: CaseStory = {
               final: { src: `${BSV}/insignia-vista.webp`, detail: { es: "Vista final", en: "Final view" } },
             },
             {
-              title: { es: "Cinta «EH 18kV»", en: "“EH 18kV” lace tab" },
+              title: { es: "Cinta “EH 18kV”", en: "“EH 18kV” lace tab" },
               real: { src: `${BSV}/cinta-real-cuadrada.webp`, detail: { es: "Bota real", en: "Real boot" } },
               final: { src: `${BSV}/cinta-vista.webp`, detail: { es: "Vista final", en: "Final view" } },
             },
@@ -9892,7 +9892,7 @@ const bSafeVistasProject: Project = {
   shipped: [
     "Una visita a DEINSA para fotografiar cada modelo por todos sus lados: 57 fotos que fueron la referencia de todo.",
     "Veinte vistas de estudio, cuatro por modelo (perfil, tres cuartos, cenital y contrapicado), hechas con IA a partir de esas fotos.",
-    "Cada detalle de marca revisado contra la bota real: el logo lateral, la insignia de la lengüeta y la cinta «EH 18kV» de los cordones.",
+    "Cada detalle de marca revisado contra la bota real: el logo lateral, la insignia de la lengüeta y la cinta “EH 18kV” de los cordones.",
     "Un documento de 27 páginas con las veinte vistas, listo para el manual.",
   ],
   shippedEn: [
