@@ -463,7 +463,7 @@ const PRICE_ES: PriceCopy = {
     return null;
   },
   beforeTitle: 'La preventa abre el jueves 17, al final de la clase gratis.',
-  beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD): «¿Por qué todo lo hecho con IA se ve igual? (y cómo evitarlo)». Al final abro la preventa.',
+  beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD): “¿Por qué todo lo hecho con IA se ve igual? (y cómo evitarlo)”. Al final abro la preventa.',
   liveButton: 'O activa el recordatorio en Instagram →',
   note: (phase, lang) => {
     const opens = formatDay(COURSE_OPENS_AT, lang);
@@ -479,7 +479,7 @@ const PRICE_ES: PriceCopy = {
     button: 'Pagar desde RD',
     subject: `Pagar desde RD · ${COURSE_NAME}`,
     body: (price) =>
-      `Hola, Molly. Quiero el curso «${COURSE_NAME}» (${formatUsd(price)}) y voy a pagar desde RD por transferencia.\n\nMi nombre: \nEs para mí o para regalar (si es regalo, el correo de la otra persona): \nCódigo, si tengo: \n\n¿Me pasas los datos y el monto en pesos de hoy?`,
+      `Hola, Molly. Quiero el curso “${COURSE_NAME}” (${formatUsd(price)}) y voy a pagar desde RD por transferencia.\n\nMi nombre: \nEs para mí o para regalar (si es regalo, el correo de la otra persona): \nCódigo, si tengo: \n\n¿Me pasas los datos y el monto en pesos de hoy?`,
     note: 'Desde RD pagas en pesos, por transferencia al Banco Popular, a la tasa de venta del Banco Central del día. Me escribes a hola@mollyyllom.com, te paso los datos y el monto, me mandas el comprobante por correo y te doy acceso.',
   },
   gift: '¿Conoces a alguien que diseña? Regálaselo. Escríbeme antes de pagar y el acceso le llega a esa persona.',

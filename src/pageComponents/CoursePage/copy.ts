@@ -43,13 +43,13 @@ export const MODULES: Module[] = [
 
 export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
 
-/** «12 módulos», como en la portada: el video de instalación (A) va aparte. */
+/** “12 módulos”, como en la portada: el video de instalación (A) va aparte. */
 export const MODULE_COUNT = MODULES.filter((m) => m.number !== 'A').length;
 
 /**
  * Videos del curso, contados en los guiones completos el 3 dic 2026: 72 (incluye
  * el de instalación, 0.0, 0.0b, 0.7 y el cierre). No son 83: once de los títulos
- * `##` son la «Tarea» de cada módulo, que va al final de la última lección.
+ * `##` son la “Tarea” de cada módulo, que va al final de la última lección.
  */
 export const VIDEO_COUNT = 72;
 
@@ -110,7 +110,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Cómo pago desde República Dominicana?',
-    a: 'Por transferencia al Banco Popular, en pesos, a la tasa de venta del Banco Central del día. Toca «Pagar desde RD» o escríbeme a hola@mollyyllom.com, te paso los datos y el monto, me mandas el comprobante por correo y te doy acceso. Si tienes tarjeta en dólares o PayPal, puedes pagar directo en Payhip.',
+    a: 'Por transferencia al Banco Popular, en pesos, a la tasa de venta del Banco Central del día. Toca “Pagar desde RD” o escríbeme a hola@mollyyllom.com, te paso los datos y el monto, me mandas el comprobante por correo y te doy acceso. Si tienes tarjeta en dólares o PayPal, puedes pagar directo en Payhip.',
   },
   {
     q: '¿Y desde fuera de RD?',

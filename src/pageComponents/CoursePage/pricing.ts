@@ -8,10 +8,10 @@
  */
 
 /**
- * Nombre del curso, decidido por Molly el 2 dic 2026: «Que la IA sude». El 3 dic
- * pasó a llamarse curso, no taller: subtítulo «Curso de diseño con IA, de logo
- * a campaña» (la sección de la web sigue siendo /talleres). Reemplaza a «Diseño con IA»
- * y a «Nadie se dio cuenta». Si cambia, se cambia aquí y en la metadata de las
+ * Nombre del curso, decidido por Molly el 2 dic 2026: “Que la IA sude”. El 3 dic
+ * pasó a llamarse curso, no taller: subtítulo “Curso de diseño con IA, de logo
+ * a campaña” (la sección de la web sigue siendo /talleres). Reemplaza a “Diseño con IA”
+ * y a “Nadie se dio cuenta”. Si cambia, se cambia aquí y en la metadata de las
  * dos rutas (src/app/talleres/diseno-con-ia y su /en). La URL no cambia.
  */
 export const COURSE_NAME = 'Que la IA sude';

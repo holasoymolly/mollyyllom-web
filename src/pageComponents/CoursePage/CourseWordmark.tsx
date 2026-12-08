@@ -3,7 +3,7 @@ import { COURSE_NAME } from './pricing';
 
 /**
  * The course's signature, from the cover (talleres/lanzamiento/portada/generar.py):
- * two violet sweat drops jumping off the angle of the A in «IA». Same path and
+ * two violet sweat drops jumping off the angle of the A in “IA”. Same path and
  * same em measures as the cover, so the web and the printed pieces match.
  */
 const DROP_PATH = 'M50 0C50 0 94 58 94 84A44 44 0 0 1 6 84C6 58 50 0 50 0Z';
@@ -23,8 +23,8 @@ export const Gotas: FC<{ className?: string }> = ({ className = 'text-violet-500
 );
 
 /**
- * «Que la IA» / «sude.» in two lines, drops on the IA, second line in violet.
- * Falls back to the plain name if it ever stops containing «IA».
+ * “Que la IA” / “sude.” in two lines, drops on the IA, second line in violet.
+ * Falls back to the plain name if it ever stops containing “IA”.
  */
 export const CourseWordmark: FC<{ secondClassName?: string; dropClassName?: string }> = ({
   secondClassName = 'text-violet-500',
