@@ -15,9 +15,15 @@ type NavLink = {
   iconSrc?: string;
 };
 
-export const Header = () => {
+/**
+ * `hideOnScroll`: slide the bar away while the reader scrolls down and bring it
+ * back on any scroll up. Used on long pages with dark sections (the course sales
+ * page), where a light sticky bar over an ink block cuts the content in two.
+ */
+export const Header = ({ hideOnScroll = false }: { hideOnScroll?: boolean } = {}) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   // Compared against unprefixed hrefs, so the /en pages light up the same nav
   // item as their Spanish counterparts.
   const pathname = stripLocale(usePathname() ?? '/');
@@ -38,13 +44,21 @@ export const Header = () => {
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      if (hideOnScroll && Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 140);
+        lastY = y;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [hideOnScroll]);
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled && !isMenuOpen ? 'bg-stone-200/90 backdrop-blur-md shadow-sm' : 'bg-stone-200'}`}>
+    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${hidden && !isMenuOpen ? '-translate-y-full' : ''} ${scrolled && !isMenuOpen ? 'bg-stone-200/90 backdrop-blur-md shadow-sm' : 'bg-stone-200'}`}>
       <div className="w-full flex items-center justify-between py-4 px-6 md:px-16 lg:px-24">
 
         {/* Logo — swap on hover only */}

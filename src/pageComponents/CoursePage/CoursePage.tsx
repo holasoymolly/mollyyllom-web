@@ -7,7 +7,26 @@ import { TransitionLink } from "@/components/TransitionLink";
 import { FC, ReactNode, startTransition, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { RiArrowDownSLine, RiCheckLine, RiCloseLine, RiInstagramLine, RiMailLine } from "react-icons/ri";
+import {
+  RiArrowDownSLine,
+  RiBook2Line,
+  RiCake3Line,
+  RiChatQuoteLine,
+  RiCheckLine,
+  RiCloseLine,
+  RiFileTextLine,
+  RiFlag2Line,
+  RiInstagramLine,
+  RiLayoutMasonryLine,
+  RiLiveLine,
+  RiMagicLine,
+  RiMailLine,
+  RiPlayCircleLine,
+  RiQuillPenLine,
+  RiTelegramLine,
+  RiTimeLine,
+} from "react-icons/ri";
+import type { IconType } from "react-icons";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Language } from "@/i18n/translations";
 import { trackClassSignupSubmitted, trackCoursePurchaseClicked } from "@/lib/analytics";
@@ -23,6 +42,7 @@ import {
   PAYHIP_COURSE_URL,
   PRESALE_ENDS_AT,
   PRICE_LAUNCH_USD,
+  PRICE_PRESALE_USD,
   PRICE_REGULAR_USD,
   REGULAR_PRICE_AT,
   SalePhase,
@@ -66,7 +86,6 @@ import {
 const COURSE_SLUG = 'diseno-con-ia';
 const INSTAGRAM_URL = 'https://www.instagram.com/holasoymolly';
 const HOURS = Math.round(TOTAL_MINUTES / 60);
-const SECTIONS = 8;
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -103,18 +122,12 @@ const BTN_LINE_DARK = `${BTN} border border-stone-200/60 text-stone-100 hover:bo
 const Bar: FC<{ left: ReactNode; right?: ReactNode; dark?: boolean }> = ({ left, right, dark }) => (
   <div
     className={`flex items-baseline justify-between gap-4 ${MONO} text-[10px] sm:text-[11px] md:text-[13px] leading-none pb-3 border-b ${
-      dark ? 'border-stone-200/50 text-stone-200' : 'border-indigo-950 text-indigo-950'
+      dark ? 'border-stone-200/20 text-stone-300' : 'border-indigo-950/20 text-indigo-950/70'
     }`}
   >
     <span className="whitespace-nowrap">{left}</span>
     {right && <span className="text-right whitespace-nowrap">{right}</span>}
   </div>
-);
-
-const Folio: FC<{ n: number; dark?: boolean }> = ({ n, dark }) => (
-  <span className={dark ? 'text-stone-400' : 'text-stone-600'}>
-    {String(n).padStart(2, '0')} / {String(SECTIONS).padStart(2, '0')}
-  </span>
 );
 
 const H2: FC<{ first: string; second?: string; dark?: boolean; className?: string }> = ({ first, second, dark, className }) => (
@@ -146,13 +159,13 @@ const cellRule = (i: number, dark?: boolean) => {
   return `${phone} ${desk}`;
 };
 
-/** The cover's spec sheet: four cells under a rule, label in mono, value in bold. */
+/** The course in four figures: a big number (or word) and a small mono label under it. */
 const Ficha: FC<{ items: { k: string; v: string }[] }> = ({ items }) => (
-  <dl className="grid grid-cols-2 md:grid-cols-4 border-t border-indigo-950 pt-4">
+  <dl className="grid grid-cols-2 md:grid-cols-4 border-t border-indigo-950/20 pt-6">
     {items.map((it, i) => (
-      <div key={it.k} className={`pr-3 ${cellRule(i)}`}>
-        <dt className={`${MONO} text-[11px] text-stone-600`}>{it.k}</dt>
-        <dd className="mt-2 font-bold text-lg md:text-xl leading-tight tracking-[-0.01em] text-indigo-950">{it.v}</dd>
+      <div key={it.k} className={`pr-3 flex flex-col-reverse ${cellRule(i)}`}>
+        <dt className={`${MONO} mt-2 text-[11px] text-stone-600`}>{it.k}</dt>
+        <dd className="text-4xl md:text-5xl font-black leading-none tracking-[-0.04em] text-indigo-950">{it.v}</dd>
       </div>
     ))}
   </dl>
@@ -179,13 +192,14 @@ const useClassStatus = (): ClassStatus => {
 };
 
 const CLASS_DATE = '2026-12-17';
+const CLASS_TITLE = '¿Por qué todo lo hecho con IA se ve igual? (y cómo evitarlo)';
 
 const CLASS_ES = {
   nameLabel: 'Tu nombre',
   emailLabel: 'Tu correo',
   emailPlaceholder: 'tu@correo.com',
   button: 'Me apunto →',
-  fineprint: 'Te escribo la víspera y una hora antes, con el enlace al Live. Nada más, y te sales cuando quieras.',
+  fineprint: 'Te aviso la víspera y una hora antes. Nada más.',
   privacy: 'Privacidad',
   joined: 'Casi listo. Revisa tu correo y confirma que es tuyo (si no lo ves, busca en promociones o en spam).',
   confirmed: 'Listo, te espero el jueves 17 a las 8:00 p. m. en mi Instagram. Un rato antes te escribo con el enlace 🤍',
@@ -242,7 +256,7 @@ const ClassSignup: FC<{ id: string; status: ClassStatus; dark?: boolean }> = ({ 
           {CLASS_ES.button}
         </button>
       </div>
-      <p className={`mt-3 text-sm leading-snug ${dark ? 'text-stone-300' : 'text-indigo-950/70'}`}>
+      <p className={`mt-3 text-xs leading-snug ${dark ? 'text-stone-400' : 'text-indigo-950/60'}`}>
         {CLASS_ES.fineprint}{' '}
         <TransitionLink href="/privacidad" className={`underline underline-offset-2 ${dark ? 'hover:text-violet-300' : 'hover:text-violet-700'}`}>
           {CLASS_ES.privacy}
@@ -286,6 +300,40 @@ type PriceCopy = {
 };
 
 /** `signup`: the free class form, shown in the `before` phase in place of the Instagram button (Spanish page). */
+/**
+ * The three prices as a line: the one that applies now in violet, the ones
+ * already gone struck through. Says "it goes up, and when" without a sentence.
+ */
+const PriceSteps: FC<{ phase: SalePhase; lang: Language }> = ({ phase, lang }) => {
+  const active = phase === 'regular' ? 2 : phase === 'launch' || phase === 'open' ? 1 : 0;
+  const es = lang === 'es';
+  const steps = [
+    { usd: PRICE_PRESALE_USD, when: es ? '17 al 23 dic' : 'Dec 17 to 23' },
+    { usd: PRICE_LAUNCH_USD, when: es ? 'hasta el 25 ene' : 'until Jan 25' },
+    { usd: PRICE_REGULAR_USD, when: es ? 'después' : 'after that' },
+  ];
+  return (
+    <ol className="mt-8 grid grid-cols-3 border-t border-stone-200/20 max-w-md">
+      {steps.map((st, i) => {
+        const now = i === active;
+        const gone = i < active;
+        return (
+          <li key={st.usd} className="relative pt-4">
+            <span
+              className={`absolute -top-[4px] left-0 w-[7px] h-[7px] rounded-full ${now ? 'bg-violet-400' : 'bg-stone-200/30'}`}
+              aria-hidden
+            />
+            <p className={`text-2xl md:text-3xl font-black tracking-[-0.03em] leading-none ${now ? 'text-violet-300' : 'text-stone-200/40'} ${gone ? 'line-through' : ''}`}>
+              {st.usd}
+            </p>
+            <p className={`mt-2 ${MONO} text-[10px] md:text-[11px] ${now ? 'text-stone-200' : 'text-stone-200/40'}`}>{st.when}</p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+};
+
 const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language; signup?: ReactNode }> = ({ copy, phase, lang, signup }) => {
   const ready = PAYHIP_COURSE_URL !== '';
   const p = phase ?? 'before';
@@ -312,18 +360,16 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language;
           </span>
         </p>
         {copy.approx && <p className="mt-4 font-mono text-xs text-stone-400">{copy.approx(price)}</p>}
-        {windowLine && <p className="mt-3 text-lg text-stone-200">{windowLine}</p>}
+        {phase && <PriceSteps phase={p} lang={lang} />}
+        {selling && windowLine && <p className="mt-5 text-sm text-stone-300">{windowLine}</p>}
 
         {/* Reserved height so nothing jumps when the phase resolves on mount. */}
-        <div className="mt-10 min-h-[4rem] flex flex-col gap-4">
+        <div className="mt-12 min-h-[4rem] flex flex-col gap-4">
           {phase === 'before' && (
             <>
-              <div className="flex flex-col gap-2">
-                <p className="text-3xl md:text-4xl font-black leading-tight tracking-[-0.02em]">{copy.beforeTitle}</p>
-                <p className="text-stone-300 text-base max-w-lg">{copy.beforeNote}</p>
-              </div>
               {signup ? (
                 <>
+                  <p className="text-xl md:text-2xl font-bold leading-snug tracking-[-0.01em] max-w-lg">{copy.beforeTitle}</p>
                   {signup}
                   <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className={`inline-flex items-center gap-2 self-start ${MONO} text-[11px] md:text-xs text-violet-300 hover:text-stone-100`}>
                     <RiInstagramLine size={16} aria-hidden />
@@ -331,10 +377,16 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language;
                   </a>
                 </>
               ) : (
+                <>
+                <div className="flex flex-col gap-2">
+                  <p className="text-3xl md:text-4xl font-black leading-tight tracking-[-0.02em]">{copy.beforeTitle}</p>
+                  <p className="text-stone-300 text-base max-w-lg">{copy.beforeNote}</p>
+                </div>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className={`${BTN_VIOLET} sm:self-start`}>
                   <RiInstagramLine size={22} aria-hidden />
                   {copy.liveButton}
                 </a>
+                </>
               )}
             </>
           )}
@@ -366,20 +418,20 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language;
           {selling && copy.rd && <p className="text-stone-300 text-sm leading-relaxed max-w-xl">{copy.rd.note}</p>}
         </div>
 
-        {note && <p className="mt-8 border-l-2 border-violet-400 pl-5 text-stone-100 font-medium leading-snug max-w-xl">{note}</p>}
+        {note && <p className="mt-10 border-l border-violet-400/60 pl-4 text-stone-300 text-sm leading-relaxed max-w-md">{note}</p>}
       </div>
 
       <div className="min-w-0 lg:pt-1">
-        <p className={`${MONO} text-[11px] md:text-xs text-stone-300 pb-3 border-b border-stone-200/50`}>{copy.includesLabel}</p>
+        <p className={`${MONO} text-[11px] md:text-xs text-stone-400 pb-3 border-b border-stone-200/20`}>{copy.includesLabel}</p>
         <ul>
           {copy.bullets.map((b) => (
-            <li key={b} className="flex items-start gap-3 py-3.5 border-b border-stone-200/15 text-base md:text-lg leading-snug">
-              <RiCheckLine className="text-violet-400 shrink-0 mt-0.5" size={20} aria-hidden />
+            <li key={b} className="flex items-start gap-3 py-3 border-b border-stone-200/10 text-base leading-snug text-stone-200">
+              <RiCheckLine className="text-violet-400 shrink-0 mt-0.5" size={18} aria-hidden />
               {b}
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-stone-300 leading-relaxed">{copy.gift}</p>
+        <p className="mt-8 text-stone-400 text-sm leading-relaxed">{copy.gift}</p>
         <p className="mt-4 font-mono text-[11px] text-stone-400">{copy.timezoneNote}</p>
       </div>
     </div>
@@ -410,13 +462,13 @@ const PRICE_ES: PriceCopy = {
     if (phase === 'launch' || phase === 'open') return `Hasta el ${formatDeadline(REGULAR_PRICE_AT, lang)}; después, ${formatUsd(PRICE_REGULAR_USD)}.`;
     return null;
   },
-  beforeTitle: 'La preventa abre el jueves 17 en el Live.',
+  beforeTitle: 'La preventa abre el jueves 17, al final de la clase gratis.',
   beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD): «¿Por qué todo lo hecho con IA se ve igual? (y cómo evitarlo)». Al final abro la preventa.',
   liveButton: 'O activa el recordatorio en Instagram →',
   note: (phase, lang) => {
     const opens = formatDay(COURSE_OPENS_AT, lang);
     if (phase === 'before' || phase === 'presale')
-      return `El curso abre completo el martes ${opens}. Bono de fundador: si compras en la preventa, mi idea es abrirte antes los módulos 0.5 a 2.5, el lunes ${formatDay(FOUNDER_BONUS_AT, lang)}, si termino de editarlos a tiempo. Si no llego, te aviso.`;
+      return `Abre completo el martes ${opens}. Si compras en la preventa, intento abrirte los módulos 0.5 a 2.5 el lunes ${formatDay(FOUNDER_BONUS_AT, lang)}. Si no llego, te aviso.`;
     if (phase === 'launch') return `El curso abre completo el martes ${opens}. Si compras ahora, ese día entras con todo.`;
     if (phase === 'open') return 'El curso ya está abierto: entras a todo en cuanto compras.';
     return null;
@@ -471,7 +523,7 @@ const HeroFigure: FC<{ caption: string }> = ({ caption }) => {
 const PhaseChip: FC<{ phase: SalePhase | null }> = ({ phase }) => {
   const text =
     phase === 'before'
-      ? 'Clase gratis «¿Por qué todo lo hecho con IA se ve igual?» · Instagram Live, jueves 17 de diciembre, 8:00 p. m.'
+      ? 'Clase gratis · jue 17 dic · 8:00 p. m.'
       : phase === 'presale'
         ? `Preventa abierta · ${formatUsd(priceForPhase('presale'))} hasta el miércoles 23, 8:00 p. m.`
         : phase === 'launch'
@@ -481,8 +533,8 @@ const PhaseChip: FC<{ phase: SalePhase | null }> = ({ phase }) => {
             : null;
   if (!text) return null;
   return (
-    <p className="inline-flex items-center gap-3 border border-indigo-950 px-4 py-2.5 text-indigo-950 font-semibold text-sm md:text-base leading-snug">
-      <Gota className="w-2.5 h-auto text-violet-600 shrink-0" />
+    <p className={`inline-flex items-center gap-2.5 ${MONO} text-[11px] md:text-xs text-violet-700`}>
+      <Gota className="w-2 h-auto text-violet-600 shrink-0" />
       {text}
     </p>
   );
@@ -525,10 +577,10 @@ const Hero: FC<{
 );
 
 const FICHA_ES = [
-  { k: 'Duración', v: `Unas ${HOURS} h grabadas` },
-  { k: 'Contenido', v: `${MODULE_COUNT} módulos, ${VIDEO_COUNT} videos` },
-  { k: 'Formato', v: 'A tu ritmo, en Mac' },
-  { k: 'Herramientas', v: 'Claude y Claude Code' },
+  { k: 'De video, a tu ritmo', v: `${HOURS} h` },
+  { k: 'Videos', v: `${VIDEO_COUNT}` },
+  { k: 'Módulos', v: `${MODULE_COUNT}` },
+  { k: 'Con Claude Code', v: 'Mac' },
 ];
 
 const Section: FC<{ id?: string; dark?: boolean; n: number; label: string; className?: string; children: ReactNode }> = ({
@@ -541,13 +593,55 @@ const Section: FC<{ id?: string; dark?: boolean; n: number; label: string; class
 }) => (
   <section
     id={id}
-    className={`${dark ? 'bg-indigo-950 text-stone-100' : 'bg-stone-200 text-indigo-950'} ${PAD} py-16 md:py-24 scroll-mt-20 ${className ?? ''}`}
+    className={`${dark ? 'bg-indigo-950 text-stone-100' : 'bg-stone-200 text-indigo-950'} ${PAD} py-20 md:py-28 scroll-mt-20 ${className ?? ''}`}
   >
     <div className="max-w-6xl mx-auto">
-      <Bar dark={dark} left={`${String(n).padStart(2, '0')} · ${label}`} right={<Folio n={n} dark={dark} />} />
-      <div className="mt-10 md:mt-14">{children}</div>
+      <Bar dark={dark} left={`${String(n).padStart(2, '0')} · ${label}`} />
+      <div className="mt-10 md:mt-16">{children}</div>
     </div>
   </section>
+);
+
+/** Icons for INCLUDES, in the same order (copy.ts). */
+const INCLUDE_ICONS: IconType[] = [
+  RiLayoutMasonryLine, // Plantillas
+  RiFileTextLine, // CLAUDE.md
+  RiMagicLine, // Skills
+  RiChatQuoteLine, // Prompts
+  RiQuillPenLine, // Cláusulas
+  RiBook2Line, // Glosario
+  RiCake3Line, // La Mecedora (panadería)
+  RiFlag2Line, // Proyecto final
+  RiLiveLine, // En vivo al mes
+];
+
+/** Icons for HOW: Grabado, A tu ritmo, Dudas por correo, Comunidad en Telegram. */
+const HOW_ICONS: IconType[] = [RiPlayCircleLine, RiTimeLine, RiMailLine, RiTelegramLine];
+
+/**
+ * The four big steps as a line with stations: a rule that runs across (down on
+ * phones), a dot per step and the last one in violet. Reads at a glance, before the words.
+ */
+const PathLine: FC = () => (
+  <ol className="relative grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 pl-8 md:pl-0 md:pt-10">
+    <span className="absolute left-[7px] top-2 bottom-2 w-px bg-stone-200/25 md:left-0 md:right-0 md:top-[7px] md:bottom-auto md:w-auto md:h-px" aria-hidden />
+    {PATH.map((step, i) => {
+      const last = i === PATH.length - 1;
+      return (
+        <motion.li key={step.title} className="relative flex flex-col gap-2 md:pr-6" {...fadeUpView(i * 0.08)}>
+          <span
+            className={`absolute -left-8 top-1.5 md:left-0 md:-top-10 w-[15px] h-[15px] rounded-full border ${
+              last ? 'bg-violet-500 border-violet-500' : 'bg-indigo-950 border-stone-200/70'
+            }`}
+            aria-hidden
+          />
+          <span className={`${MONO} text-[11px] text-violet-400`}>{String(i + 1).padStart(2, '0')}</span>
+          <h3 className="text-2xl md:text-3xl font-black leading-none tracking-[-0.02em]">{step.title}</h3>
+          <p className="text-stone-400 text-sm leading-snug max-w-[16rem]">{step.line}</p>
+        </motion.li>
+      );
+    })}
+  </ol>
 );
 
 const NO_SCROLLBAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
@@ -555,15 +649,13 @@ const NO_SCROLLBAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = ({ phase, classStatus }) => (
   <>
     <Hero top={['Curso · con Molly Yllom', 'Tú diriges. La IA suda.']} subtitle={COURSE_SUBTITLE} figure="Fig. 1 · La IA, trabajando" ficha={FICHA_ES}>
-      <p className="mt-5 text-lg md:text-xl leading-snug text-indigo-950/80 max-w-xl">
-        Una marca completa, de la estrategia a la campaña, con un flujo de IA que puedes cobrar.
-      </p>
-      <div className="mt-8 flex flex-col items-start gap-4">
+      <div className="mt-10 md:mt-12 flex flex-col items-start gap-4">
         <PhaseChip phase={phase} />
         {phase === 'before' ? (
           <>
+            <p className="text-xl md:text-2xl font-semibold leading-snug tracking-[-0.01em] max-w-xl">{CLASS_TITLE}</p>
             <ClassSignup id="clase-hero" status={classStatus} />
-            <a href="#precio" className={`${MONO} text-xs md:text-[13px] text-violet-700 hover:text-indigo-950`}>
+            <a href="#precio" className={`mt-2 ${MONO} text-[11px] md:text-xs text-indigo-950/60 hover:text-violet-700`}>
               Ver precio y fechas ↓
             </a>
           </>
@@ -618,18 +710,9 @@ const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = (
     {/* 02 · Course path (ink block 1 of 2) */}
     <Section id="temario" dark n={2} label="El camino">
       <motion.div {...fadeUpView(0)}>
-        <H2 dark first="De la estrategia" second="a la campaña" className="mb-4" />
-        <p className="text-stone-300 text-lg mb-12 md:mb-16">Primero, los fundamentos y tu estudio con agents.</p>
+        <H2 dark first="De la estrategia" second="a la campaña" />
       </motion.div>
-      <ol className="grid grid-cols-2 md:grid-cols-4 border-t border-stone-200/50 pt-5">
-        {PATH.map((step, i) => (
-          <motion.li key={step.title} className={`pr-3 flex flex-col gap-2 ${cellRule(i, true)}`} {...fadeUpView(i * 0.06)}>
-            <span className={`${MONO} text-[11px] text-violet-400`}>{String(i + 1).padStart(2, '0')}</span>
-            <h3 className="text-xl md:text-2xl font-black leading-tight tracking-[-0.01em]">{step.title}</h3>
-            <p className="text-stone-300 text-sm md:text-base leading-snug">{step.line}</p>
-          </motion.li>
-        ))}
-      </ol>
+      <PathLine />
 
       <details className="group mt-14">
         <summary className={`${BTN_LINE_DARK} cursor-pointer list-none text-base md:text-base py-3 [&::-webkit-details-marker]:hidden`}>
@@ -686,24 +769,28 @@ const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = (
       <motion.div {...fadeUpView(0)}>
         <H2 first="Los videos, y lo que" second="te llevas a tu estudio" />
       </motion.div>
-      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
-        {INCLUDES.map((item, i) => (
-          <motion.li key={item.title} className="border-t border-indigo-950/25 pt-4 pb-8 flex gap-4" {...fadeUpView(Math.min(i * 0.04, 0.3))}>
-            <span className={`${MONO} text-[11px] text-violet-700 pt-1.5 w-6 shrink-0`}>{String(i + 1).padStart(2, '0')}</span>
-            <span className="flex flex-col gap-1">
-              <h3 className="font-bold text-lg leading-snug">{item.title}</h3>
-              <p className="text-indigo-950/75 leading-snug">{item.line}</p>
-            </span>
-          </motion.li>
-        ))}
-      </ol>
-      <ul className={`mt-4 flex flex-wrap gap-x-3 gap-y-2 border-y border-indigo-950 py-4 ${MONO} text-xs md:text-[13px]`}>
-        {HOW.map((label, i) => (
-          <li key={label} className="flex items-center gap-3">
-            {i > 0 && <span className="text-violet-700" aria-hidden>·</span>}
-            {label}
-          </li>
-        ))}
+      <ul className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 md:gap-x-10 gap-y-10 md:gap-y-12">
+        {INCLUDES.map((item, i) => {
+          const Icon = INCLUDE_ICONS[i] ?? RiCheckLine;
+          return (
+            <motion.li key={item.title} className="flex flex-col gap-3" {...fadeUpView(Math.min(i * 0.04, 0.3))}>
+              <Icon size={28} className="text-violet-600" aria-hidden />
+              <h3 className="font-bold text-base md:text-lg leading-snug">{item.title}</h3>
+              <p className="-mt-2 text-indigo-950/60 text-sm leading-snug">{item.line}</p>
+            </motion.li>
+          );
+        })}
+      </ul>
+      <ul className={`mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-indigo-950/20 pt-6 ${MONO} text-[11px] md:text-xs`}>
+        {HOW.map((label, i) => {
+          const Icon = HOW_ICONS[i] ?? RiCheckLine;
+          return (
+            <li key={label} className="flex items-center gap-2.5">
+              <Icon size={18} className="text-violet-700 shrink-0" aria-hidden />
+              {label}
+            </li>
+          );
+        })}
       </ul>
     </Section>
 
@@ -718,10 +805,10 @@ const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = (
           { title: 'No, si…', items: NOT_FOR_YOU, Icon: RiCloseLine, iconClass: 'text-stone-600' },
         ].map((col, c) => (
           <motion.div key={col.title} {...fadeUpView(c * 0.08)}>
-            <p className={`${MONO} text-xs md:text-[13px] pb-3 border-b-2 border-indigo-950`}>{col.title}</p>
+            <p className={`${MONO} text-xs md:text-[13px] pb-3 border-b border-indigo-950/40`}>{col.title}</p>
             <ul>
               {col.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 py-3.5 border-b border-indigo-950/15 text-lg leading-snug">
+                <li key={item} className="flex items-start gap-3 py-3.5 border-b border-indigo-950/10 text-base md:text-lg leading-snug">
                   <col.Icon size={20} className={`shrink-0 mt-1 ${col.iconClass}`} aria-hidden />
                   {item}
                 </li>
@@ -850,10 +937,10 @@ const PRICE_EN: PriceCopy = {
 };
 
 const FICHA_EN = [
-  { k: 'Length', v: `About ${HOURS} h recorded` },
-  { k: 'Content', v: `${MODULE_COUNT} modules, ${VIDEO_COUNT} videos` },
-  { k: 'Format', v: 'At your pace, on a Mac' },
-  { k: 'Tools', v: 'Claude and Claude Code' },
+  { k: 'Of video, at your pace', v: `${HOURS} h` },
+  { k: 'Videos', v: `${VIDEO_COUNT}` },
+  { k: 'Modules', v: `${MODULE_COUNT}` },
+  { k: 'With Claude Code', v: 'Mac' },
 ];
 
 const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
@@ -895,7 +982,7 @@ export const CoursePage: FC = () => {
 
   return (
     <div>
-      <Header />
+      <Header hideOnScroll />
       {lang === 'es' ? <SpanishPage phase={phase} classStatus={classStatus} /> : <EnglishPage phase={phase} />}
       <Footer />
     </div>
