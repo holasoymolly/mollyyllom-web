@@ -21,11 +21,11 @@ export const COURSE_SUBTITLE_EN = 'A course on design with AI, from logo to camp
 /**
  * Enlace al producto del curso en Payhip (tienda "Molly Yllom"). Se lee de
  * NEXT_PUBLIC_PAYHIP_COURSE_URL (Vercel o .env.local) y, si no está, de la
- * constante de abajo. Mientras los dos estén vacíos, el botón sale
- * deshabilitado con "Muy pronto".
- * TODO(Molly): crear el producto en Payhip y pegar su enlace aquí o en Vercel.
+ * constante de abajo. Si los dos estuvieran vacíos, el botón saldría
+ * deshabilitado con "Muy pronto". Producto del curso: jgu5Z (USD 97 en la
+ * preventa), puesto aquí el 15 dic 2026 porque Vercel no tenía la variable.
  */
-const PAYHIP_COURSE_URL_FALLBACK = '';
+const PAYHIP_COURSE_URL_FALLBACK = 'https://payhip.com/b/jgu5Z';
 export const PAYHIP_COURSE_URL: string = process.env.NEXT_PUBLIC_PAYHIP_COURSE_URL || PAYHIP_COURSE_URL_FALLBACK;
 
 /**
