@@ -15,7 +15,6 @@ import {
   CourseWordmark,
   COURSE_SUBTITLE,
   COURSE_SUBTITLE_EN,
-  COURSE_OPENS_AT,
   formatDay,
   phaseDeadline,
   PRICE_REGULAR_USD,
@@ -71,8 +70,7 @@ const COPY = {
           const until = formatDeadline(phaseDeadline(phase), 'es').split(' a las ')[0];
           return `Preventa · USD ${priceForPhase(phase)} hasta el ${until}`;
         }
-        if (phase === 'launch') return `USD ${priceForPhase(phase)} · abre el ${formatDay(COURSE_OPENS_AT, 'es')}`;
-        if (phase === 'open') return `Ya abrió · USD ${priceForPhase(phase)} hasta el ${formatDay(phaseDeadline(phase), 'es')}`;
+        if (phase === 'launch' || phase === 'open') return `Ya abrió · USD ${priceForPhase(phase)} hasta el ${formatDay(phaseDeadline(phase), 'es')}`;
         return `Preventa desde el 17 de diciembre · USD ${priceForPhase('before')}`;
       },
       button: 'Ver el curso →',
@@ -107,8 +105,7 @@ const COPY = {
           const until = formatDeadline(phaseDeadline(phase), 'en').split(' at ')[0];
           return `Presale · USD ${priceForPhase(phase)} until ${until}`;
         }
-        if (phase === 'launch') return `USD ${priceForPhase(phase)} · opens ${formatDay(COURSE_OPENS_AT, 'en')}`;
-        if (phase === 'open') return `Now open · USD ${priceForPhase(phase)} until ${formatDay(phaseDeadline(phase), 'en')}`;
+        if (phase === 'launch' || phase === 'open') return `Now open · USD ${priceForPhase(phase)} until ${formatDay(phaseDeadline(phase), 'en')}`;
         return `Presale from December 17 · USD ${priceForPhase('before')}`;
       },
       button: 'See the course →',
@@ -216,7 +213,7 @@ export const WorkshopsPage: FC = () => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Design course: presale from 17 Dec 2026, opens 12 Jan 2027 */}
+            {/* Design course: presale from 17 Dec 2026, instant access to modules 0 to 3, complete on 6 Jan 2027 */}
             <motion.article className="bg-white border border-indigo-950 overflow-hidden flex flex-col" {...fadeUp(0.25)}>
               <TransitionLink href="/talleres/que-la-ia-sude" className="block bg-indigo-950 px-6 pt-8 pb-0 md:px-8" aria-label={COURSE_NAME}>
                 <div className="grid grid-cols-3 gap-2 translate-y-6">

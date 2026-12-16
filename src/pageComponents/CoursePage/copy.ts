@@ -12,8 +12,9 @@
  * El temario sale de talleres/docs/estructura-del-curso.md (12 nov 2026; el 2
  * dic, módulo 2 = 65 min y módulo 5 = 72 min; el 3 dic, módulo 0 = 35 y módulo 8 = 32,
  * según los guiones completos). Los minutos son los de cada
- * guion. Todos los módulos se abren juntos el 12 ene 2027 (preventa de
- * diciembre, plan del 2 dic), así que el temario no lleva fechas.
+ * guion. Desde el 16 dic 2026 (Molly): quien compra entra al momento a Antes de
+ * empezar, módulo 0 y del 0.5 al 3; los módulos 4 a 8 se van abriendo y el 6 ene
+ * 2027 (Día de Reyes) está todo. El temario no lleva fechas por módulo.
  * Si cambia un guion, se regenera esa tabla y
  * se actualiza esta. Las cifras de la franja salen de los docs del curso:
  * 27 posts en noviembre (registro, en docs/pendientes-de-molly.md).
@@ -23,7 +24,8 @@
  */
 
 export type Module = { number: string; title: string; videos: number };
-export type Faq = { q: string; a: string };
+/** `aComplete`: the answer once the whole course is out (6 Jan 2027), if it changes. */
+export type Faq = { q: string; a: string; aComplete?: string };
 
 export const MODULES: Module[] = [
   { number: 'A', title: 'Instalar Claude y Claude Code en tu Mac', videos: 1 },
@@ -106,7 +108,8 @@ export const HOW = ['Grabado', 'A tu ritmo', 'Dudas por correo', 'Comunidad en T
 export const FAQ_ES: Faq[] = [
   {
     q: '¿Cuándo empiezo?',
-    a: 'El curso abre completo el martes 12 de enero, todo de una vez. Si compras en la preventa, mi idea es abrirte antes los módulos 0.5 a 2.5, el lunes 28 de diciembre. Eso depende de que termine de editarlos a tiempo: si no llego, te aviso por correo y entras el 12 con todo.',
+    a: 'En cuanto compras. Entras de una vez a Antes de empezar, el módulo 0 y del 0.5 al 3. Los módulos 4 a 8 se van abriendo estos días, a medida que los termino de editar, y te aviso por correo cuando sale cada uno. El 6 de enero, Día de Reyes, está el curso completo: tu regalo de Reyes.',
+    aComplete: 'En cuanto compras. El curso está completo y entras a todo de una vez.',
   },
   {
     q: '¿Y si no puedo ver el Live?',

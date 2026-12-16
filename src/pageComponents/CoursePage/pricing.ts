@@ -55,21 +55,25 @@ export const RD_PAY_EMAIL = 'hola@mollyyllom.com';
  *   Si prefiere que abra justo al terminar, se cambia aquí.
  * - PRESALE_ENDS_AT: miércoles 23 dic, 8:00 p. m. Cierra la preventa de
  *   fundador (USD 97). La fecha no se mueve.
- * - COURSE_OPENS_AT: martes 12 ene 2027 (00:00). Abre el curso completo.
- *   Entre el cierre de la preventa y REGULAR_PRICE_AT: USD 147 (fase
- *   "launch" antes de abrir, "open" con el curso ya abierto).
+ * - Desde que se puede comprar (17 dic), quien compra entra AL MOMENTO a lo que
+ *   ya está listo: Antes de empezar, módulo 0 y del 0.5 al 3. Los módulos 4 a 8
+ *   se van abriendo a medida que Molly termina de editarlos, con aviso por
+ *   correo (decidido por Molly el 16 dic 2026; antes el curso abría completo
+ *   el 12 ene y había un bono de fundador el 28 dic con los módulos 0.5 a 2.5:
+ *   las dos cosas se quitaron).
+ * - COURSE_COMPLETE_AT: miércoles 6 ene 2027 (00:00), Día de Reyes. El curso
+ *   está completo ("tu regalo de Reyes"). Desde ahí la página ya no habla de
+ *   módulos que faltan. Entre el cierre de la preventa y REGULAR_PRICE_AT:
+ *   USD 147 (fase "launch" mientras faltan módulos, "open" con el curso ya
+ *   completo).
  * - REGULAR_PRICE_AT: lunes 25 ene 2027, 8:00 p. m. (decidido por Molly el
  *   3 dic). Desde ahí, USD 297, siempre abierto.
- * - FOUNDER_BONUS_AT: lunes 28 dic. Bono de fundador: acceso anticipado a los
- *   módulos 0.5 a 2.5, SOLO si la edición llega. La página lo dice con ese
- *   "si"; si no llega, no se promete nada más.
  */
 export const LIVE_AT = new Date('2026-12-17T20:00:00-04:00');
 export const PRESALE_OPENS_AT = new Date('2026-12-17T20:30:00-04:00');
 export const PRESALE_ENDS_AT = new Date('2026-12-23T20:00:00-04:00');
-export const COURSE_OPENS_AT = new Date('2027-01-12T00:00:00-04:00');
+export const COURSE_COMPLETE_AT = new Date('2027-01-06T00:00:00-04:00');
 export const REGULAR_PRICE_AT = new Date('2027-01-25T20:00:00-04:00');
-export const FOUNDER_BONUS_AT = new Date('2026-12-28T00:00:00-04:00');
 
 export const PRICE_PRESALE_USD = 97;
 export const PRICE_LAUNCH_USD = 147;
@@ -95,8 +99,9 @@ export const TIMEZONE = 'America/Puerto_Rico';
 /**
  * - before: aún no abre la preventa; la página invita al Live del 17 dic.
  * - presale: preventa de fundador a USD 97, hasta el 23 dic a las 8:00 p. m.
- * - launch: USD 147, ya cerró la preventa y el curso aún no abre (12 ene).
- * - open: USD 147, el curso ya abrió; dura hasta el lun 25 ene, 8:00 p. m.
+ * - launch: USD 147, ya cerró la preventa; se entra al momento y los módulos
+ *   4 a 8 se siguen abriendo hasta el 6 ene.
+ * - open: USD 147, el curso ya está completo; dura hasta el lun 25 ene, 8:00 p. m.
  * - regular: USD 297, siempre abierto.
  */
 export type SalePhase = 'before' | 'presale' | 'launch' | 'open' | 'regular';
@@ -104,7 +109,7 @@ export type SalePhase = 'before' | 'presale' | 'launch' | 'open' | 'regular';
 export const salePhaseAt = (now: Date): SalePhase => {
   if (now < PRESALE_OPENS_AT) return 'before';
   if (now < PRESALE_ENDS_AT) return 'presale';
-  if (now < COURSE_OPENS_AT) return 'launch';
+  if (now < COURSE_COMPLETE_AT) return 'launch';
   if (now < REGULAR_PRICE_AT) return 'open';
   return 'regular';
 };
@@ -134,7 +139,7 @@ export const formatDeadline = (date: Date, lang: 'es' | 'en') =>
     minute: '2-digit',
   }).format(date);
 
-/** "12 de enero" / "January 12", sin hora, en hora de AST. */
+/** "6 de enero" / "January 6", sin hora, en hora de AST. */
 export const formatDay = (date: Date, lang: 'es' | 'en') =>
   new Intl.DateTimeFormat(lang === 'es' ? 'es-DO' : 'en-US', {
     timeZone: TIMEZONE,

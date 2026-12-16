@@ -35,8 +35,7 @@ import {
   COURSE_NAME,
   COURSE_SUBTITLE,
   COURSE_SUBTITLE_EN,
-  COURSE_OPENS_AT,
-  FOUNDER_BONUS_AT,
+  COURSE_COMPLETE_AT,
   MENTORSHIP_PRICE_USD,
   MENTORSHIP_STUDENT_PRICE_USD,
   PAYHIP_COURSE_URL,
@@ -284,7 +283,7 @@ type PriceCopy = {
   beforeTitle: string;
   beforeNote: string;
   liveButton: string;
-  /** Note under the buttons: opening date, plus the founder bonus while it applies. */
+  /** Note under the buttons: instant access, and when the rest of the modules arrive. */
   note: (phase: SalePhase, lang: Language) => string | null;
   buy: (price: number) => string;
   soon: string;
@@ -445,7 +444,7 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language;
 
 const PRICE_ES: PriceCopy = {
   label: 'Preventa de fundador',
-  launchLabel: 'Antes de abrir',
+  launchLabel: 'Precio de apertura',
   openLabel: 'Precio de apertura',
   regularLabel: 'Precio',
   now: 'Ahora',
@@ -467,11 +466,9 @@ const PRICE_ES: PriceCopy = {
   beforeNote: 'Clase gratis por Instagram Live, a las 8:00 p. m. (hora de RD): “¿Por qué todo lo hecho con IA se ve igual? (y cómo evitarlo)”. Al final abro la preventa.',
   liveButton: 'O activa el recordatorio en Instagram →',
   note: (phase, lang) => {
-    const opens = formatDay(COURSE_OPENS_AT, lang);
-    if (phase === 'before' || phase === 'presale')
-      return `Abre completo el martes ${opens}. Si compras en la preventa, intento abrirte los módulos 0.5 a 2.5 el lunes ${formatDay(FOUNDER_BONUS_AT, lang)}. Si no llego, te aviso.`;
-    if (phase === 'launch') return `El curso abre completo el martes ${opens}. Si compras ahora, ese día entras con todo.`;
-    if (phase === 'open') return 'El curso ya está abierto: entras a todo en cuanto compras.';
+    if (phase === 'before' || phase === 'presale' || phase === 'launch')
+      return `Entras al momento a los módulos 0 al 3. Del 4 al 8 se van abriendo estos días, y el ${formatDay(COURSE_COMPLETE_AT, lang)}, Día de Reyes, está todo.`;
+    if (phase === 'open') return 'El curso está completo: entras a todo en cuanto compras.';
     return null;
   },
   buy: (price) => `Comprar en Payhip · ${formatUsd(price)} →`,
@@ -520,18 +517,16 @@ const HeroFigure: FC<{ caption: string }> = ({ caption }) => {
   );
 };
 
-/** One line under the hero that follows the sale: the Live, the open presale, the opening date. */
+/** One line under the hero that follows the sale: the Live, the open presale, the price after it. */
 const PhaseChip: FC<{ phase: SalePhase | null }> = ({ phase }) => {
   const text =
     phase === 'before'
       ? 'Clase gratis · jue 17 dic · 8:00 p. m.'
       : phase === 'presale'
         ? `Preventa abierta · ${formatUsd(priceForPhase('presale'))} hasta el miércoles 23, 8:00 p. m.`
-        : phase === 'launch'
-          ? `El curso abre el martes ${formatDay(COURSE_OPENS_AT, 'es')}`
-          : phase === 'open'
-            ? `Ya abrió · ${formatUsd(priceForPhase('open'))} hasta el lunes 25 de enero, 8:00 p. m.`
-            : null;
+        : phase === 'launch' || phase === 'open'
+          ? `Ya abrió · ${formatUsd(priceForPhase('open'))} hasta el lunes 25 de enero, 8:00 p. m.`
+          : null;
   if (!text) return null;
   return (
     <p className={`inline-flex items-center gap-2.5 ${MONO} text-[11px] md:text-xs text-violet-700`}>
@@ -721,7 +716,9 @@ const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = (
           <RiArrowDownSLine size={20} className="transition-transform duration-300 group-open:rotate-180" aria-hidden />
         </summary>
         <p className={`${MONO} text-[11px] text-stone-400 mt-8 mb-2`}>
-          Todo se abre junto el 12 de enero · {VIDEO_COUNT} lecciones
+          {phase === 'open' || phase === 'regular'
+            ? `Entras al momento · ${VIDEO_COUNT} lecciones`
+            : `Entras al momento · completo el ${formatDay(COURSE_COMPLETE_AT, 'es')} · ${VIDEO_COUNT} lecciones`}
         </p>
         <ol className="grid grid-cols-1 md:grid-cols-2 md:gap-x-12">
           {MODULES.map((m) => (
@@ -888,7 +885,7 @@ const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = (
                   +
                 </span>
               </summary>
-              <p className="text-indigo-950/80 text-base leading-relaxed pb-6 max-w-2xl">{item.a}</p>
+              <p className="text-indigo-950/80 text-base leading-relaxed pb-6 max-w-2xl">{(phase === 'open' || phase === 'regular') && item.aComplete ? item.aComplete : item.a}</p>
             </details>
           ))}
         </div>
@@ -903,7 +900,7 @@ const SpanishPage: FC<{ phase: SalePhase | null; classStatus: ClassStatus }> = (
 
 const PRICE_EN: PriceCopy = {
   label: 'Founders presale',
-  launchLabel: 'Before it opens',
+  launchLabel: 'Opening price',
   openLabel: 'Opening price',
   regularLabel: 'Price',
   now: 'Now',
@@ -924,11 +921,9 @@ const PRICE_EN: PriceCopy = {
   beforeNote: 'Free class on Instagram Live, 8:00 PM Santo Domingo time (in Spanish): “Why does everything made with AI look the same? (and how to avoid it).” The presale opens at the end.',
   liveButton: 'Set a reminder on Instagram →',
   note: (phase, lang) => {
-    const opens = formatDay(COURSE_OPENS_AT, lang);
-    if (phase === 'before' || phase === 'presale')
-      return `The full course opens on Tuesday, ${opens}. Founders bonus: if you buy in the presale, I plan to open modules 0.5 to 2.5 early, on Monday, ${formatDay(FOUNDER_BONUS_AT, lang)}, if the editing is done in time. If it isn't, I'll let you know.`;
-    if (phase === 'launch') return `The full course opens on Tuesday, ${opens}. Buy now and you get everything that day.`;
-    if (phase === 'open') return 'The course is open: you get everything as soon as you buy.';
+    if (phase === 'before' || phase === 'presale' || phase === 'launch')
+      return `You get instant access to modules 0 to 3. Modules 4 to 8 open over the next few days, and the full course is ready on ${formatDay(COURSE_COMPLETE_AT, lang)}.`;
+    if (phase === 'open') return 'The full course is out: you get everything as soon as you buy.';
     return null;
   },
   buy: (price) => `Buy on Payhip · ${formatUsd(price)} →`,
