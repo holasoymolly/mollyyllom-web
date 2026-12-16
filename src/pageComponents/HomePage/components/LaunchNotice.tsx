@@ -18,7 +18,7 @@ export const LaunchNotice = () => {
 
   return (
     <TransitionLink
-      href="/talleres/diseno-con-ia"
+      href="/talleres/que-la-ia-sude"
       className="group flex items-center gap-x-3 bg-violet-600 text-white px-6 sm:px-10 md:px-16 lg:px-24 py-2.5 text-sm transition-colors duration-300 hover:bg-violet-700"
     >
       <span className="inline-flex items-center gap-1.5 shrink-0 font-mono text-[11px] font-medium tracking-[0.06em] uppercase text-violet-100">

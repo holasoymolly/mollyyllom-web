@@ -83,6 +83,8 @@ import {
  * drops. Violet buttons are violet-600 with white text (5.7:1).
  */
 
+// Analytics id, not the URL: it stays 'diseno-con-ia' after the route moved to
+// /talleres/que-la-ia-sude (16 Dec 2026) so the purchase-click series stays one.
 const COURSE_SLUG = 'diseno-con-ia';
 const INSTAGRAM_URL = 'https://www.instagram.com/holasoymolly';
 
@@ -945,7 +947,7 @@ const FICHA_EN = [
 const EnglishPage: FC<{ phase: SalePhase | null }> = ({ phase }) => {
   const router = useRouter();
   // Pinned to Spanish on purpose: TransitionLink would keep the reader under /en.
-  const goToSpanish = () => startTransition(() => router.push('/talleres/diseno-con-ia'));
+  const goToSpanish = () => startTransition(() => router.push('/talleres/que-la-ia-sude'));
 
   return (
     <>

@@ -6,7 +6,7 @@
  * page renders the form disabled ("Muy pronto") instead of posting nowhere.
  *
  * From the 12 Jan 2027 reveal, /talleres is the workshops page: the design
- * workshop (sold on /talleres/diseno-con-ia) and the general workshop, whose
+ * workshop (sold on /talleres/que-la-ia-sude) and the general workshop, whose
  * waitlist form is the only one on that page. Both waitlist forms redirect to
  * /talleres?lista=ok after signup and to /talleres?lista=confirmada after the
  * subscriber confirms by email (set in each form's Settings in Kit); those
@@ -30,9 +30,9 @@ export const KIT_GENERAL_WAITLIST_FORM_ID: string = '10185067';
 
 /**
  * "Clase gratis 17 dic (web)": signup for the free Instagram Live class of
- * Thu 17 Dec 2026, 8 PM AST, on /talleres/diseno-con-ia while the sale phase is
+ * Thu 17 Dec 2026, 8 PM AST, on /talleres/que-la-ia-sude while the sale phase is
  * `before`. Name (fields[first_name], required) + email, double opt-in.
- * Redirects to /talleres/diseno-con-ia?clase=ok after signup and ?clase=confirmada
+ * Redirects to /talleres/que-la-ia-sude?clase=ok after signup and ?clase=confirmada
  * after the subscriber confirms; those drive the course page's notice.
  * Created on 8 Dec 2026.
  */

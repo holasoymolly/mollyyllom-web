@@ -14,6 +14,18 @@ const nextConfig: NextConfig = {
     deviceSizes: [320, 640, 828, 1200, 1920, 2880],
     qualities: [75, 90],
   },
+  // The course page moved from /talleres/diseno-con-ia to /talleres/que-la-ia-sude
+  // on 16 Dec 2026. Links already published (reels, stories, LinkedIn, Kit
+  // emails) still point at the old one, so it redirects for good (308, query
+  // kept: utm_*, ?clase=ok, ?fase=). Never remove these.
+  async redirects() {
+    return [
+      { source: "/talleres/diseno-con-ia", destination: "/talleres/que-la-ia-sude", permanent: true },
+      { source: "/talleres/diseno-con-ia/:path*", destination: "/talleres/que-la-ia-sude", permanent: true },
+      { source: "/en/talleres/diseno-con-ia", destination: "/en/talleres/que-la-ia-sude", permanent: true },
+      { source: "/en/talleres/diseno-con-ia/:path*", destination: "/en/talleres/que-la-ia-sude", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

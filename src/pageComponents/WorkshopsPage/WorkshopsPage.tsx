@@ -183,7 +183,7 @@ export const WorkshopsPage: FC = () => {
     <div>
       <Header />
 
-      {/* Hero in the course's system (stone, ink, a mono bar), like /talleres/diseno-con-ia. No drops here: they are the course's own mark. */}
+      {/* Hero in the course's system (stone, ink, a mono bar), like /talleres/que-la-ia-sude. No drops here: they are the course's own mark. */}
       <section className={`bg-stone-200 text-indigo-950 ${PAD} pt-10 pb-4 md:pt-14 md:pb-6`}>
         <div className="max-w-6xl mx-auto">
           <motion.div
@@ -218,7 +218,7 @@ export const WorkshopsPage: FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Design course: presale from 17 Dec 2026, opens 12 Jan 2027 */}
             <motion.article className="bg-white border border-indigo-950 overflow-hidden flex flex-col" {...fadeUp(0.25)}>
-              <TransitionLink href="/talleres/diseno-con-ia" className="block bg-indigo-950 px-6 pt-8 pb-0 md:px-8" aria-label={COURSE_NAME}>
+              <TransitionLink href="/talleres/que-la-ia-sude" className="block bg-indigo-950 px-6 pt-8 pb-0 md:px-8" aria-label={COURSE_NAME}>
                 <div className="grid grid-cols-3 gap-2 translate-y-6">
                   {DESIGN_COVERS.map((cover, i) => (
                     <div
@@ -240,7 +240,7 @@ export const WorkshopsPage: FC = () => {
                 <p className="font-mono text-sm text-indigo-950 min-h-[1.25rem]">{phase ? c.design.price(phase) : ''}</p>
                 <div className="mt-auto pt-2">
                   <TransitionLink
-                    href="/talleres/diseno-con-ia"
+                    href="/talleres/que-la-ia-sude"
                     className="inline-block bg-indigo-950 text-stone-100 font-bold px-8 py-4 transition-colors duration-300 hover:bg-violet-700"
                   >
                     {c.design.button}

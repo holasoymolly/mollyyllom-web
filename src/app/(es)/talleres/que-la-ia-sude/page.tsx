@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description:
     "Que la IA sude: curso grabado para entregar una marca completa, de la estrategia a la campaña, con un flujo de IA que puedes cobrar. Para Claude y Claude Code, en Mac.",
   alternates: {
-    canonical: "/talleres/diseno-con-ia",
-    languages: languageAlternates("/talleres/diseno-con-ia"),
+    canonical: "/talleres/que-la-ia-sude",
+    languages: languageAlternates("/talleres/que-la-ia-sude"),
   },
   // Se indexa desde la revelación del 15 dic 2026 (plan de preventa de
   // diciembre): la página se publica ese día y está en sitemap.ts.
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Que la IA sude · Curso de diseño con IA, de logo a campaña | MOLLY YLLOM",
     description:
       "Todo lo que viste en mi feed desde noviembre lo hice dirigiendo a la IA. Aquí te enseño cómo, pieza por pieza.",
-    url: "/talleres/diseno-con-ia",
+    url: "/talleres/que-la-ia-sude",
     locale: "es_ES",
     alternateLocale: "en_US",
   },

@@ -12,7 +12,10 @@
  * pasó a llamarse curso, no taller: subtítulo “Curso de diseño con IA, de logo
  * a campaña” (la sección de la web sigue siendo /talleres). Reemplaza a “Diseño con IA”
  * y a “Nadie se dio cuenta”. Si cambia, se cambia aquí y en la metadata de las
- * dos rutas (src/app/talleres/diseno-con-ia y su /en). La URL no cambia.
+ * dos rutas (src/app/(es)/talleres/que-la-ia-sude y su /en). La URL pasó de
+ * /talleres/diseno-con-ia a /talleres/que-la-ia-sude el 16 dic 2026 (pedido de
+ * Molly); la vieja redirige con 308 desde next.config.ts, así que lo ya publicado
+ * sigue funcionando. No vuelvas a cambiarla sin otra redirección.
  */
 export const COURSE_NAME = 'Que la IA sude';
 export const COURSE_SUBTITLE = 'Curso de diseño con IA, de logo a campaña';
