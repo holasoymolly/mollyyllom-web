@@ -418,7 +418,7 @@ const PriceBlock: FC<{ copy: PriceCopy; phase: SalePhase | null; lang: Language;
           {selling && copy.rd && <p className="text-stone-300 text-sm leading-relaxed max-w-xl">{copy.rd.note}</p>}
         </div>
 
-        {note && <p className="mt-10 border-l border-violet-400/60 pl-4 text-stone-300 text-sm leading-relaxed max-w-md">{note}</p>}
+        {note && <p className="mt-10 border-l border-violet-400/60 pl-4 text-stone-300 text-sm leading-relaxed max-w-md text-balance">{note}</p>}
       </div>
 
       <div className="min-w-0 lg:pt-1">
