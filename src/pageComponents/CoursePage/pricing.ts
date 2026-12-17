@@ -56,7 +56,7 @@ export const RD_PAY_EMAIL = 'hola@mollyyllom.com';
  * - PRESALE_ENDS_AT: miércoles 23 dic, 8:00 p. m. Cierra la preventa de
  *   fundador (USD 97). La fecha no se mueve.
  * - Desde que se puede comprar (17 dic), quien compra entra AL MOMENTO a lo que
- *   ya está listo: Antes de empezar, módulo 0 y del 0.5 al 3. Los módulos 4 a 8
+ *   ya está listo: Antes de empezar, módulo 0 y del 0.5 al 4 (el 4 desde el 17 dic). Los módulos 5 a 8
  *   se van abriendo a medida que Molly termina de editarlos, con aviso por
  *   correo (decidido por Molly el 16 dic 2026; antes el curso abría completo
  *   el 12 ene y había un bono de fundador el 28 dic con los módulos 0.5 a 2.5:
@@ -100,7 +100,7 @@ export const TIMEZONE = 'America/Puerto_Rico';
  * - before: aún no abre la preventa; la página invita al Live del 17 dic.
  * - presale: preventa de fundador a USD 97, hasta el 23 dic a las 8:00 p. m.
  * - launch: USD 147, ya cerró la preventa; se entra al momento y los módulos
- *   4 a 8 se siguen abriendo hasta el 6 ene.
+ *   5 a 8 se siguen abriendo hasta el 6 ene.
  * - open: USD 147, el curso ya está completo; dura hasta el lun 25 ene, 8:00 p. m.
  * - regular: USD 297, siempre abierto.
  */

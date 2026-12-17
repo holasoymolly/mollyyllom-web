@@ -213,7 +213,7 @@ export const WorkshopsPage: FC = () => {
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Design course: presale from 17 Dec 2026, instant access to modules 0 to 3, complete on 6 Jan 2027 */}
+            {/* Design course: presale from 17 Dec 2026, instant access to modules 0 to 4, complete on 6 Jan 2027 */}
             <motion.article className="bg-white border border-indigo-950 overflow-hidden flex flex-col" {...fadeUp(0.25)}>
               <TransitionLink href="/talleres/que-la-ia-sude" className="block bg-indigo-950 px-6 pt-8 pb-0 md:px-8" aria-label={COURSE_NAME}>
                 <div className="grid grid-cols-3 gap-2 translate-y-6">

@@ -467,7 +467,7 @@ const PRICE_ES: PriceCopy = {
   liveButton: 'O activa el recordatorio en Instagram →',
   note: (phase, lang) => {
     if (phase === 'before' || phase === 'presale' || phase === 'launch')
-      return `Entras al momento a los módulos 0 al 3. Del 4 al 8 se van abriendo estos días, y el ${formatDay(COURSE_COMPLETE_AT, lang)}, Día de Reyes, está todo.`;
+      return `Entras al momento a los módulos 0 al 4. Del 5 al 8 se van abriendo estos días, y el ${formatDay(COURSE_COMPLETE_AT, lang)}, Día de Reyes, está todo.`;
     if (phase === 'open') return 'El curso está completo: entras a todo en cuanto compras.';
     return null;
   },
@@ -922,7 +922,7 @@ const PRICE_EN: PriceCopy = {
   liveButton: 'Set a reminder on Instagram →',
   note: (phase, lang) => {
     if (phase === 'before' || phase === 'presale' || phase === 'launch')
-      return `You get instant access to modules 0 to 3. Modules 4 to 8 open over the next few days, and the full course is ready on ${formatDay(COURSE_COMPLETE_AT, lang)}.`;
+      return `You get instant access to modules 0 to 4. Modules 5 to 8 open over the next few days, and the full course is ready on ${formatDay(COURSE_COMPLETE_AT, lang)}.`;
     if (phase === 'open') return 'The full course is out: you get everything as soon as you buy.';
     return null;
   },

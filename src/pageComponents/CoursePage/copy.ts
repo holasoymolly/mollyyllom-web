@@ -13,7 +13,7 @@
  * dic, módulo 2 = 65 min y módulo 5 = 72 min; el 3 dic, módulo 0 = 35 y módulo 8 = 32,
  * según los guiones completos). Los minutos son los de cada
  * guion. Desde el 16 dic 2026 (Molly): quien compra entra al momento a Antes de
- * empezar, módulo 0 y del 0.5 al 3; los módulos 4 a 8 se van abriendo y el 6 ene
+ * empezar, módulo 0 y del 0.5 al 4; los módulos 5 a 8 se van abriendo y el 6 ene
  * 2027 (Día de Reyes) está todo. El temario no lleva fechas por módulo.
  * Si cambia un guion, se regenera esa tabla y
  * se actualiza esta. Las cifras de la franja salen de los docs del curso:
@@ -108,7 +108,7 @@ export const HOW = ['Grabado', 'A tu ritmo', 'Dudas por correo', 'Comunidad en T
 export const FAQ_ES: Faq[] = [
   {
     q: '¿Cuándo empiezo?',
-    a: 'En cuanto compras. Entras de una vez a Antes de empezar, el módulo 0 y del 0.5 al 3. Los módulos 4 a 8 se van abriendo estos días, a medida que los termino de editar, y te aviso por correo cuando sale cada uno. El 6 de enero, Día de Reyes, está el curso completo: tu regalo de Reyes.',
+    a: 'En cuanto compras. Entras de una vez a Antes de empezar, el módulo 0 y del 0.5 al 4. Los módulos 5 a 8 se van abriendo estos días, a medida que los termino de editar, y te aviso por correo cuando sale cada uno. El 6 de enero, Día de Reyes, está el curso completo: tu regalo de Reyes.',
     aComplete: 'En cuanto compras. El curso está completo y entras a todo de una vez.',
   },
   {
