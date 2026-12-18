@@ -3,10 +3,10 @@
  * student-group bot: buyers are kept as SHA-256 hashes of their email, never
  * the address itself, and pending join requests expire on their own.
  *
- * Env (from the Upstash integration in Vercel): KV_REST_API_URL and
+ * Env (from the Upstash integration): KV_REST_API_URL and
  * KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.
  */
-import { createHash } from "node:crypto";
+import { sha256Hex } from "./hash";
 
 const url = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
 const token = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
@@ -30,11 +30,11 @@ export function normalizeEmail(email: string) {
 }
 
 export function emailHash(email: string) {
-  return createHash("sha256").update(normalizeEmail(email)).digest("hex");
+  return sha256Hex(normalizeEmail(email));
 }
 
 export async function isBuyer(email: string) {
-  return (await redis<number>("SISMEMBER", BUYERS_KEY, emailHash(email))) === 1;
+  return (await redis<number>("SISMEMBER", BUYERS_KEY, await emailHash(email))) === 1;
 }
 
 export type JoinRequest = {

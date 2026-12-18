@@ -13,13 +13,9 @@
  * The bot only needs the admin right "Invite users via link". Setup (webhook,
  * descriptions): POST /api/telegram/setup.
  */
-import { timingSafeEqual } from "node:crypto";
-import { NextResponse } from "next/server";
+import { safeEqual } from "@/lib/alumnosBot/hash";
 import { deleteRequest, getRequest, isBuyer, saveRequest, type JoinRequest } from "@/lib/alumnosBot/store";
 import { escapeHtml, tg, webhookSecret } from "@/lib/alumnosBot/telegram";
-
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 type User = { id: number; first_name: string; last_name?: string; username?: string };
 type Update = {
@@ -31,12 +27,9 @@ type Update = {
 const EMAIL = /[^\s@<>"“”]+@[^\s@<>"“”]+\.[a-z]{2,}/i;
 const env = (k: string) => process.env[k] ?? "";
 
-function validSecret(header: string | null) {
-  const secret = webhookSecret();
-  if (!secret || !header) return false;
-  const a = Buffer.from(secret);
-  const b = Buffer.from(header);
-  return a.length === b.length && timingSafeEqual(a, b);
+async function validSecret(header: string | null) {
+  const secret = await webhookSecret();
+  return !!secret && !!header && safeEqual(secret, header);
 }
 
 function adminText(r: JoinRequest, outcome?: string) {
@@ -180,8 +173,8 @@ async function onCallback(q: NonNullable<Update["callback_query"]>) {
 }
 
 export async function POST(req: Request) {
-  if (!validSecret(req.headers.get("x-telegram-bot-api-secret-token"))) {
-    return NextResponse.json({ ok: false }, { status: 401 });
+  if (!(await validSecret(req.headers.get("x-telegram-bot-api-secret-token")))) {
+    return Response.json({ ok: false }, { status: 401 });
   }
   const update = (await req.json()) as Update;
   try {
@@ -192,5 +185,5 @@ export async function POST(req: Request) {
     // Answer 200 anyway: Telegram would retry the same update forever.
     console.error("telegram webhook", e);
   }
-  return NextResponse.json({ ok: true });
+  return Response.json({ ok: true });
 }

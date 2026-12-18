@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256Hex } from "./hash";
 
 /**
  * Telegram Bot API helpers for the student-group bot. Env: TELEGRAM_BOT_TOKEN
@@ -17,9 +17,9 @@ export async function tg<T = unknown>(method: string, body: Record<string, unkno
 }
 
 /** Webhook secret derived from the bot token, so there is one secret less to keep. */
-export function webhookSecret() {
+export async function webhookSecret() {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  return token ? createHash("sha256").update(`alumnos-webhook:${token}`).digest("hex") : "";
+  return token ? sha256Hex(`alumnos-webhook:${token}`) : "";
 }
 
 export function escapeHtml(s: string) {
