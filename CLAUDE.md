@@ -80,6 +80,8 @@ Non-trivial changes ship as a sequence of small commits (one per logical phase),
 
 The Mollyverse nav item is an **external** link (`https://www.mollyverse.art/welcome`) rendered as a small icon in Header / AppDrawer / Footer (`public/img/logo/mollyverse-icon.png`), not as text. The site previously had an internal `/nfts` page; it was removed.
 
+**API routes (student-group bot, 18 Dec 2026).** `/api/telegram` (Telegram webhook), `/api/telegram/setup` (POST: sets the webhook and the bot's texts, reports status, safe to repeat) and `/api/payhip` (Payhip `paid`/`refunded` webhook). Shared code in `src/lib/alumnosBot/`. Env (Production): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_GROUP_ID`, `TELEGRAM_ADMIN_ID`, `PAYHIP_API_KEY`, and `KV_REST_API_*` from Upstash. Webhook URLs use `www.` (the apex redirects and webhooks do not follow redirects). Keep this code on web standards only (`Request`, `Response`, `fetch`, Web Crypto; no `node:*`, `next/server` or `@vercel/*`): Molly plans to move from Vercel to Cloudflare.
+
 ### Bilingual routing (`/` = ES, `/en` = EN)
 
 **The URL is the only source of truth for language.** `LanguageProvider` derives `lang` from `usePathname()`; there is no state and no `localStorage`. Metadata is resolved on the server, so a page can only advertise one language, and it must be the one the visitor actually sees. This also means a shared link keeps its language, which a stored preference could never do.
