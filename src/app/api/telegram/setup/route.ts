@@ -10,7 +10,8 @@ import { tg, webhookSecret } from "@/lib/alumnosBot/telegram";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SITE = "https://mollyyllom.com";
+// The apex redirects (308) to www, and webhooks do not follow redirects.
+const SITE = "https://www.mollyyllom.com";
 
 export async function POST() {
   if (!process.env.TELEGRAM_BOT_TOKEN) return NextResponse.json({ ok: false, error: "sin TELEGRAM_BOT_TOKEN" });
