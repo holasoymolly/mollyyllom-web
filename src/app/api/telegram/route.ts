@@ -8,14 +8,15 @@
  *    Molly's message is updated: ✅ in the sales or ⚠️ not found.
  * 3. Molly taps Aprobar or Rechazar; only her Telegram account can.
  *
- * Env: TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET (setWebhook secret_token),
+ * Env: TELEGRAM_BOT_TOKEN (the webhook secret is derived from it),
  * TELEGRAM_GROUP_ID, TELEGRAM_ADMIN_ID (Molly's user id), plus the store's.
- * The bot only needs the admin right "Invite users via link".
+ * The bot only needs the admin right "Invite users via link". Setup (webhook,
+ * descriptions): POST /api/telegram/setup.
  */
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { deleteRequest, getRequest, isBuyer, saveRequest, type JoinRequest } from "@/lib/alumnosBot/store";
-import { escapeHtml, tg } from "@/lib/alumnosBot/telegram";
+import { escapeHtml, tg, webhookSecret } from "@/lib/alumnosBot/telegram";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,7 +32,7 @@ const EMAIL = /[^\s@<>"“”]+@[^\s@<>"“”]+\.[a-z]{2,}/i;
 const env = (k: string) => process.env[k] ?? "";
 
 function validSecret(header: string | null) {
-  const secret = env("TELEGRAM_WEBHOOK_SECRET");
+  const secret = webhookSecret();
   if (!secret || !header) return false;
   const a = Buffer.from(secret);
   const b = Buffer.from(header);
