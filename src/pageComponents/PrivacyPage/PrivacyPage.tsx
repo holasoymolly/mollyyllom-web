@@ -20,7 +20,7 @@ const COPY: Record<'es' | 'en', Copy> = {
   es: {
     label: 'Privacidad',
     title: 'Qué hago con tus datos',
-    updated: 'Última actualización: 15 de diciembre de 2026',
+    updated: 'Última actualización: 18 de diciembre de 2026',
     intro:
       'Esta web es mía, Molly Yllom, y la manejo yo desde Santo Domingo, República Dominicana. Aquí te cuento qué datos recojo, para qué y con quién se comparten. Si tienes una pregunta, escríbeme a hola@mollyyllom.com.',
     sections: [
@@ -37,7 +37,8 @@ const COPY: Record<'es' | 'en', Copy> = {
           'Las citas se agendan con Google Calendar. Ahí quedan tu nombre, tu correo y lo que me cuentes en el formulario, para poder preparar la sesión.',
           'Las mentorías y los cursos se pagan en Payhip, que cobra a través de PayPal. Yo no veo ni guardo los datos de tu tarjeta.',
           'Si pagas un curso desde República Dominicana por transferencia, me escribes a hola@mollyyllom.com y me mandas el comprobante por correo. Lo uso solo para confirmar el pago y darte acceso.',
-          'La comunidad de alumnos está en Telegram. Si entras, yo y los demás alumnos vemos tu nombre, tu usuario y tu foto de perfil. Tu número de teléfono queda oculto si lo configuras así en la privacidad de Telegram. No guardo nada de eso fuera del grupo.',
+          'La comunidad de alumnos está en Telegram. Si entras, yo y los demás alumnos vemos tu nombre, tu usuario y tu foto de perfil. Tu número de teléfono queda oculto si lo configuras así en la privacidad de Telegram.',
+          'Para entrar al grupo, el bot del curso te pide el correo con el que compraste y me lo muestra, para que yo confirme la compra. Para eso guardo en Upstash, la base de datos de la web, una huella (un hash) del correo de cada compra, nunca el correo en sí: con la huella no se puede sacar el correo. Tu solicitud y el correo que escribas se borran solos a los siete días.',
         ],
       },
       {
@@ -67,7 +68,7 @@ const COPY: Record<'es' | 'en', Copy> = {
   en: {
     label: 'Privacy',
     title: 'What I do with your data',
-    updated: 'Last updated: December 15, 2026',
+    updated: 'Last updated: December 18, 2026',
     intro:
       "This is my website, Molly Yllom, and I run it myself from Santo Domingo, Dominican Republic. Here's what data I collect, why, and who it's shared with. If you have a question, email me at hola@mollyyllom.com.",
     sections: [
@@ -84,7 +85,8 @@ const COPY: Record<'es' | 'en', Copy> = {
           'Bookings go through Google Calendar. Your name, your email and whatever you tell me in the form are kept there so I can prepare for the session.',
           "Mentorships and courses are paid on Payhip, which charges through PayPal. I never see or store your card details.",
           "If you pay for a course from the Dominican Republic by bank transfer, you email me at hola@mollyyllom.com and send me the receipt by email. I only use it to confirm the payment and give you access.",
-          "The student community is on Telegram. If you join, I and the other students can see your name, your username and your profile photo. Your phone number stays hidden if you set it that way in Telegram's privacy settings. I don't keep any of that outside the group.",
+          "The student community is on Telegram. If you join, I and the other students can see your name, your username and your profile photo. Your phone number stays hidden if you set it that way in Telegram's privacy settings.",
+          "To join the group, the course bot asks for the email you bought with and shows it to me so I can confirm the purchase. For that I keep a one-way fingerprint (a hash) of each purchase's email in Upstash, the website's database, never the address itself. Your request and the email you type are deleted on their own after seven days.",
         ],
       },
       {
