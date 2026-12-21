@@ -6,7 +6,7 @@ import { languageAlternates } from "@/i18n/metadata";
 export const metadata: Metadata = {
   title: "Brand and website for businesses | MOLLY YLLOM",
   description:
-    "Brand, logo, identity system and website made by the same person, so what you approve is what goes live. Also studio shots of your product, with no studio. Over seventeen years of experience.",
+    "Brand, website and studio shots of your product, made by the same person. Over seventeen years of experience.",
   alternates: { canonical: "/en/empresas", languages: languageAlternates("/empresas") },
   openGraph: {
     title: "Brand and website for businesses | MOLLY YLLOM",

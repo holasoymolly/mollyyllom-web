@@ -6,7 +6,7 @@ import { languageAlternates } from "@/i18n/metadata";
 export const metadata: Metadata = {
   title: "Marca y sitio web para empresas | MOLLY YLLOM",
   description:
-    "Marca, logo, sistema de identidad y sitio web hechos por la misma persona, para que lo que se aprueba sea lo que queda publicado. También fotos de estudio de su producto, sin estudio. Más de diecisiete años de experiencia.",
+    "Marca, sitio web y fotos de estudio de su producto, hechos por la misma persona. Más de diecisiete años de experiencia.",
   alternates: { canonical: "/empresas", languages: languageAlternates("/empresas") },
   openGraph: {
     title: "Marca y sitio web para empresas | MOLLY YLLOM",
