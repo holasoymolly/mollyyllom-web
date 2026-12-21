@@ -262,6 +262,7 @@
   line-height: 0.97;
   letter-spacing: -0.032em;
   max-width: 15ch;
+  text-wrap: balance;
 }
 .lead {
   font-size: clamp(16px, 1.25vw, 19px);
