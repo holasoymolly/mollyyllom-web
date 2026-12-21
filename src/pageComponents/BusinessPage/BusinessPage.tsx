@@ -21,7 +21,8 @@ import e from './business.module.css';
  * commissioning brand and website work: no availability, no resume.
  */
 
-const IDS = ['lo-que-hago', 'trabajos', 'como-trabajo', 'contacto'];
+const IDS = ['lo-que-hago', 'fotos-de-producto', 'trabajos', 'como-trabajo', 'contacto'];
+const BSV = '/img/projects/b-safe-vistas/piezas';
 const oneLine = (s: string) => s.replace('\n', ' ');
 
 /** `cases` comes from the route (businessGridItems in src/lib/projectSlices.ts). */
@@ -30,7 +31,8 @@ export const BusinessPage: FC<{ cases: GridItem[] }> = ({ cases }) => {
   const b = t.business;
   const [titleFirst, ...titleRest] = b.title.split('\n');
   const mailto = `mailto:hola@mollyyllom.com?subject=${encodeURIComponent(b.emailSubject)}`;
-  const labels = [b.offerLabel, b.casesLabel, b.processLabel, b.ctaLabel];
+  const photosMailto = `mailto:hola@mollyyllom.com?subject=${encodeURIComponent(b.photosSubject)}`;
+  const labels = [b.offerLabel, b.photosLabel, b.casesLabel, b.processLabel, b.ctaLabel];
   const ch = (i: number, heading: string) => ({ id: IDS[i], n: i + 1, total: IDS.length, label: labels[i], heading });
 
   return (
@@ -60,7 +62,43 @@ export const BusinessPage: FC<{ cases: GridItem[] }> = ({ cases }) => {
             </ol>
           </Chapter>
 
-          <Chapter {...ch(1, oneLine(b.casesTitle))}>
+          <Chapter {...ch(1, oneLine(b.photosTitle))} lead={b.photosBody}>
+            <div className={`${e.pair} ${inner.block}`}>
+              {[
+                { src: `${BSV}/origen-foto.webp`, alt: b.photosAltBefore, label: b.photosBefore },
+                { src: `${BSV}/origen-vista.webp`, alt: b.photosAltAfter, label: b.photosAfter },
+              ].map((img, i) => (
+                <motion.figure key={img.src} {...reveal} transition={{ ...reveal.transition, delay: i * 0.12 }}>
+                  <ProtectedImage src={img.src} alt={img.alt} quality={90} sizes="(max-width: 767px) 100vw, 36vw" className="w-full h-auto" />
+                  <figcaption className={e.caseLabel}>{img.label}</figcaption>
+                </motion.figure>
+              ))}
+            </div>
+            <motion.p className={e.pairNote} {...reveal}>
+              {b.photosNote}{' '}
+              <TransitionLink href="/proyectos/b-safe-vistas" className={e.caseLink}>
+                {b.photosCase} <span aria-hidden>→</span>
+              </TransitionLink>
+            </motion.p>
+            <ol className={`${inner.rows} ${inner.block}`}>
+              {b.photosSteps.map((step, i) => (
+                <motion.li key={step.title} {...reveal}>
+                  <div className={`${inner.row} ${e.offer}`}>
+                    <span className={e.num}>{pad(i + 1)}</span>
+                    <span className={e.offerTitle}>{step.title}</span>
+                    <span className={e.text}>{step.description}</span>
+                  </div>
+                </motion.li>
+              ))}
+            </ol>
+            <motion.div className={inner.btns} {...reveal}>
+              <a href={photosMailto} onClick={() => trackEmailCTAClicked('empresas-fotos', lang)} className={`${inner.btn} ${inner.btnSolid}`}>
+                {b.photosCta}
+              </a>
+            </motion.div>
+          </Chapter>
+
+          <Chapter {...ch(2, oneLine(b.casesTitle))}>
             <ul className={`${e.cases} ${inner.block}`}>
               {cases.map((item, i) => (
                 <motion.li key={item.slug} {...reveal} transition={{ ...reveal.transition, delay: (i % 2) * 0.08 }}>
@@ -87,7 +125,7 @@ export const BusinessPage: FC<{ cases: GridItem[] }> = ({ cases }) => {
             </ul>
           </Chapter>
 
-          <Chapter {...ch(2, oneLine(b.processTitle))}>
+          <Chapter {...ch(3, oneLine(b.processTitle))}>
             <ol className={`${inner.rows} ${inner.block}`}>
               {b.process.map((step, i) => (
                 <motion.li key={step.title} {...reveal}>
@@ -104,7 +142,7 @@ export const BusinessPage: FC<{ cases: GridItem[] }> = ({ cases }) => {
             </motion.p>
           </Chapter>
 
-          <Chapter {...ch(3, b.ctaTitle)} lead={b.ctaBody}>
+          <Chapter {...ch(4, b.ctaTitle)} lead={b.ctaBody}>
             <motion.div className={inner.btns} {...reveal}>
               <a href={mailto} onClick={() => trackEmailCTAClicked('empresas', lang)} className={`${inner.btn} ${inner.btnSolid}`}>
                 {b.emailCta}

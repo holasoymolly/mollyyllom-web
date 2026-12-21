@@ -25,6 +25,7 @@ type Surface =
   | 'contacto'
   | 'descargas'
   | 'empresas'
+  | 'empresas-fotos'
   | 'proyecto'
   | 'blog'
   | 'talleres'

@@ -42,6 +42,33 @@
   max-width: 60ch;
 }
 
+/* Product photos: the same boot before and after, same size, side by side. */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw, 28px);
+}
+.pair figcaption {
+  display: block;
+}
+.pairNote {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 60ch;
+  text-wrap: balance;
+}
+.caseLink {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.caseLink:hover {
+  color: var(--accent);
+}
+
 .cases {
   list-style: none;
   display: grid;
@@ -104,5 +131,9 @@
   }
   .cases {
     grid-template-columns: 1fr;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
